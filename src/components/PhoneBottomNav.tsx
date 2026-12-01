@@ -46,8 +46,8 @@ export const PhoneBottomNav: React.FC<PhoneBottomNavProps> = ({
       aria-label="Phone bottom navigation"
       className={`md:hidden fixed bottom-0 inset-x-0 z-40 border-t grid grid-cols-5 no-print ${
         isDark
-          ? 'bg-[#050B16]/95 border-cyan-500/25 text-[#E6F1FF]'
-          : 'bg-[#F0F6FC]/95 border-cyan-700/25 text-[#050B16]'
+          ? 'bg-[color:var(--wp-bg-primary)]/95 border-[color:var(--wp-border)] text-[color:var(--wp-text-primary)]'
+          : 'bg-[color:var(--wp-bg-primary)]/95 border-[color:var(--wp-border)] text-[color:var(--wp-text-primary)]'
       } backdrop-blur-xl`}
     >
       {items.map((item) => {
@@ -61,16 +61,16 @@ export const PhoneBottomNav: React.FC<PhoneBottomNavProps> = ({
             onClick={() => onSelectMobileTab(item.id)}
             className={`min-h-[56px] flex flex-col items-center justify-center gap-1 text-[11px] font-mono-tabular relative transition-colors cursor-pointer ${
               isActive
-                ? 'text-[#22D3EE] font-bold'
+                ? 'text-[color:var(--wp-accent)] font-bold'
                 : isDark
-                ? 'text-[#8FA5C2] hover:text-[#22D3EE]'
-                : 'text-[#475569] hover:text-[#0284C7]'
+                ? 'text-[color:var(--wp-text-secondary)] hover:text-[color:var(--wp-accent)]'
+                : 'text-[color:var(--wp-text-muted)] hover:text-[color:var(--wp-accent)]'
             }`}
           >
             {item.icon}
             <span>{item.label}</span>
             {item.badge !== undefined && (
-              <span className="absolute top-1.5 right-3.5 px-1.5 py-0.2 rounded-full bg-[#22D3EE] text-[#050B16] text-[9px] font-bold shadow-[0_0_8px_rgba(34,211,238,0.5)]">
+              <span className="absolute top-1.5 right-3.5 px-1.5 py-0.2 rounded-full bg-[color:var(--wp-accent)] text-[color:var(--wp-on-accent)] text-[9px] font-bold shadow-[0_0_8px_rgba(255,77,26,0.5)]">
                 {item.badge}
               </span>
             )}

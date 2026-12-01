@@ -151,56 +151,6 @@ export function convertSnapshotMarketsToCoins(
   });
 }
 
-// Read-only fetch from Supabase tables: stories, snapshots, briefings with no-cache
-export async function fetchFromSupabasePrimary(): Promise<SupabaseFetchResult> {
-  const now = Date.now();
-  if (!isSupabaseConfigured) {
-    return {
-      stories: [],
-      snapshots: [],
-      briefing: null,
-      coins: [],
-      newestSnapshotTakenAt: null,
-      tableState: {
-        storiesCount: 0,
-        snapshotsCount: 0,
-        briefingsCount: 0,
-        storiesEmpty: true,
-        snapshotsEmpty: true,
-        briefingsEmpty: true,
-        usingFallback: true,
-        lastCheckedAt: now,
-        latestDataTimestamp: null,
-        acledConfigured: false,
-        error: 'Set VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY in Secrets',
-      },
-    };
-  }
-  try {
-    const [storiesRes, snapshotsRes, briefingsRes] = await Promise.all([
-      supabase
-        .from('stories')
-        .select('*')
-        .order('published_at', { ascending: false })
-        .limit(200),
-      supabase
-        .from('snapshots')
-        .select('*')
-        .order('taken_at', { ascending: false })
-        .limit(30),
-      supabase
-        .from('briefings')
-        .select('*')
-        .order('created_at', { ascending: false })
-        .limit(5),
-    ]);
-
-    const rawStories = Array.isArray(storiesRes.data) ? storiesRes.data : [];
-    const rawSnapshots = Array.isArray(snapshotsRes.data) ? snapshotsRes.data : [];
-    const rawBriefings = Array.isArray(briefingsRes.data) ? briefingsRes.data : [];
-
-    let latestTimestamp: number | null = null;
-
 export function normalizeSupabaseStoryRow(
   row: Record<string, unknown>,
   idx: number,
@@ -274,6 +224,57 @@ export async function fetchMoreStoriesFromSupabase(
     return [];
   }
 }
+
+
+// Read-only fetch from Supabase tables: stories, snapshots, briefings with no-cache
+export async function fetchFromSupabasePrimary(): Promise<SupabaseFetchResult> {
+  const now = Date.now();
+  if (!isSupabaseConfigured) {
+    return {
+      stories: [],
+      snapshots: [],
+      briefing: null,
+      coins: [],
+      newestSnapshotTakenAt: null,
+      tableState: {
+        storiesCount: 0,
+        snapshotsCount: 0,
+        briefingsCount: 0,
+        storiesEmpty: true,
+        snapshotsEmpty: true,
+        briefingsEmpty: true,
+        usingFallback: true,
+        lastCheckedAt: now,
+        latestDataTimestamp: null,
+        acledConfigured: false,
+        error: 'Set VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY in Secrets',
+      },
+    };
+  }
+  try {
+    const [storiesRes, snapshotsRes, briefingsRes] = await Promise.all([
+      supabase
+        .from('stories')
+        .select('*')
+        .order('published_at', { ascending: false })
+        .limit(200),
+      supabase
+        .from('snapshots')
+        .select('*')
+        .order('taken_at', { ascending: false })
+        .limit(30),
+      supabase
+        .from('briefings')
+        .select('*')
+        .order('created_at', { ascending: false })
+        .limit(5),
+    ]);
+
+    const rawStories = Array.isArray(storiesRes.data) ? storiesRes.data : [];
+    const rawSnapshots = Array.isArray(snapshotsRes.data) ? snapshotsRes.data : [];
+    const rawBriefings = Array.isArray(briefingsRes.data) ? briefingsRes.data : [];
+
+    let latestTimestamp: number | null = null;
 
     const stories: Story[] = rawStories.map((row: Record<string, unknown>, idx: number) => {
       const s = normalizeSupabaseStoryRow(row, idx, now);

@@ -81,25 +81,25 @@ export const EconomicChangePanel: React.FC<EconomicChangePanelProps> = ({
       aria-labelledby="economic-change-heading"
       className={`border border-t-2 transition-colors duration-200 ${
         isDark
-          ? 'bg-[#101217] border-[#222631] border-t-[#F3F2EE] text-[#F3F2EE]'
-          : 'bg-[#FCFAF5] border-[#DCD5C7] border-t-[#181615] text-[#181615]'
+          ? 'bg-[color:var(--wp-bg-secondary)] border-[color:var(--wp-border)] border-t-[color:var(--wp-text-primary)] text-[color:var(--wp-text-primary)]'
+          : 'bg-[color:var(--wp-bg-primary)] border-[color:var(--wp-border)] border-t-[color:var(--wp-text-primary)] text-[color:var(--wp-text-primary)]'
       }`}
     >
       {/* Editorial Section Masthead */}
       <div
         className={`px-4 py-3.5 border-b flex flex-wrap items-center justify-between gap-3 ${
-          isDark ? 'border-[#222631]' : 'border-[#DCD5C7]'
+          isDark ? 'border-[color:var(--wp-border)]' : 'border-[color:var(--wp-border)]'
         }`}
       >
         <div>
-          <div className="flex items-center gap-2 text-[11px] font-mono-tabular uppercase tracking-wider text-[#E05A2B]">
+          <div className="flex items-center gap-2 text-[11px] font-mono-tabular uppercase tracking-wider text-[color:var(--wp-accent)]">
             <span>Section 04</span>
             <span aria-hidden="true">/</span>
             <span>Macroeconomic &amp; Sovereign FX Ledger</span>
           </div>
           <h2
             id="economic-change-heading"
-            className="font-editorial text-lg font-semibold tracking-tight mt-0.5"
+            className="font-editorial text-xl sm:text-2xl font-black tracking-[-0.035em] mt-0.5"
           >
             Economic &amp; Currency Change Monitor
           </h2>
@@ -110,7 +110,7 @@ export const EconomicChangePanel: React.FC<EconomicChangePanelProps> = ({
           role="tablist"
           aria-label="Economic change views"
           className={`flex items-center border ${
-            isDark ? 'bg-[#090A0D] border-[#222631]' : 'bg-[#EFEAE0] border-[#DCD5C7]'
+            isDark ? 'bg-[color:var(--wp-bg-primary)] border-[color:var(--wp-border)]' : 'bg-[color:var(--wp-bg-secondary)] border-[color:var(--wp-border)]'
           }`}
         >
           {(
@@ -129,11 +129,11 @@ export const EconomicChangePanel: React.FC<EconomicChangePanelProps> = ({
               className={`min-h-[40px] px-3.5 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 activeTab === tab.key
                   ? isDark
-                    ? 'bg-[#F3F2EE] text-[#090A0D] font-semibold'
-                    : 'bg-[#181615] text-[#FCFAF5] font-semibold'
+                    ? 'bg-[color:var(--wp-text-primary)] text-[color:var(--wp-bg-primary)] font-semibold'
+                    : 'bg-[color:var(--wp-text-primary)] text-[color:var(--wp-bg-primary)] font-semibold'
                   : isDark
-                  ? 'text-[#8C93A1] hover:text-[#F3F2EE]'
-                  : 'text-[#666159] hover:text-[#181615]'
+                  ? 'text-[color:var(--wp-text-muted)] hover:text-[color:var(--wp-text-primary)]'
+                  : 'text-[color:var(--wp-text-muted)] hover:text-[color:var(--wp-text-primary)]'
               }`}
             >
               {tab.label}
@@ -152,7 +152,7 @@ export const EconomicChangePanel: React.FC<EconomicChangePanelProps> = ({
               ))}
             </div>
           ) : fxRates.length === 0 ? (
-            <div className="p-6 text-xs font-mono-tabular text-[#8C93A1]">
+            <div className="p-6 text-xs font-mono-tabular text-[color:var(--wp-text-muted)]">
               No data from ECB Foreign Exchange feed.
             </div>
           ) : (
@@ -162,8 +162,8 @@ export const EconomicChangePanel: React.FC<EconomicChangePanelProps> = ({
                   <tr
                     className={`border-b font-mono-tabular text-[11px] uppercase tracking-wider ${
                       isDark
-                        ? 'bg-[#090A0D] border-[#222631] text-[#8C93A1]'
-                        : 'bg-[#EFEAE0]/60 border-[#DCD5C7] text-[#666159]'
+                        ? 'bg-[color:var(--wp-bg-primary)] border-[color:var(--wp-border)] text-[color:var(--wp-text-muted)]'
+                        : 'bg-[color:var(--wp-bg-secondary)]/60 border-[color:var(--wp-border)] text-[color:var(--wp-text-muted)]'
                     }`}
                   >
                     <th className="py-2.5 px-4 font-medium">Pair / Currency</th>
@@ -175,7 +175,7 @@ export const EconomicChangePanel: React.FC<EconomicChangePanelProps> = ({
                 </thead>
                 <tbody
                   className={`divide-y font-mono-tabular ${
-                    isDark ? 'divide-[#222631]' : 'divide-[#DCD5C7]'
+                    isDark ? 'divide-[color:var(--wp-border)]' : 'divide-[color:var(--wp-border)]'
                   }`}
                 >
                   {fxRates.map((fx) => {
@@ -185,7 +185,7 @@ export const EconomicChangePanel: React.FC<EconomicChangePanelProps> = ({
                       <tr
                         key={fx.pair}
                         className={`transition-colors ${
-                          isDark ? 'hover:bg-[#151820]' : 'hover:bg-[#EFEAE0]/50'
+                          isDark ? 'hover:bg-[color:var(--wp-bg-elevated)]' : 'hover:bg-[color:var(--wp-bg-secondary)]/50'
                         }`}
                       >
                         <td className="py-2.5 px-4 font-sans">
@@ -196,12 +196,12 @@ export const EconomicChangePanel: React.FC<EconomicChangePanelProps> = ({
                           >
                             <span>{getCountryFlag(fx.country)}</span>
                             <div>
-                              <div className="font-mono-tabular font-semibold group-hover:text-[#E05A2B] transition-colors">
+                              <div className="font-mono-tabular font-semibold group-hover:text-[color:var(--wp-accent)] transition-colors">
                                 {fx.pair}
                               </div>
                               <div
                                 className={`text-[11px] ${
-                                  isDark ? 'text-[#8C93A1]' : 'text-[#666159]'
+                                  isDark ? 'text-[color:var(--wp-text-muted)]' : 'text-[color:var(--wp-text-muted)]'
                                 }`}
                               >
                                 {fx.currencyName}
@@ -248,8 +248,8 @@ export const EconomicChangePanel: React.FC<EconomicChangePanelProps> = ({
               <div
                 className={`px-4 py-2.5 border-t flex items-center justify-between text-[11px] font-mono-tabular ${
                   isDark
-                    ? 'border-[#222631] bg-[#090A0D]/60 text-[#8C93A1]'
-                    : 'border-[#DCD5C7] bg-[#EFEAE0]/40 text-[#666159]'
+                    ? 'border-[color:var(--wp-border)] bg-[color:var(--wp-bg-primary)]/60 text-[color:var(--wp-text-muted)]'
+                    : 'border-[color:var(--wp-border)] bg-[color:var(--wp-bg-secondary)]/40 text-[color:var(--wp-text-muted)]'
                 }`}
               >
                 <span>Base: USD · Reference Date: {fxRates[0]?.asOf || 'Latest'}</span>
@@ -257,7 +257,7 @@ export const EconomicChangePanel: React.FC<EconomicChangePanelProps> = ({
                   href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-[#E05A2B] underline inline-flex items-center gap-1"
+                  className="hover:text-[color:var(--wp-accent)] underline inline-flex items-center gap-1"
                 >
                   <span>ECB Reference Feed</span>
                   <ExternalLink className="w-3 h-3" />
@@ -272,7 +272,7 @@ export const EconomicChangePanel: React.FC<EconomicChangePanelProps> = ({
       {activeTab === 'macro' && (
         <div className="overflow-x-auto">
           {macroIndicators.length === 0 ? (
-            <div className="p-6 text-xs font-mono-tabular text-[#8C93A1]">
+            <div className="p-6 text-xs font-mono-tabular text-[color:var(--wp-text-muted)]">
               No data from World Bank macroeconomic feed.
             </div>
           ) : (
@@ -282,8 +282,8 @@ export const EconomicChangePanel: React.FC<EconomicChangePanelProps> = ({
                   <tr
                     className={`border-b font-mono-tabular text-[11px] uppercase tracking-wider ${
                       isDark
-                        ? 'bg-[#090A0D] border-[#222631] text-[#8C93A1]'
-                        : 'bg-[#EFEAE0]/60 border-[#DCD5C7] text-[#666159]'
+                        ? 'bg-[color:var(--wp-bg-primary)] border-[color:var(--wp-border)] text-[color:var(--wp-text-muted)]'
+                        : 'bg-[color:var(--wp-bg-secondary)]/60 border-[color:var(--wp-border)] text-[color:var(--wp-text-muted)]'
                     }`}
                   >
                     <th className="py-2.5 px-4 font-medium">Economy</th>
@@ -295,7 +295,7 @@ export const EconomicChangePanel: React.FC<EconomicChangePanelProps> = ({
                 </thead>
                 <tbody
                   className={`divide-y font-mono-tabular ${
-                    isDark ? 'divide-[#222631]' : 'divide-[#DCD5C7]'
+                    isDark ? 'divide-[color:var(--wp-border)]' : 'divide-[color:var(--wp-border)]'
                   }`}
                 >
                   {macroIndicators.map((row) => {
@@ -305,14 +305,14 @@ export const EconomicChangePanel: React.FC<EconomicChangePanelProps> = ({
                       <tr
                         key={row.country}
                         className={`transition-colors ${
-                          isDark ? 'hover:bg-[#151820]' : 'hover:bg-[#EFEAE0]/50'
+                          isDark ? 'hover:bg-[color:var(--wp-bg-elevated)]' : 'hover:bg-[color:var(--wp-bg-secondary)]/50'
                         }`}
                       >
                         <td className="py-2.5 px-4 font-sans">
                           <button
                             type="button"
                             onClick={() => onSelectCountry(row.country)}
-                            className="font-semibold hover:text-[#E05A2B] inline-flex items-center gap-2 cursor-pointer"
+                            className="font-semibold hover:text-[color:var(--wp-accent)] inline-flex items-center gap-2 cursor-pointer"
                           >
                             <span>{getCountryFlag(row.country)}</span>
                             <span>{row.countryName}</span>
@@ -324,7 +324,7 @@ export const EconomicChangePanel: React.FC<EconomicChangePanelProps> = ({
                         <td
                           className={`py-2.5 px-3 text-right ${
                             row.gdpDeltaPct === null
-                              ? 'text-[#8C93A1]'
+                              ? 'text-[color:var(--wp-text-muted)]'
                               : gdpUp
                               ? 'text-emerald-500'
                               : 'text-rose-500'
@@ -342,7 +342,7 @@ export const EconomicChangePanel: React.FC<EconomicChangePanelProps> = ({
                         <td
                           className={`py-2.5 px-4 text-right ${
                             row.cpiDeltaPct === null
-                              ? 'text-[#8C93A1]'
+                              ? 'text-[color:var(--wp-text-muted)]'
                               : cpiDown
                               ? 'text-emerald-500'
                               : 'text-amber-500'
@@ -360,8 +360,8 @@ export const EconomicChangePanel: React.FC<EconomicChangePanelProps> = ({
               <div
                 className={`px-4 py-2.5 border-t flex items-center justify-between text-[11px] font-mono-tabular ${
                   isDark
-                    ? 'border-[#222631] bg-[#090A0D]/60 text-[#8C93A1]'
-                    : 'border-[#DCD5C7] bg-[#EFEAE0]/40 text-[#666159]'
+                    ? 'border-[color:var(--wp-border)] bg-[color:var(--wp-bg-primary)]/60 text-[color:var(--wp-text-muted)]'
+                    : 'border-[color:var(--wp-border)] bg-[color:var(--wp-bg-secondary)]/40 text-[color:var(--wp-text-muted)]'
                 }`}
               >
                 <span>Indicators: NY.GDP.MKTP.KD.ZG &amp; FP.CPI.TOTL.ZG (pp = percentage points)</span>
@@ -369,7 +369,7 @@ export const EconomicChangePanel: React.FC<EconomicChangePanelProps> = ({
                   href="https://data.worldbank.org/indicator"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-[#E05A2B] underline inline-flex items-center gap-1"
+                  className="hover:text-[color:var(--wp-accent)] underline inline-flex items-center gap-1"
                 >
                   <span>World Bank Open Data</span>
                   <ExternalLink className="w-3 h-3" />
@@ -382,14 +382,14 @@ export const EconomicChangePanel: React.FC<EconomicChangePanelProps> = ({
 
       {/* Tab 3: Live Economic & Central Bank Wire + Top Crypto Benchmarks */}
       {activeTab === 'wire' && (
-        <div className="divide-y divide-[#222631]">
+        <div className="divide-y divide-[color:var(--wp-border)]">
           {/* Benchmark Digital Assets Summary Bar */}
           {coins.length > 0 && (
             <div
               className={`p-3.5 grid grid-cols-2 sm:grid-cols-4 gap-3 border-b ${
                 isDark
-                  ? 'bg-[#090A0D]/60 border-[#222631]'
-                  : 'bg-[#EFEAE0]/50 border-[#DCD5C7]'
+                  ? 'bg-[color:var(--wp-bg-primary)]/60 border-[color:var(--wp-border)]'
+                  : 'bg-[color:var(--wp-bg-secondary)]/50 border-[color:var(--wp-border)]'
               }`}
             >
               {coins.slice(0, 4).map((c) => {
@@ -403,13 +403,13 @@ export const EconomicChangePanel: React.FC<EconomicChangePanelProps> = ({
                     className="block font-mono-tabular text-xs group"
                   >
                     <div className="flex items-center justify-between">
-                      <span className="font-bold group-hover:text-[#E05A2B]">{c.symbol}/USD</span>
+                      <span className="font-bold group-hover:text-[color:var(--wp-accent)]">{c.symbol}/USD</span>
                       <span className={isUp ? 'text-emerald-500' : 'text-rose-500'}>
                         {isUp ? '+' : ''}
                         {c.change24h.toFixed(2)}%
                       </span>
                     </div>
-                    <div className={`text-[11px] mt-0.5 ${isDark ? 'text-[#8C93A1]' : 'text-[#666159]'}`}>
+                    <div className={`text-[11px] mt-0.5 ${isDark ? 'text-[color:var(--wp-text-muted)]' : 'text-[color:var(--wp-text-muted)]'}`}>
                       ${c.currentPrice.toLocaleString()}
                     </div>
                   </a>
@@ -420,22 +420,22 @@ export const EconomicChangePanel: React.FC<EconomicChangePanelProps> = ({
 
           {/* Economic & Markets Dispatches */}
           {econStories.length === 0 ? (
-            <div className="p-6 text-xs text-[#8C93A1]">
+            <div className="p-6 text-xs text-[color:var(--wp-text-muted)]">
               No active economic or market stories in current filter window.
             </div>
           ) : (
-            <ul className={`divide-y ${isDark ? 'divide-[#222631]' : 'divide-[#DCD5C7]'}`}>
+            <ul className={`divide-y ${isDark ? 'divide-[color:var(--wp-border)]' : 'divide-[color:var(--wp-border)]'}`}>
               {econStories.slice(0, 6).map((story) => (
                 <li key={story.id} className="p-3.5 space-y-1">
                   <div
                     className={`flex flex-wrap items-center gap-2 text-[11px] font-mono-tabular ${
-                      isDark ? 'text-[#8C93A1]' : 'text-[#666159]'
+                      isDark ? 'text-[color:var(--wp-text-muted)]' : 'text-[color:var(--wp-text-muted)]'
                     }`}
                   >
                     <button
                       type="button"
                       onClick={() => onSelectCountry(story.country)}
-                      className="font-semibold hover:text-[#E05A2B] cursor-pointer"
+                      className="font-semibold hover:text-[color:var(--wp-accent)] cursor-pointer"
                     >
                       {getCountryFlag(story.country)} {story.countryName}
                     </button>
@@ -449,7 +449,7 @@ export const EconomicChangePanel: React.FC<EconomicChangePanelProps> = ({
                   <button
                     type="button"
                     onClick={() => onSelectStory(story)}
-                    className="text-left w-full text-sm font-semibold hover:text-[#E05A2B] transition-colors cursor-pointer"
+                    className="text-left w-full text-sm font-semibold hover:text-[color:var(--wp-accent)] transition-colors cursor-pointer"
                   >
                     {story.headline}
                   </button>
@@ -460,7 +460,7 @@ export const EconomicChangePanel: React.FC<EconomicChangePanelProps> = ({
                         href={src.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-[#E05A2B] hover:underline inline-flex items-center gap-1"
+                        className="text-[color:var(--wp-accent)] hover:underline inline-flex items-center gap-1"
                       >
                         <span>{src.name}</span>
                         <ExternalLink className="w-3 h-3" />

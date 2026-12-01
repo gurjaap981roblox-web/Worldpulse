@@ -114,18 +114,18 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
       <div
         className={`w-full max-w-3xl border border-t-2 max-h-[90vh] flex flex-col overflow-hidden shadow-2xl ${
           isDark
-            ? 'bg-[#101217] border-[#222631] border-t-[#F3F2EE] text-[#F3F2EE]'
-            : 'bg-[#FCFAF5] border-[#DCD5C7] border-t-[#181615] text-[#181615]'
+            ? 'bg-[color:var(--wp-bg-secondary)] border-[color:var(--wp-border)] border-t-[color:var(--wp-text-primary)] text-[color:var(--wp-text-primary)]'
+            : 'bg-[color:var(--wp-bg-primary)] border-[color:var(--wp-border)] border-t-[color:var(--wp-text-primary)] text-[color:var(--wp-text-primary)]'
         }`}
       >
         {/* Header */}
         <div
           className={`p-4 sm:p-5 border-b flex items-center justify-between ${
-            isDark ? 'border-[#222631]' : 'border-[#DCD5C7]'
+            isDark ? 'border-[color:var(--wp-border)]' : 'border-[color:var(--wp-border)]'
           }`}
         >
           <div>
-            <div className="text-[11px] font-mono-tabular uppercase tracking-wider text-[#E05A2B]">
+            <div className="text-[11px] font-mono-tabular uppercase tracking-wider text-[color:var(--wp-accent)]">
               System Configuration &amp; Telemetry
             </div>
             <h2 id="settings-modal-title" className="font-editorial text-xl font-bold tracking-tight">
@@ -138,8 +138,8 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
             aria-label="Close settings"
             className={`min-h-[44px] min-w-[44px] border flex items-center justify-center cursor-pointer ${
               isDark
-                ? 'bg-[#090A0D] border-[#222631] text-[#8C93A1] hover:text-[#F3F2EE]'
-                : 'bg-[#EFEAE0] border-[#DCD5C7] text-[#666159] hover:text-[#181615]'
+                ? 'bg-[color:var(--wp-bg-primary)] border-[color:var(--wp-border)] text-[color:var(--wp-text-muted)] hover:text-[color:var(--wp-text-primary)]'
+                : 'bg-[color:var(--wp-bg-secondary)] border-[color:var(--wp-border)] text-[color:var(--wp-text-muted)] hover:text-[color:var(--wp-text-primary)]'
             }`}
           >
             <X className="w-5 h-5" />
@@ -150,12 +150,12 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
         <div className="p-4 sm:p-6 overflow-y-auto space-y-6 text-sm">
           {/* 1. AI Pipeline Controls */}
           <section className="space-y-3">
-            <h3 className="text-xs font-mono-tabular uppercase tracking-wider font-bold text-[#E05A2B]">
+            <h3 className="text-xs font-mono-tabular uppercase tracking-wider font-bold text-[color:var(--wp-accent)]">
               01. Gemini AI Pipeline &amp; Daily Budget
             </h3>
             <div
               className={`p-4 border grid grid-cols-1 md:grid-cols-3 gap-4 ${
-                isDark ? 'bg-[#090A0D] border-[#222631]' : 'bg-[#EFEAE0]/50 border-[#DCD5C7]'
+                isDark ? 'bg-[color:var(--wp-bg-primary)] border-[color:var(--wp-border)]' : 'bg-[color:var(--wp-bg-secondary)]/50 border-[color:var(--wp-border)]'
               }`}
             >
               <div>
@@ -171,11 +171,11 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                       className={`min-h-[44px] flex-1 px-3 py-2 text-xs font-mono-tabular font-semibold border transition-colors cursor-pointer ${
                         settings.modelChoice === m
                           ? isDark
-                            ? 'bg-[#F3F2EE] border-[#F3F2EE] text-[#090A0D]'
-                            : 'bg-[#181615] border-[#181615] text-[#FCFAF5]'
+                            ? 'bg-[color:var(--wp-text-primary)] border-[color:var(--wp-text-primary)] text-[color:var(--wp-bg-primary)]'
+                            : 'bg-[color:var(--wp-text-primary)] border-[color:var(--wp-text-primary)] text-[color:var(--wp-bg-primary)]'
                           : isDark
-                          ? 'bg-[#101217] border-[#222631] text-[#8C93A1]'
-                          : 'bg-[#FCFAF5] border-[#DCD5C7] text-[#666159]'
+                          ? 'bg-[color:var(--wp-bg-secondary)] border-[color:var(--wp-border)] text-[color:var(--wp-text-muted)]'
+                          : 'bg-[color:var(--wp-bg-primary)] border-[color:var(--wp-border)] text-[color:var(--wp-text-muted)]'
                       }`}
                     >
                       {m === 'fast' ? 'Fast (Flash Lite)' : 'Quality (3.8 Flash)'}
@@ -204,7 +204,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                       dailyAiBudget: Number(e.target.value),
                     })
                   }
-                  className="w-full accent-[#E05A2B] min-h-[44px]"
+                  className="w-full accent-[color:var(--wp-accent)] min-h-[44px]"
                 />
               </div>
 
@@ -223,8 +223,8 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                     settings.pauseAi
                       ? 'bg-amber-500/20 border-amber-500 text-amber-400'
                       : isDark
-                      ? 'bg-[#101217] border-[#222631] text-[#F3F2EE]'
-                      : 'bg-[#FCFAF5] border-[#DCD5C7] text-[#181615]'
+                      ? 'bg-[color:var(--wp-bg-secondary)] border-[color:var(--wp-border)] text-[color:var(--wp-text-primary)]'
+                      : 'bg-[color:var(--wp-bg-primary)] border-[color:var(--wp-border)] text-[color:var(--wp-text-primary)]'
                   }`}
                 >
                   {settings.pauseAi ? 'AI Paused (Resume)' : 'AI Active (Pause)'}
@@ -235,12 +235,12 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
 
           {/* 2. Refresh Interval, Theme, Units & Timezone */}
           <section className="space-y-3">
-            <h3 className="text-xs font-mono-tabular uppercase tracking-wider font-bold text-[#E05A2B]">
+            <h3 className="text-xs font-mono-tabular uppercase tracking-wider font-bold text-[color:var(--wp-accent)]">
               02. Refresh Cadence, Units, Time Zone &amp; Theme
             </h3>
             <div
               className={`p-4 border grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 ${
-                isDark ? 'bg-[#090A0D] border-[#222631]' : 'bg-[#EFEAE0]/50 border-[#DCD5C7]'
+                isDark ? 'bg-[color:var(--wp-bg-primary)] border-[color:var(--wp-border)]' : 'bg-[color:var(--wp-bg-secondary)]/50 border-[color:var(--wp-border)]'
               }`}
             >
               <div>
@@ -258,8 +258,8 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                   }
                   className={`w-full min-h-[44px] px-3 border text-xs font-mono-tabular ${
                     isDark
-                      ? 'bg-[#101217] border-[#222631] text-[#F3F2EE]'
-                      : 'bg-[#FCFAF5] border-[#DCD5C7] text-[#181615]'
+                      ? 'bg-[color:var(--wp-bg-secondary)] border-[color:var(--wp-border)] text-[color:var(--wp-text-primary)]'
+                      : 'bg-[color:var(--wp-bg-primary)] border-[color:var(--wp-border)] text-[color:var(--wp-text-primary)]'
                   }`}
                 >
                   <option value={5}>Every 5 minutes</option>
@@ -281,8 +281,8 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                   }
                   className={`w-full min-h-[44px] px-3 border text-xs font-mono-tabular ${
                     isDark
-                      ? 'bg-[#101217] border-[#222631] text-[#F3F2EE]'
-                      : 'bg-[#FCFAF5] border-[#DCD5C7] text-[#181615]'
+                      ? 'bg-[color:var(--wp-bg-secondary)] border-[color:var(--wp-border)] text-[color:var(--wp-text-primary)]'
+                      : 'bg-[color:var(--wp-bg-primary)] border-[color:var(--wp-border)] text-[color:var(--wp-text-primary)]'
                   }`}
                 >
                   {TIMEZONES.map((tz) => (
@@ -306,11 +306,11 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                       className={`min-h-[44px] flex-1 px-2 py-2 text-xs font-mono-tabular font-semibold border cursor-pointer ${
                         settings.units === u
                           ? isDark
-                            ? 'bg-[#F3F2EE] border-[#F3F2EE] text-[#090A0D]'
-                            : 'bg-[#181615] border-[#181615] text-[#FCFAF5]'
+                            ? 'bg-[color:var(--wp-text-primary)] border-[color:var(--wp-text-primary)] text-[color:var(--wp-bg-primary)]'
+                            : 'bg-[color:var(--wp-text-primary)] border-[color:var(--wp-text-primary)] text-[color:var(--wp-bg-primary)]'
                           : isDark
-                          ? 'bg-[#101217] border-[#222631] text-[#8C93A1]'
-                          : 'bg-[#FCFAF5] border-[#DCD5C7] text-[#666159]'
+                          ? 'bg-[color:var(--wp-bg-secondary)] border-[color:var(--wp-border)] text-[color:var(--wp-text-muted)]'
+                          : 'bg-[color:var(--wp-bg-primary)] border-[color:var(--wp-border)] text-[color:var(--wp-text-muted)]'
                       }`}
                     >
                       {u === 'metric' ? 'Metric (km/°C)' : 'Imperial (mi/°F)'}
@@ -339,8 +339,8 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                   }}
                   className={`w-full min-h-[44px] px-3 border text-xs font-mono-tabular ${
                     isDark
-                      ? 'bg-[#101217] border-[#222631] text-[#F3F2EE]'
-                      : 'bg-[#FCFAF5] border-[#DCD5C7] text-[#181615]'
+                      ? 'bg-[color:var(--wp-bg-secondary)] border-[color:var(--wp-border)] text-[color:var(--wp-text-primary)]'
+                      : 'bg-[color:var(--wp-bg-primary)] border-[color:var(--wp-border)] text-[color:var(--wp-text-primary)]'
                   }`}
                 >
                   {REFERENCE_CITIES.map((c) => (
@@ -361,7 +361,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
             </h3>
             <div
               className={`p-4 border rounded-2xl space-y-4 ${
-                isDark ? 'bg-[#050B16] border-cyan-500/20' : 'bg-[#F0F6FC] border-cyan-700/20'
+                isDark ? 'bg-[color:var(--wp-bg-primary)] border-[color:var(--wp-border)]' : 'bg-[color:var(--wp-bg-primary)] border-[color:var(--wp-border)]'
               }`}
             >
               {/* Text-Size Control: A- / A+ and scale buttons */}
@@ -383,7 +383,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                       disabled={(settings.fontSize || 'normal') === 'small'}
                       aria-label="Decrease text size (A-)"
                       title="Decrease text size (A-)"
-                      className="min-h-[44px] min-w-[44px] px-3 rounded-lg border border-cyan-500/30 bg-[#0A1830] text-cyan-300 font-bold text-xs font-mono-tabular hover:border-cyan-400 disabled:opacity-30 cursor-pointer flex items-center justify-center"
+                      className="min-h-[44px] min-w-[44px] px-3 rounded-lg border border-[color:var(--wp-border)] bg-[color:var(--wp-bg-secondary)] text-cyan-300 font-bold text-xs font-mono-tabular hover:border-[color:var(--wp-border-strong)] disabled:opacity-30 cursor-pointer flex items-center justify-center"
                     >
                       A-
                     </button>
@@ -399,7 +399,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                       disabled={(settings.fontSize || 'normal') === 'xlarge'}
                       aria-label="Increase text size (A+)"
                       title="Increase text size (A+)"
-                      className="min-h-[44px] min-w-[44px] px-3 rounded-lg border border-cyan-500/30 bg-[#0A1830] text-cyan-300 font-bold text-xs font-mono-tabular hover:border-cyan-400 disabled:opacity-30 cursor-pointer flex items-center justify-center"
+                      className="min-h-[44px] min-w-[44px] px-3 rounded-lg border border-[color:var(--wp-border)] bg-[color:var(--wp-bg-secondary)] text-cyan-300 font-bold text-xs font-mono-tabular hover:border-[color:var(--wp-border-strong)] disabled:opacity-30 cursor-pointer flex items-center justify-center"
                     >
                       A+
                     </button>
@@ -420,10 +420,10 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                       onClick={() => onUpdateSettings({ ...settings, fontSize: item.id })}
                       className={`min-h-[44px] px-3 py-2 text-xs font-mono-tabular font-semibold border rounded-xl transition-colors cursor-pointer ${
                         (settings.fontSize || 'normal') === item.id
-                          ? 'bg-cyan-500/25 border-cyan-400 text-cyan-300 shadow-[0_0_12px_rgba(34,211,238,0.3)]'
+                          ? 'bg-cyan-500/25 border-[color:var(--wp-border-strong)] text-cyan-300 shadow-[0_0_12px_rgba(255,77,26,0.3)]'
                           : isDark
-                          ? 'bg-[#0A1830] border-cyan-500/20 text-[#8FA5C2] hover:border-cyan-400/50'
-                          : 'bg-white border-cyan-700/20 text-[#1E3A5F] hover:border-cyan-400/50'
+                          ? 'bg-[color:var(--wp-bg-secondary)] border-[color:var(--wp-border)] text-[color:var(--wp-text-secondary)] hover:border-[color:var(--wp-border-strong)]'
+                          : 'bg-white border-[color:var(--wp-border)] text-[color:var(--wp-text-secondary)] hover:border-[color:var(--wp-border-strong)]'
                       }`}
                     >
                       {item.label}
@@ -443,10 +443,10 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                   }
                   className={`min-h-[44px] px-3.5 py-2 rounded-xl border text-left text-xs font-mono-tabular flex items-center justify-between cursor-pointer ${
                     settings.highContrast
-                      ? 'bg-cyan-500/25 border-cyan-400 text-cyan-300 font-semibold shadow-[0_0_12px_rgba(34,211,238,0.3)]'
+                      ? 'bg-cyan-500/25 border-[color:var(--wp-border-strong)] text-cyan-300 font-semibold shadow-[0_0_12px_rgba(255,77,26,0.3)]'
                       : isDark
-                      ? 'bg-[#0A1830] border-cyan-500/20 text-[#8FA5C2] hover:border-cyan-400/50'
-                      : 'bg-white border-cyan-700/20 text-[#1E3A5F] hover:border-cyan-400/50'
+                      ? 'bg-[color:var(--wp-bg-secondary)] border-[color:var(--wp-border)] text-[color:var(--wp-text-secondary)] hover:border-[color:var(--wp-border-strong)]'
+                      : 'bg-white border-[color:var(--wp-border)] text-[color:var(--wp-text-secondary)] hover:border-[color:var(--wp-border-strong)]'
                   }`}
                 >
                   <span>High-Contrast Mode</span>
@@ -462,10 +462,10 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                   }
                   className={`min-h-[44px] px-3.5 py-2 rounded-xl border text-left text-xs font-mono-tabular flex items-center justify-between cursor-pointer ${
                     settings.dyslexiaFont
-                      ? 'bg-cyan-500/25 border-cyan-400 text-cyan-300 font-semibold shadow-[0_0_12px_rgba(34,211,238,0.3)]'
+                      ? 'bg-cyan-500/25 border-[color:var(--wp-border-strong)] text-cyan-300 font-semibold shadow-[0_0_12px_rgba(255,77,26,0.3)]'
                       : isDark
-                      ? 'bg-[#0A1830] border-cyan-500/20 text-[#8FA5C2] hover:border-cyan-400/50'
-                      : 'bg-white border-cyan-700/20 text-[#1E3A5F] hover:border-cyan-400/50'
+                      ? 'bg-[color:var(--wp-bg-secondary)] border-[color:var(--wp-border)] text-[color:var(--wp-text-secondary)] hover:border-[color:var(--wp-border-strong)]'
+                      : 'bg-white border-[color:var(--wp-border)] text-[color:var(--wp-text-secondary)] hover:border-[color:var(--wp-border-strong)]'
                   }`}
                 >
                   <span>Dyslexia-Friendly Font</span>
@@ -481,10 +481,10 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                   }
                   className={`min-h-[44px] px-3.5 py-2 rounded-xl border text-left text-xs font-mono-tabular flex items-center justify-between cursor-pointer ${
                     settings.reduceMotion
-                      ? 'bg-cyan-500/25 border-cyan-400 text-cyan-300 font-semibold shadow-[0_0_12px_rgba(34,211,238,0.3)]'
+                      ? 'bg-cyan-500/25 border-[color:var(--wp-border-strong)] text-cyan-300 font-semibold shadow-[0_0_12px_rgba(255,77,26,0.3)]'
                       : isDark
-                      ? 'bg-[#0A1830] border-cyan-500/20 text-[#8FA5C2] hover:border-cyan-400/50'
-                      : 'bg-white border-cyan-700/20 text-[#1E3A5F] hover:border-cyan-400/50'
+                      ? 'bg-[color:var(--wp-bg-secondary)] border-[color:var(--wp-border)] text-[color:var(--wp-text-secondary)] hover:border-[color:var(--wp-border-strong)]'
+                      : 'bg-white border-[color:var(--wp-border)] text-[color:var(--wp-text-secondary)] hover:border-[color:var(--wp-border-strong)]'
                   }`}
                 >
                   <span>Reduce Motion &amp; Ticker</span>
@@ -500,10 +500,10 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                   }
                   className={`min-h-[44px] px-3.5 py-2 rounded-xl border text-left text-xs font-mono-tabular flex items-center justify-between cursor-pointer ${
                     settings.simpleLanguage
-                      ? 'bg-cyan-500/25 border-cyan-400 text-cyan-300 font-semibold shadow-[0_0_12px_rgba(34,211,238,0.3)]'
+                      ? 'bg-cyan-500/25 border-[color:var(--wp-border-strong)] text-cyan-300 font-semibold shadow-[0_0_12px_rgba(255,77,26,0.3)]'
                       : isDark
-                      ? 'bg-[#0A1830] border-cyan-500/20 text-[#8FA5C2] hover:border-cyan-400/50'
-                      : 'bg-white border-cyan-700/20 text-[#1E3A5F] hover:border-cyan-400/50'
+                      ? 'bg-[color:var(--wp-bg-secondary)] border-[color:var(--wp-border)] text-[color:var(--wp-text-secondary)] hover:border-[color:var(--wp-border-strong)]'
+                      : 'bg-white border-[color:var(--wp-border)] text-[color:var(--wp-text-secondary)] hover:border-[color:var(--wp-border-strong)]'
                   }`}
                 >
                   <span>Simple-Language AI Mode</span>
@@ -526,10 +526,10 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                   }}
                   className={`min-h-[44px] px-3.5 py-2 rounded-xl border text-left text-xs font-mono-tabular flex items-center justify-between cursor-pointer ${
                     settings.liteMode
-                      ? 'bg-[#22D3EE]/25 border-[#38BDF8] text-white font-semibold'
+                      ? 'bg-[color:var(--wp-accent)]/25 border-[color:var(--wp-accent)] text-white font-semibold'
                       : isDark
-                      ? 'bg-[#101217] border-[#222631] text-[#8FA5C2]'
-                      : 'bg-white border-[#DCD5C7] text-[#3F3559]'
+                      ? 'bg-[color:var(--wp-bg-secondary)] border-[color:var(--wp-border)] text-[color:var(--wp-text-secondary)]'
+                      : 'bg-white border-[color:var(--wp-border)] text-[color:var(--wp-text-secondary)]'
                   }`}
                 >
                   <span>Low-Bandwidth Lite Mode</span>
@@ -543,7 +543,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                       onClose();
                       onReplayOnboardingTour();
                     }}
-                    className="min-h-[44px] px-3.5 py-2 rounded-xl border border-[#22D3EE]/40 bg-[#22D3EE]/10 text-[#38BDF8] text-xs font-mono-tabular font-semibold flex items-center justify-between cursor-pointer hover:bg-[#22D3EE]/20"
+                    className="min-h-[44px] px-3.5 py-2 rounded-xl border border-[color:var(--wp-accent)]/40 bg-[color:var(--wp-accent)]/10 text-[color:var(--wp-accent)] text-xs font-mono-tabular font-semibold flex items-center justify-between cursor-pointer hover:bg-[color:var(--wp-accent)]/20"
                   >
                     <span>Replay Welcome Tour</span>
                     <PlayCircle className="w-4 h-4" />
@@ -555,12 +555,12 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
 
           {/* 3. Topics & Regions to Follow */}
           <section className="space-y-3">
-            <h3 className="text-xs font-mono-tabular uppercase tracking-wider font-bold text-[#E05A2B]">
+            <h3 className="text-xs font-mono-tabular uppercase tracking-wider font-bold text-[color:var(--wp-accent)]">
               03. Topics &amp; Regions to Follow
             </h3>
             <div
               className={`p-4 border space-y-4 ${
-                isDark ? 'bg-[#090A0D] border-[#222631]' : 'bg-[#EFEAE0]/50 border-[#DCD5C7]'
+                isDark ? 'bg-[color:var(--wp-bg-primary)] border-[color:var(--wp-border)]' : 'bg-[color:var(--wp-bg-secondary)]/50 border-[color:var(--wp-border)]'
               }`}
             >
               <div>
@@ -578,11 +578,11 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                         className={`min-h-[44px] px-3 py-2 text-xs font-mono-tabular font-semibold border transition-colors cursor-pointer ${
                           active
                             ? isDark
-                              ? 'bg-[#F3F2EE] border-[#F3F2EE] text-[#090A0D]'
-                              : 'bg-[#181615] border-[#181615] text-[#FCFAF5]'
+                              ? 'bg-[color:var(--wp-text-primary)] border-[color:var(--wp-text-primary)] text-[color:var(--wp-bg-primary)]'
+                              : 'bg-[color:var(--wp-text-primary)] border-[color:var(--wp-text-primary)] text-[color:var(--wp-bg-primary)]'
                             : isDark
-                            ? 'bg-[#101217] border-[#222631] text-[#8C93A1]'
-                            : 'bg-[#FCFAF5] border-[#DCD5C7] text-[#666159]'
+                            ? 'bg-[color:var(--wp-bg-secondary)] border-[color:var(--wp-border)] text-[color:var(--wp-text-muted)]'
+                            : 'bg-[color:var(--wp-bg-primary)] border-[color:var(--wp-border)] text-[color:var(--wp-text-muted)]'
                         }`}
                       >
                         {topic}
@@ -607,11 +607,11 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                         className={`min-h-[44px] px-3 py-2 text-xs font-mono-tabular font-semibold border transition-colors cursor-pointer ${
                           active
                             ? isDark
-                              ? 'bg-[#F3F2EE] border-[#F3F2EE] text-[#090A0D]'
-                              : 'bg-[#181615] border-[#181615] text-[#FCFAF5]'
+                              ? 'bg-[color:var(--wp-text-primary)] border-[color:var(--wp-text-primary)] text-[color:var(--wp-bg-primary)]'
+                              : 'bg-[color:var(--wp-text-primary)] border-[color:var(--wp-text-primary)] text-[color:var(--wp-bg-primary)]'
                             : isDark
-                            ? 'bg-[#101217] border-[#222631] text-[#8C93A1]'
-                            : 'bg-[#FCFAF5] border-[#DCD5C7] text-[#666159]'
+                            ? 'bg-[color:var(--wp-bg-secondary)] border-[color:var(--wp-border)] text-[color:var(--wp-text-muted)]'
+                            : 'bg-[color:var(--wp-bg-primary)] border-[color:var(--wp-border)] text-[color:var(--wp-text-muted)]'
                         }`}
                       >
                         {region}
@@ -625,12 +625,12 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
 
           {/* 4. Data Source Status Table */}
           <section className="space-y-3">
-            <h3 className="text-xs font-mono-tabular uppercase tracking-wider font-bold text-[#E05A2B]">
+            <h3 className="text-xs font-mono-tabular uppercase tracking-wider font-bold text-[color:var(--wp-accent)]">
               04. Live Data Source Status &amp; Last Success Time
             </h3>
             <div
               className={`border overflow-hidden ${
-                isDark ? 'border-[#222631]' : 'border-[#DCD5C7]'
+                isDark ? 'border-[color:var(--wp-border)]' : 'border-[color:var(--wp-border)]'
               }`}
             >
               <table className="w-full text-left border-collapse text-xs">
@@ -638,8 +638,8 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                   <tr
                     className={`border-b font-mono-tabular text-[11px] uppercase tracking-wider ${
                       isDark
-                        ? 'bg-[#090A0D] border-[#222631] text-[#8C93A1]'
-                        : 'bg-[#EFEAE0] border-[#DCD5C7] text-[#666159]'
+                        ? 'bg-[color:var(--wp-bg-primary)] border-[color:var(--wp-border)] text-[color:var(--wp-text-muted)]'
+                        : 'bg-[color:var(--wp-bg-secondary)] border-[color:var(--wp-border)] text-[color:var(--wp-text-muted)]'
                     }`}
                   >
                     <th className="py-2.5 px-3">Source</th>
@@ -649,11 +649,11 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                     <th className="py-2.5 px-3 text-right">Last Sync ({settings.timezone})</th>
                   </tr>
                 </thead>
-                <tbody className={`divide-y font-mono-tabular ${isDark ? 'divide-[#222631]' : 'divide-[#DCD5C7]'}`}>
+                <tbody className={`divide-y font-mono-tabular ${isDark ? 'divide-[color:var(--wp-border)]' : 'divide-[color:var(--wp-border)]'}`}>
                   {Object.values(sourceStatuses).map((src) => (
                     <tr key={src.id}>
                       <td className="py-2.5 px-3 font-sans font-semibold">{src.name}</td>
-                      <td className={`py-2.5 px-3 ${isDark ? 'text-[#8C93A1]' : 'text-[#666159]'}`}>
+                      <td className={`py-2.5 px-3 ${isDark ? 'text-[color:var(--wp-text-muted)]' : 'text-[color:var(--wp-text-muted)]'}`}>
                         {src.category}
                       </td>
                       <td className="py-2.5 px-3">
@@ -663,7 +663,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                             <span>Active</span>
                           </span>
                         ) : src.status === 'loading' ? (
-                          <span className="text-[#E05A2B]">Syncing...</span>
+                          <span className="text-[color:var(--wp-accent)]">Syncing...</span>
                         ) : (
                           <span
                             className="inline-flex items-center gap-1 text-amber-500 font-medium"
@@ -687,7 +687,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
 
           {/* 5. Cache, Export & Privacy Note */}
           <section className="space-y-3">
-            <h3 className="text-xs font-mono-tabular uppercase tracking-wider font-bold text-[#E05A2B]">
+            <h3 className="text-xs font-mono-tabular uppercase tracking-wider font-bold text-[color:var(--wp-accent)]">
               05. Export Briefing, Cache Control &amp; Privacy Note
             </h3>
             <div className="flex flex-wrap items-center gap-2.5 font-mono-tabular">
@@ -697,11 +697,11 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                   onClick={onExportMarkdown}
                   className={`min-h-[44px] px-4 py-2 text-xs font-semibold border flex items-center gap-2 cursor-pointer ${
                     isDark
-                      ? 'bg-[#090A0D] border-[#222631] text-[#F3F2EE] hover:border-[#F3F2EE]'
-                      : 'bg-[#EFEAE0] border-[#DCD5C7] text-[#181615] hover:border-[#181615]'
+                      ? 'bg-[color:var(--wp-bg-primary)] border-[color:var(--wp-border)] text-[color:var(--wp-text-primary)] hover:border-[color:var(--wp-text-primary)]'
+                      : 'bg-[color:var(--wp-bg-secondary)] border-[color:var(--wp-border)] text-[color:var(--wp-text-primary)] hover:border-[color:var(--wp-text-primary)]'
                   }`}
                 >
-                  <FileCode className="w-4 h-4 text-[#38BDF8]" />
+                  <FileCode className="w-4 h-4 text-[color:var(--wp-accent)]" />
                   <span>Export as Markdown (.MD)</span>
                 </button>
               )}
@@ -712,11 +712,11 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                   onClick={onExportCsv}
                   className={`min-h-[44px] px-4 py-2 text-xs font-semibold border flex items-center gap-2 cursor-pointer ${
                     isDark
-                      ? 'bg-[#090A0D] border-[#222631] text-[#F3F2EE] hover:border-[#F3F2EE]'
-                      : 'bg-[#EFEAE0] border-[#DCD5C7] text-[#181615] hover:border-[#181615]'
+                      ? 'bg-[color:var(--wp-bg-primary)] border-[color:var(--wp-border)] text-[color:var(--wp-text-primary)] hover:border-[color:var(--wp-text-primary)]'
+                      : 'bg-[color:var(--wp-bg-secondary)] border-[color:var(--wp-border)] text-[color:var(--wp-text-primary)] hover:border-[color:var(--wp-text-primary)]'
                   }`}
                 >
-                  <FileSpreadsheet className="w-4 h-4 text-[#38BDF8]" />
+                  <FileSpreadsheet className="w-4 h-4 text-[color:var(--wp-accent)]" />
                   <span>Export Stories (.CSV)</span>
                 </button>
               )}
@@ -726,11 +726,11 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                 onClick={onExportText}
                 className={`min-h-[44px] px-4 py-2 text-xs font-semibold border flex items-center gap-2 cursor-pointer ${
                   isDark
-                    ? 'bg-[#090A0D] border-[#222631] text-[#F3F2EE] hover:border-[#F3F2EE]'
-                    : 'bg-[#EFEAE0] border-[#DCD5C7] text-[#181615] hover:border-[#181615]'
+                    ? 'bg-[color:var(--wp-bg-primary)] border-[color:var(--wp-border)] text-[color:var(--wp-text-primary)] hover:border-[color:var(--wp-text-primary)]'
+                    : 'bg-[color:var(--wp-bg-secondary)] border-[color:var(--wp-border)] text-[color:var(--wp-text-primary)] hover:border-[color:var(--wp-text-primary)]'
                 }`}
               >
-                <FileText className="w-4 h-4 text-[#E05A2B]" />
+                <FileText className="w-4 h-4 text-[color:var(--wp-accent)]" />
                 <span>Export Briefing (.TXT)</span>
               </button>
 
@@ -739,11 +739,11 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                 onClick={onPrintPdf}
                 className={`min-h-[44px] px-4 py-2 text-xs font-semibold border flex items-center gap-2 cursor-pointer ${
                   isDark
-                    ? 'bg-[#090A0D] border-[#222631] text-[#F3F2EE] hover:border-[#F3F2EE]'
-                    : 'bg-[#EFEAE0] border-[#DCD5C7] text-[#181615] hover:border-[#181615]'
+                    ? 'bg-[color:var(--wp-bg-primary)] border-[color:var(--wp-border)] text-[color:var(--wp-text-primary)] hover:border-[color:var(--wp-text-primary)]'
+                    : 'bg-[color:var(--wp-bg-secondary)] border-[color:var(--wp-border)] text-[color:var(--wp-text-primary)] hover:border-[color:var(--wp-text-primary)]'
                 }`}
               >
-                <Printer className="w-4 h-4 text-[#E05A2B]" />
+                <Printer className="w-4 h-4 text-[color:var(--wp-accent)]" />
                 <span>Print / Save PDF</span>
               </button>
 
@@ -761,18 +761,18 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
             <div
               className={`p-4 border text-xs leading-relaxed space-y-2 ${
                 isDark
-                  ? 'bg-[#090A0D] border-[#222631] text-[#8C93A1]'
-                  : 'bg-[#EFEAE0]/50 border-[#DCD5C7] text-[#666159]'
+                  ? 'bg-[color:var(--wp-bg-primary)] border-[color:var(--wp-border)] text-[color:var(--wp-text-muted)]'
+                  : 'bg-[color:var(--wp-bg-secondary)]/50 border-[color:var(--wp-border)] text-[color:var(--wp-text-muted)]'
               }`}
             >
               <p>
-                <strong className={isDark ? 'text-[#F3F2EE]' : 'text-[#181615]'}>
+                <strong className={isDark ? 'text-[color:var(--wp-text-primary)]' : 'text-[color:var(--wp-text-primary)]'}>
                   Privacy &amp; Security Note:
                 </strong>{' '}
                 Only public news headlines, snippets, and sensor telemetry from public feeds are sent to the server-side Gemini AI proxy for summarization and classification. Your Gemini API key remains strictly on the server environment and is never exposed to the browser. Your preferences, 7-day topic snapshots, and item caches are stored strictly in your browser&apos;s local storage.
               </p>
               <p>
-                <strong className={isDark ? 'text-[#F3F2EE]' : 'text-[#181615]'}>
+                <strong className={isDark ? 'text-[color:var(--wp-text-primary)]' : 'text-[color:var(--wp-text-primary)]'}>
                   About &amp; Data-Source Credits:
                 </strong>{' '}
                 WorldPulse aggregates live open data from USGS Earthquake Hazards Program, NASA EONET, ECB Foreign Exchange Reference Rates, World Bank Open Data, GDELT Project 2.0, CoinGecko API, Open-Meteo, Wikimedia REST API, Google Search Grounding, and public RSS wires (BBC World, Al Jazeera, Reuters). Map tiles by Esri &amp; OpenStreetMap.

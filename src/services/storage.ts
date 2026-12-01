@@ -109,12 +109,11 @@ function safeSetItem(key: string, value: unknown): void {
 
 export function loadSettings(): AppSettings {
   const saved = safeGetItem<Partial<AppSettings>>(STORAGE_KEYS.SETTINGS, {});
-  let systemTheme: 'dark' | 'light' = 'dark';
+  // Bold Black is the signature look: default to dark regardless of OS theme.
+  // Users can still switch to light explicitly; that choice is persisted.
+  const systemTheme: 'dark' | 'light' = 'dark';
   let systemReduceMotion = false;
   if (typeof window !== 'undefined' && window.matchMedia) {
-    if (window.matchMedia('(prefers-color-scheme: light)').matches) {
-      systemTheme = 'light';
-    }
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       systemReduceMotion = true;
     }

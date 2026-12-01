@@ -74,12 +74,12 @@ export const AiDisclaimerLine: React.FC<AiDisclaimerLineProps> = ({
     <div
       className={`mt-2.5 pt-2 border-t flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono-tabular no-print ${
         isDark
-          ? 'border-[#22D3EE]/20 text-[#8FA5C2]'
-          : 'border-[#0284C7]/20 text-[#625680]'
+          ? 'border-[color:var(--wp-accent)]/20 text-[color:var(--wp-text-secondary)]'
+          : 'border-[color:var(--wp-accent)]/20 text-[color:var(--wp-text-muted)]'
       }`}
     >
       <div className="flex items-center gap-1.5">
-        <AlertTriangle className="w-3.5 h-3.5 text-[#38BDF8] shrink-0" />
+        <AlertTriangle className="w-3.5 h-3.5 text-[color:var(--wp-accent)] shrink-0" />
         <span>{labels.aiDisclaimerShort}</span>
         <a
           href="#ai-disclaimer"
@@ -89,7 +89,7 @@ export const AiDisclaimerLine: React.FC<AiDisclaimerLineProps> = ({
               onOpenLegalPage('ai-disclaimer');
             }
           }}
-          className="text-[#38BDF8] hover:underline font-semibold ml-1"
+          className="text-[color:var(--wp-accent)] hover:underline font-semibold ml-1"
         >
           ({labels.aiDisclaimer})
         </a>
@@ -97,7 +97,7 @@ export const AiDisclaimerLine: React.FC<AiDisclaimerLineProps> = ({
 
       <a
         href={mailtoUrl}
-        className="inline-flex items-center gap-1 text-[#38BDF8] hover:underline font-semibold"
+        className="inline-flex items-center gap-1 text-[color:var(--wp-accent)] hover:underline font-semibold"
         title="Report inaccurate AI summary or wrong answer via email"
       >
         <Mail className="w-3 h-3" />
@@ -212,18 +212,18 @@ export const OnboardingTourModal: React.FC<OnboardingTourModalProps> = ({
       <div
         className={`w-full max-w-lg rounded-2xl border p-6 space-y-5 shadow-2xl ${
           isDark
-            ? 'bg-[#050B16] border-[#22D3EE]/50 text-[#E6F1FF]'
-            : 'bg-[#F0F6FC] border-[#0284C7]/40 text-[#140E24]'
+            ? 'bg-[color:var(--wp-bg-primary)] border-[color:var(--wp-accent)]/50 text-[color:var(--wp-text-primary)]'
+            : 'bg-[color:var(--wp-bg-primary)] border-[color:var(--wp-accent)]/40 text-[color:var(--wp-text-primary)]'
         }`}
       >
         <div className="flex items-center justify-between">
-          <span className="px-3 py-1 rounded-full bg-[#22D3EE]/20 text-[#38BDF8] text-xs font-mono-tabular font-bold">
+          <span className="px-3 py-1 rounded-full bg-[color:var(--wp-accent)]/20 text-[color:var(--wp-accent)] text-xs font-mono-tabular font-bold">
             Welcome Tour · Step {current.step}
           </span>
           <button
             type="button"
             onClick={handleFinish}
-            className="min-h-[44px] px-3 text-xs font-mono-tabular text-[#8FA5C2] hover:text-white cursor-pointer"
+            className="min-h-[44px] px-3 text-xs font-mono-tabular text-[color:var(--wp-text-secondary)] hover:text-white cursor-pointer"
           >
             Skip Tour
           </button>
@@ -233,7 +233,7 @@ export const OnboardingTourModal: React.FC<OnboardingTourModalProps> = ({
           <h3 id="onboarding-tour-title" className="text-xl font-bold">
             {current.title}
           </h3>
-          <p className={`text-sm leading-relaxed ${isDark ? 'text-[#8FA5C2]' : 'text-[#3F3559]'}`}>
+          <p className={`text-sm leading-relaxed ${isDark ? 'text-[color:var(--wp-text-secondary)]' : 'text-[color:var(--wp-text-secondary)]'}`}>
             {current.description}
           </p>
         </div>
@@ -244,7 +244,7 @@ export const OnboardingTourModal: React.FC<OnboardingTourModalProps> = ({
               <span
                 key={idx}
                 className={`h-2 rounded-full transition-all ${
-                  idx === stepIndex ? 'w-6 bg-[#22D3EE]' : 'w-2 bg-[#22D3EE]/30'
+                  idx === stepIndex ? 'w-6 bg-[color:var(--wp-accent)]' : 'w-2 bg-[color:var(--wp-accent)]/30'
                 }`}
               />
             ))}
@@ -302,12 +302,12 @@ export const LegalFooterLinks: React.FC<LegalFooterLinksProps> = ({
   return (
     <footer
       className={`py-6 px-4 border-t no-print ${
-        isDark ? 'border-[#22D3EE]/20 bg-[#050B16] text-[#8FA5C2]' : 'border-[#0284C7]/20 bg-[#F0F6FC] text-[#625680]'
+        isDark ? 'border-[color:var(--wp-accent)]/20 bg-[color:var(--wp-bg-primary)] text-[color:var(--wp-text-secondary)]' : 'border-[color:var(--wp-accent)]/20 bg-[color:var(--wp-bg-primary)] text-[color:var(--wp-text-muted)]'
       } text-xs ${className}`}
     >
       <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
         <div className="flex items-center gap-2">
-          <span className="font-bold text-sm tracking-wide text-[#22D3EE]">WORLDPULSE</span>
+          <span className="font-bold text-sm tracking-wide text-[color:var(--wp-accent)]">WORLDPULSE</span>
           <span>© 2026 WorldPulse Intel · Open Public Telemetry</span>
         </div>
 
@@ -316,28 +316,28 @@ export const LegalFooterLinks: React.FC<LegalFooterLinksProps> = ({
           <button
             type="button"
             onClick={() => onOpenLegalPage('privacy')}
-            className="hover:text-[#38BDF8] transition-colors cursor-pointer text-[11px] underline sm:no-underline"
+            className="hover:text-[color:var(--wp-accent)] transition-colors cursor-pointer text-[11px] underline sm:no-underline"
           >
             Privacy
           </button>
           <button
             type="button"
             onClick={() => onOpenLegalPage('terms')}
-            className="hover:text-[#38BDF8] transition-colors cursor-pointer text-[11px] underline sm:no-underline"
+            className="hover:text-[color:var(--wp-accent)] transition-colors cursor-pointer text-[11px] underline sm:no-underline"
           >
             Terms
           </button>
           <button
             type="button"
             onClick={() => onOpenLegalPage('cookies')}
-            className="hover:text-[#38BDF8] transition-colors cursor-pointer text-[11px] underline sm:no-underline"
+            className="hover:text-[color:var(--wp-accent)] transition-colors cursor-pointer text-[11px] underline sm:no-underline"
           >
             Cookies
           </button>
           <button
             type="button"
             onClick={() => onOpenLegalPage('accessibility')}
-            className="hover:text-[#38BDF8] transition-colors cursor-pointer text-[11px] underline sm:no-underline"
+            className="hover:text-[color:var(--wp-accent)] transition-colors cursor-pointer text-[11px] underline sm:no-underline"
           >
             Accessibility
           </button>
@@ -345,7 +345,7 @@ export const LegalFooterLinks: React.FC<LegalFooterLinksProps> = ({
             href="/.well-known/security.txt"
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:text-[#38BDF8] transition-colors cursor-pointer text-[11px] text-cyan-300"
+            className="hover:text-[color:var(--wp-accent)] transition-colors cursor-pointer text-[11px] text-cyan-300"
           >
             Security (/.well-known/security.txt)
           </a>
@@ -353,7 +353,7 @@ export const LegalFooterLinks: React.FC<LegalFooterLinksProps> = ({
             href="/api/feed.json"
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:text-[#38BDF8] transition-colors cursor-pointer text-[11px] text-cyan-300"
+            className="hover:text-[color:var(--wp-accent)] transition-colors cursor-pointer text-[11px] text-cyan-300"
           >
             JSON Feed
           </a>
@@ -361,7 +361,7 @@ export const LegalFooterLinks: React.FC<LegalFooterLinksProps> = ({
             href="/api/feed.xml"
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:text-[#38BDF8] transition-colors cursor-pointer text-[11px] text-cyan-300"
+            className="hover:text-[color:var(--wp-accent)] transition-colors cursor-pointer text-[11px] text-cyan-300"
           >
             RSS Feed
           </a>
@@ -374,7 +374,7 @@ export const LegalFooterLinks: React.FC<LegalFooterLinksProps> = ({
               key={item.id}
               type="button"
               onClick={() => onOpenLegalPage(item.id)}
-              className="hover:text-[#38BDF8] transition-colors cursor-pointer text-[11px]"
+              className="hover:text-[color:var(--wp-accent)] transition-colors cursor-pointer text-[11px]"
             >
               {item.defaultLabel}
             </button>
@@ -429,23 +429,23 @@ export const CookieConsentBanner: React.FC<CookieConsentBannerProps> = ({
       aria-label="Cookie and local storage consent banner"
       className={`fixed bottom-16 lg:bottom-4 left-4 right-4 z-40 max-w-4xl mx-auto p-4 sm:p-5 rounded-2xl border shadow-2xl no-print ${
         isDark
-          ? 'bg-[#050B16]/95 border-[#22D3EE]/50 text-[#E6F1FF]'
-          : 'bg-[#F0F6FC]/95 border-[#0284C7]/40 text-[#140E24]'
+          ? 'bg-[color:var(--wp-bg-primary)]/95 border-[color:var(--wp-accent)]/50 text-[color:var(--wp-text-primary)]'
+          : 'bg-[color:var(--wp-bg-primary)]/95 border-[color:var(--wp-accent)]/40 text-[color:var(--wp-text-primary)]'
       } backdrop-blur-xl`}
     >
       <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div className="space-y-1 text-xs leading-relaxed">
-          <div className="flex items-center gap-2 font-mono-tabular font-bold text-[#38BDF8] uppercase tracking-wider">
+          <div className="flex items-center gap-2 font-mono-tabular font-bold text-[color:var(--wp-accent)] uppercase tracking-wider">
             <Cookie className="w-4 h-4" />
             <span>Storage &amp; Privacy Notice — Zero Analytics or Tracking</span>
           </div>
-          <p className={isDark ? 'text-[#8FA5C2]' : 'text-[#3F3559]'}>
+          <p className={isDark ? 'text-[color:var(--wp-text-secondary)]' : 'text-[color:var(--wp-text-secondary)]'}>
             WorldPulse uses browser <code>localStorage</code> only to save your language, theme,
             bookmarks, and story caches. <strong>No analytics, ad cookies, or tracking scripts are used.</strong>{' '}
             <button
               type="button"
               onClick={onOpenCookiePolicy}
-              className="text-[#38BDF8] underline font-semibold cursor-pointer"
+              className="text-[color:var(--wp-accent)] underline font-semibold cursor-pointer"
             >
               Read Cookie Notice
             </button>
@@ -454,7 +454,7 @@ export const CookieConsentBanner: React.FC<CookieConsentBannerProps> = ({
           {customizing && (
             <div className="pt-2 flex flex-wrap items-center gap-4 font-mono-tabular">
               <label className="inline-flex items-center gap-2 opacity-80">
-                <input type="checkbox" checked disabled className="w-4 h-4 accent-[#22D3EE]" />
+                <input type="checkbox" checked disabled className="w-4 h-4 accent-[color:var(--wp-accent)]" />
                 <span>Necessary (Always On)</span>
               </label>
               <label className="inline-flex items-center gap-2 cursor-pointer">
@@ -462,7 +462,7 @@ export const CookieConsentBanner: React.FC<CookieConsentBannerProps> = ({
                   type="checkbox"
                   checked={prefChecked}
                   onChange={(e) => setPrefChecked(e.target.checked)}
-                  className="w-4 h-4 accent-[#22D3EE]"
+                  className="w-4 h-4 accent-[color:var(--wp-accent)]"
                 />
                 <span>Preferences (Theme, Language &amp; Saved Filters)</span>
               </label>
@@ -490,7 +490,7 @@ export const CookieConsentBanner: React.FC<CookieConsentBannerProps> = ({
               <button
                 type="button"
                 onClick={() => setCustomizing(true)}
-                className="min-h-[44px] px-3 py-2 text-xs font-mono-tabular text-[#38BDF8] hover:underline cursor-pointer"
+                className="min-h-[44px] px-3 py-2 text-xs font-mono-tabular text-[color:var(--wp-accent)] hover:underline cursor-pointer"
               >
                 Customize
               </button>

@@ -27,7 +27,7 @@
     <meta name="twitter:image:alt" content="WorldPulse Live Global Situation Room" />
 
     <!-- Mobile & PWA App Metadata -->
-    <meta name="theme-color" content="#050B16" />
+    <meta name="theme-color" content="#000000" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -37,7 +37,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="preconnect" href="https://vtmqvzokyrdbkeszziuh.supabase.co" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700;800;900&family=Inter+Tight:wght@600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
 
     <!-- Schema.org JSON-LD Structured Data Scripts -->
@@ -120,22 +120,22 @@
       }
     </script>
   </head>
-  <body class="bg-[#050B16] text-[#E6F1FF] antialiased selection:bg-[#22D3EE]/35 selection:text-white">
+  <body class="bg-[color:var(--wp-bg-primary)] text-[color:var(--wp-text-primary)] antialiased selection:bg-[color:var(--wp-accent)]/35 selection:text-white">
     <noscript>
-      <div style="padding: 24px; max-width: 800px; margin: 0 auto; font-family: sans-serif; line-height: 1.6; color: #E6F1FF; background: #050B16;">
+      <div style="padding: 24px; max-width: 800px; margin: 0 auto; font-family: sans-serif; line-height: 1.6; color: #FFFFFF; background: #000000;">
         <h1>WorldPulse — Live World News, Map & Daily Briefing</h1>
         <p>
           WorldPulse is a real-time global monitoring situation room aggregating verified public news wires (BBC, Al Jazeera, The Guardian, Reuters), seismic sensors (USGS M4.5+), natural disasters (NASA EONET), central bank exchange rates (ECB, World Bank), and AI executive briefings in one quiet workspace.
         </p>
         <h2>Navigation &amp; Sections</h2>
         <ul>
-          <li><a href="/" style="color: #22D3EE;">WorldPulse Landing Page</a></li>
-          <li><a href="/app" style="color: #22D3EE;">Live Situation Room Dashboard (/app)</a></li>
-          <li><a href="/api/v1/stories" style="color: #22D3EE;">Public Developer Stories API (JSON)</a></li>
-          <li><a href="/api/v1/feed.xml" style="color: #22D3EE;">Global Dispatches RSS Feed (XML)</a></li>
-          <li><a href="/api/v1/feed.json" style="color: #22D3EE;">Global Dispatches JSON Feed</a></li>
-          <li><a href="/healthz" style="color: #22D3EE;">API Health Status</a></li>
-          <li><a href="/status" style="color: #22D3EE;">System Status &amp; Collector Telemetry</a></li>
+          <li><a href="/" style="color: #FF4D1A;">WorldPulse Landing Page</a></li>
+          <li><a href="/app" style="color: #FF4D1A;">Live Situation Room Dashboard (/app)</a></li>
+          <li><a href="/api/v1/stories" style="color: #FF4D1A;">Public Developer Stories API (JSON)</a></li>
+          <li><a href="/api/v1/feed.xml" style="color: #FF4D1A;">Global Dispatches RSS Feed (XML)</a></li>
+          <li><a href="/api/v1/feed.json" style="color: #FF4D1A;">Global Dispatches JSON Feed</a></li>
+          <li><a href="/healthz" style="color: #FF4D1A;">API Health Status</a></li>
+          <li><a href="/status" style="color: #FF4D1A;">System Status &amp; Collector Telemetry</a></li>
         </ul>
         <h2>Supported Languages</h2>
         <p>Available in English, Hindi (हिन्दी), and Punjabi (ਪੰਜਾਬੀ).</p>
@@ -143,54 +143,54 @@
     </noscript>
     <div id="root">
       <!-- Semantic crawlable HTML rendered before client JavaScript mount -->
-      <header class="p-4 border-b border-[#22D3EE]/20 bg-[#050B16]">
+      <header class="p-4 border-b border-[color:var(--wp-accent)]/20 bg-[color:var(--wp-bg-primary)]">
         <nav aria-label="Main Navigation" class="max-w-6xl mx-auto flex items-center justify-between">
           <div class="flex items-center gap-3">
             <img src="/icon.svg" alt="WorldPulse radar logo" width="36" height="36" loading="lazy" class="rounded-full" />
-            <span class="font-bold text-xl tracking-wider text-[#22D3EE]">WORLDPULSE</span>
+            <span class="font-bold text-xl tracking-wider text-[color:var(--wp-accent)]">WORLDPULSE</span>
           </div>
-          <ul class="flex items-center gap-4 text-sm text-[#8FA5C2]">
-            <li><a href="/" class="hover:text-[#22D3EE]">Overview</a></li>
-            <li><a href="/app" class="hover:text-[#22D3EE]">Situation Room</a></li>
-            <li><a href="#sources" class="hover:text-[#22D3EE]">Sources</a></li>
-            <li><a href="#privacy" class="hover:text-[#22D3EE]">Privacy</a></li>
+          <ul class="flex items-center gap-4 text-sm text-[color:var(--wp-text-secondary)]">
+            <li><a href="/" class="hover:text-[color:var(--wp-accent)]">Overview</a></li>
+            <li><a href="/app" class="hover:text-[color:var(--wp-accent)]">Situation Room</a></li>
+            <li><a href="#sources" class="hover:text-[color:var(--wp-accent)]">Sources</a></li>
+            <li><a href="#privacy" class="hover:text-[color:var(--wp-accent)]">Privacy</a></li>
           </ul>
         </nav>
       </header>
       <main class="max-w-6xl mx-auto px-4 py-12">
         <section class="text-center py-10">
-          <h1 class="text-4xl md:text-5xl font-black text-[#E6F1FF] tracking-tight mb-4">
+          <h1 class="text-4xl md:text-5xl font-black text-[color:var(--wp-text-primary)] tracking-tight mb-4">
             WorldPulse Live Global Intelligence
           </h1>
-          <h2 class="text-xl md:text-2xl text-[#38BDF8] font-medium mb-6">
+          <h2 class="text-xl md:text-2xl text-[color:var(--wp-accent)] font-medium mb-6">
             Real-Time World Monitoring, Seismic Telemetry & Daily AI Briefings
           </h2>
-          <p class="text-base md:text-lg text-[#8FA5C2] max-w-3xl mx-auto mb-8">
+          <p class="text-base md:text-lg text-[color:var(--wp-text-secondary)] max-w-3xl mx-auto mb-8">
             WorldPulse aggregates verified news dispatches, earthquake telemetry from the USGS, wildfire and natural disaster tracking from NASA EONET, and economic signals into a cohesive command-center dashboard.
           </p>
           <div class="flex justify-center mb-12">
-            <img src="/og-image.png" alt="WorldPulse Global Situation Room Map and Incident Telemetry" width="1200" height="630" loading="lazy" class="max-w-full rounded-2xl border border-[#22D3EE]/30 shadow-2xl" />
+            <img src="/og-image.png" alt="WorldPulse Global Situation Room Map and Incident Telemetry" width="1200" height="630" loading="lazy" class="max-w-full rounded-2xl border border-[color:var(--wp-accent)]/30 shadow-2xl" />
           </div>
         </section>
         <section class="py-8">
-          <h2 class="text-2xl font-bold text-[#E6F1FF] mb-6">Core Capabilities</h2>
+          <h2 class="text-2xl font-bold text-[color:var(--wp-text-primary)] mb-6">Core Capabilities</h2>
           <ul class="grid md:grid-cols-3 gap-6">
-            <li class="p-6 rounded-xl border border-[#22D3EE]/20 bg-[#0A1830]">
-              <h3 class="text-lg font-bold text-[#22D3EE] mb-2">Live Situation Map</h3>
-              <p class="text-sm text-[#8FA5C2]">Interactive geospatial projection with categorized incident pins, conflict zones, and seismic tremors.</p>
+            <li class="p-6 rounded-xl border border-[color:var(--wp-accent)]/20 bg-[color:var(--wp-bg-secondary)]">
+              <h3 class="text-lg font-bold text-[color:var(--wp-accent)] mb-2">Live Situation Map</h3>
+              <p class="text-sm text-[color:var(--wp-text-secondary)]">Interactive geospatial projection with categorized incident pins, conflict zones, and seismic tremors.</p>
             </li>
-            <li class="p-6 rounded-xl border border-[#22D3EE]/20 bg-[#0A1830]">
-              <h3 class="text-lg font-bold text-[#22D3EE] mb-2">Top 10 Right Now</h3>
-              <p class="text-sm text-[#8FA5C2]">Objectively scored global developments ranked 1-10 with source corroboration and confidence signals.</p>
+            <li class="p-6 rounded-xl border border-[color:var(--wp-accent)]/20 bg-[color:var(--wp-bg-secondary)]">
+              <h3 class="text-lg font-bold text-[color:var(--wp-accent)] mb-2">Top 10 Right Now</h3>
+              <p class="text-sm text-[color:var(--wp-text-secondary)]">Objectively scored global developments ranked 1-10 with source corroboration and confidence signals.</p>
             </li>
-            <li class="p-6 rounded-xl border border-[#22D3EE]/20 bg-[#0A1830]">
-              <h3 class="text-lg font-bold text-[#22D3EE] mb-2">Daily AI Briefing</h3>
-              <p class="text-sm text-[#8FA5C2]">Crisp 200-word daily synthesis and 24-hour shift delta powered by Gemini AI with complete grounding citations.</p>
+            <li class="p-6 rounded-xl border border-[color:var(--wp-accent)]/20 bg-[color:var(--wp-bg-secondary)]">
+              <h3 class="text-lg font-bold text-[color:var(--wp-accent)] mb-2">Daily AI Briefing</h3>
+              <p class="text-sm text-[color:var(--wp-text-secondary)]">Crisp 200-word daily synthesis and 24-hour shift delta powered by Gemini AI with complete grounding citations.</p>
             </li>
           </ul>
         </section>
       </main>
-      <footer class="p-6 border-t border-[#22D3EE]/20 text-center text-sm text-[#8FA5C2]">
+      <footer class="p-6 border-t border-[color:var(--wp-accent)]/20 text-center text-sm text-[color:var(--wp-text-secondary)]">
         <p>&copy; 2026 WorldPulse. Public interest global news monitor. No personal tracking.</p>
       </footer>
     </div>

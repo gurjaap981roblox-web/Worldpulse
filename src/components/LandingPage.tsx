@@ -106,8 +106,8 @@ const GlowingOrbGlobe: React.FC<{ reduceMotion: boolean; isDark: boolean }> = ({
 
       // Outer cyan atmospheric halo
       const outerGrad = ctx.createRadialGradient(cx, cy, radius * 0.4, cx, cy, radius * 1.25);
-      outerGrad.addColorStop(0, isDark ? 'rgba(34, 211, 238, 0.28)' : 'rgba(2, 132, 199, 0.2)');
-      outerGrad.addColorStop(0.6, isDark ? 'rgba(8, 145, 178, 0.12)' : 'rgba(14, 165, 233, 0.08)');
+      outerGrad.addColorStop(0, isDark ? 'rgba(255,77,26, 0.28)' : 'rgba(255,77,26, 0.2)');
+      outerGrad.addColorStop(0.6, isDark ? 'rgba(255,77,26, 0.12)' : 'rgba(14, 165, 233, 0.08)');
       outerGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
       ctx.fillStyle = outerGrad;
       ctx.beginPath();
@@ -124,13 +124,13 @@ const GlowingOrbGlobe: React.FC<{ reduceMotion: boolean; isDark: boolean }> = ({
         radius
       );
       if (isDark) {
-        sphereGrad.addColorStop(0, '#0E2A47');
-        sphereGrad.addColorStop(0.55, '#07162C');
-        sphereGrad.addColorStop(1, '#050B16');
+        sphereGrad.addColorStop(0, '#171717');
+        sphereGrad.addColorStop(0.55, '#0D0D0D');
+        sphereGrad.addColorStop(1, '#000000');
       } else {
-        sphereGrad.addColorStop(0, '#E0F2FE');
-        sphereGrad.addColorStop(0.65, '#BAE6FD');
-        sphereGrad.addColorStop(1, '#7DD3FC');
+        sphereGrad.addColorStop(0, '#0D0D0D');
+        sphereGrad.addColorStop(0.65, '#D4D4D4');
+        sphereGrad.addColorStop(1, '#FF4D1A');
       }
 
       ctx.fillStyle = sphereGrad;
@@ -139,12 +139,12 @@ const GlowingOrbGlobe: React.FC<{ reduceMotion: boolean; isDark: boolean }> = ({
       ctx.fill();
 
       // Glowing rim border
-      ctx.strokeStyle = isDark ? 'rgba(34, 211, 238, 0.55)' : 'rgba(2, 132, 199, 0.45)';
+      ctx.strokeStyle = isDark ? 'rgba(255,77,26, 0.55)' : 'rgba(255,77,26, 0.45)';
       ctx.lineWidth = 1.5;
       ctx.stroke();
 
       // Latitude rings
-      ctx.strokeStyle = isDark ? 'rgba(34, 211, 238, 0.16)' : 'rgba(2, 132, 199, 0.16)';
+      ctx.strokeStyle = isDark ? 'rgba(255,77,26, 0.16)' : 'rgba(255,77,26, 0.16)';
       ctx.lineWidth = 1;
       for (const latDeg of [-60, -30, 0, 30, 60]) {
         const latRad = (latDeg * Math.PI) / 180;
@@ -178,7 +178,7 @@ const GlowingOrbGlobe: React.FC<{ reduceMotion: boolean; isDark: boolean }> = ({
           const pulse = prefersReduce ? 1 : 0.75 + 0.45 * Math.sin(time * 0.004 + idx);
 
           // Outer glow ring
-          ctx.fillStyle = `rgba(34, 211, 238, ${0.32 * alpha})`;
+          ctx.fillStyle = `rgba(255,77,26, ${0.32 * alpha})`;
           ctx.beginPath();
           ctx.arc(x, y, 6 * pulse, 0, Math.PI * 2);
           ctx.fill();
@@ -186,7 +186,7 @@ const GlowingOrbGlobe: React.FC<{ reduceMotion: boolean; isDark: boolean }> = ({
           // Bright city core dot
           ctx.fillStyle = isDark
             ? `rgba(230, 241, 255, ${alpha})`
-            : `rgba(2, 132, 199, ${alpha})`;
+            : `rgba(255,77,26, ${alpha})`;
           ctx.beginPath();
           ctx.arc(x, y, 2.6, 0, Math.PI * 2);
           ctx.fill();
@@ -334,7 +334,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
   return (
     <div
       className={`min-h-screen wp-grain-bg transition-colors duration-200 ${
-        isDark ? 'bg-[#050B16] text-[#E6F1FF]' : 'bg-[#F0F6FC] text-[#050B16]'
+        isDark ? 'bg-[color:var(--wp-bg-primary)] text-[color:var(--wp-text-primary)]' : 'bg-[color:var(--wp-bg-primary)] text-[color:var(--wp-text-primary)]'
       }`}
     >
       {/* Skip to content link */}
@@ -356,7 +356,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             }}
             className="flex items-center gap-2.5 font-editorial text-lg sm:text-xl font-extrabold tracking-tight shrink-0"
           >
-            <span className="w-3 h-3 rounded-full bg-[#22D3EE] shadow-[0_0_14px_#22D3EE]" />
+            <span className="w-3 h-3 rounded-full bg-[color:var(--wp-accent)] shadow-[0_0_14px_#FF4D1A]" />
             <span>WorldPulse</span>
           </a>
 
@@ -365,16 +365,16 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             aria-label="Landing page navigation"
             className="hidden md:flex items-center gap-6 text-xs font-mono-tabular"
           >
-            <a href="#how-it-works" className="hover:text-[#22D3EE] transition-colors">
+            <a href="#how-it-works" className="hover:text-[color:var(--wp-accent)] transition-colors">
               How it works
             </a>
-            <a href="#features" className="hover:text-[#22D3EE] transition-colors">
+            <a href="#features" className="hover:text-[color:var(--wp-accent)] transition-colors">
               Features
             </a>
-            <a href="#languages" className="hover:text-[#22D3EE] transition-colors">
+            <a href="#languages" className="hover:text-[color:var(--wp-accent)] transition-colors">
               Languages
             </a>
-            <a href="#faq" className="hover:text-[#22D3EE] transition-colors">
+            <a href="#faq" className="hover:text-[color:var(--wp-accent)] transition-colors">
               FAQ
             </a>
           </nav>
@@ -385,7 +385,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               role="group"
               aria-label="Switch interface language"
               className={`flex items-center rounded-full border p-0.5 text-xs font-mono-tabular ${
-                isDark ? 'border-cyan-500/30 bg-[#0A1830]' : 'border-cyan-700/25 bg-white'
+                isDark ? 'border-[color:var(--wp-border)] bg-[color:var(--wp-bg-secondary)]' : 'border-[color:var(--wp-border)] bg-white'
               }`}
             >
               {(
@@ -401,10 +401,10 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                   onClick={() => handleLanguageChange(l.code)}
                   className={`min-h-[38px] px-2.5 rounded-full font-semibold transition-colors cursor-pointer ${
                     settings.language === l.code
-                      ? 'bg-[#22D3EE] text-[#050B16] font-bold shadow-[0_0_10px_rgba(34,211,238,0.4)]'
+                      ? 'bg-[color:var(--wp-accent)] text-[color:var(--wp-on-accent)] font-bold shadow-[0_0_10px_rgba(255,77,26,0.4)]'
                       : isDark
-                      ? 'text-[#8FA5C2] hover:text-[#22D3EE]'
-                      : 'text-[#1E3A5F] hover:text-[#0284C7]'
+                      ? 'text-[color:var(--wp-text-secondary)] hover:text-[color:var(--wp-accent)]'
+                      : 'text-[color:var(--wp-text-secondary)] hover:text-[color:var(--wp-accent)]'
                   }`}
                 >
                   {l.label}
@@ -418,8 +418,8 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
               className={`min-h-[44px] min-w-[44px] rounded-full border flex items-center justify-center transition-colors cursor-pointer ${
                 isDark
-                  ? 'border-cyan-500/30 bg-[#0A1830] text-[#8FA5C2] hover:text-[#22D3EE] hover:border-cyan-400'
-                  : 'border-cyan-700/25 bg-white text-[#1E3A5F] hover:text-[#0284C7]'
+                  ? 'border-[color:var(--wp-border)] bg-[color:var(--wp-bg-secondary)] text-[color:var(--wp-text-secondary)] hover:text-[color:var(--wp-accent)] hover:border-[color:var(--wp-border-strong)]'
+                  : 'border-[color:var(--wp-border)] bg-white text-[color:var(--wp-text-secondary)] hover:text-[color:var(--wp-accent)]'
               }`}
             >
               {isDark ? <Sun className="w-4 h-4 text-amber-300" /> : <Moon className="w-4 h-4 text-cyan-600" />}
@@ -432,7 +432,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 className="wp-btn-secondary px-3.5 py-2 text-xs font-mono-tabular inline-flex items-center gap-1.5 cursor-pointer"
                 title="Install WorldPulse on your device"
               >
-                <Download className="w-3.5 h-3.5 text-[#22D3EE]" />
+                <Download className="w-3.5 h-3.5 text-[color:var(--wp-accent)]" />
                 <span>Install app</span>
               </button>
             )}
@@ -456,7 +456,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 className="wp-btn-secondary px-2.5 py-2 text-xs font-mono-tabular inline-flex items-center gap-1 cursor-pointer"
                 title="Install App"
               >
-                <Download className="w-3.5 h-3.5 text-[#22D3EE]" />
+                <Download className="w-3.5 h-3.5 text-[color:var(--wp-accent)]" />
                 <span className="text-[11px]">Install</span>
               </button>
             )}
@@ -473,7 +473,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               aria-label="Toggle navigation menu"
               aria-expanded={mobileMenuOpen}
               className={`min-h-[44px] min-w-[44px] rounded-full border flex items-center justify-center cursor-pointer ${
-                isDark ? 'border-cyan-500/35 text-[#8FA5C2]' : 'border-cyan-700/30 text-[#1E3A5F]'
+                isDark ? 'border-[color:var(--wp-border)] text-[color:var(--wp-text-secondary)]' : 'border-[color:var(--wp-border)] text-[color:var(--wp-text-secondary)]'
               }`}
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -514,7 +514,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 FAQ
               </a>
             </div>
-            <div className="flex items-center justify-between pt-2 border-t border-cyan-500/20">
+            <div className="flex items-center justify-between pt-2 border-t border-[color:var(--wp-border)]">
               <div className="flex gap-1">
                 {(['en', 'hi', 'pa'] as const).map((code) => (
                   <button
@@ -523,8 +523,8 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                     onClick={() => handleLanguageChange(code)}
                     className={`min-h-[44px] px-3 rounded-full text-xs font-mono-tabular ${
                       settings.language === code
-                        ? 'bg-[#22D3EE] text-[#050B16] font-bold'
-                        : 'border border-cyan-500/30'
+                        ? 'bg-[color:var(--wp-accent)] text-[color:var(--wp-on-accent)] font-bold'
+                        : 'border border-[color:var(--wp-border)]'
                     }`}
                   >
                     {code === 'en' ? 'English' : code === 'hi' ? 'हिन्दी' : 'ਪੰਜਾਬੀ'}
@@ -535,7 +535,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 type="button"
                 onClick={handleToggleTheme}
                 aria-label="Toggle theme"
-                className="min-h-[44px] min-w-[44px] rounded-full border border-cyan-500/35 flex items-center justify-center"
+                className="min-h-[44px] min-w-[44px] rounded-full border border-[color:var(--wp-border)] flex items-center justify-center"
               >
                 {isDark ? <Sun className="w-4 h-4 text-amber-300" /> : <Moon className="w-4 h-4 text-cyan-600" />}
               </button>
@@ -557,7 +557,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
 
           <div className="relative z-10 max-w-3xl mx-auto space-y-6">
             {/* Small Live Badge */}
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-cyan-500/35 bg-cyan-500/10 text-xs font-mono-tabular text-cyan-300 shadow-[0_0_24px_rgba(34,211,238,0.25)]">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[color:var(--wp-border)] bg-cyan-500/10 text-xs font-mono-tabular text-cyan-300 shadow-[0_0_24px_rgba(255,77,26,0.25)]">
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
               <span>{labels.liveBadge}</span>
             </div>
@@ -568,7 +568,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 <button
                   type="button"
                   onClick={() => handleOpenApp()}
-                  className="min-h-[44px] px-4 py-1.5 rounded-full bg-cyan-500/15 border border-cyan-400/40 text-xs font-mono-tabular text-cyan-100 inline-flex items-center gap-2 hover:bg-cyan-500/25 cursor-pointer transition-colors"
+                  className="min-h-[44px] px-4 py-1.5 rounded-full bg-cyan-500/15 border border-[color:var(--wp-border-strong)] text-xs font-mono-tabular text-cyan-100 inline-flex items-center gap-2 hover:bg-cyan-500/25 cursor-pointer transition-colors"
                 >
                   <Sparkles className="w-3.5 h-3.5 text-cyan-400" />
                   <span>Returning visitor detected — Jump straight to your live dashboard</span>
@@ -578,14 +578,23 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             )}
 
             {/* Big Centred Headline */}
-            <h1 className="font-editorial text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-[1.08] text-balance">
-              {labels.heroHeadline}
+            <h1 className="font-editorial text-5xl sm:text-7xl md:text-8xl font-black tracking-[-0.05em] leading-[0.92] text-balance uppercase">
+              {(() => {
+                const parts = String(labels.heroHeadline).split(/(?<=[.।])\s+/);
+                if (parts.length < 2) return labels.heroHeadline;
+                return (
+                  <>
+                    <span className="block">{parts[0]}</span>
+                    <span className="block text-[color:var(--wp-accent)]">{parts.slice(1).join(' ')}</span>
+                  </>
+                );
+              })()}
             </h1>
 
             {/* Short Subheading about the last 24 hours */}
             <p
               className={`text-base sm:text-lg max-w-2xl mx-auto leading-relaxed ${
-                isDark ? 'text-[#8FA5C2]' : 'text-[#1E3A5F]'
+                isDark ? 'text-[color:var(--wp-text-secondary)]' : 'text-[color:var(--wp-text-secondary)]'
               }`}
             >
               {labels.heroSubhead}
@@ -622,10 +631,10 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                   onChange={(e) => setHeroQuestion(e.target.value)}
                   placeholder={labels.askWorldPlaceholder}
                   aria-label="Ask the world anything"
-                  className={`w-full min-h-[48px] pl-11 pr-4 py-2.5 rounded-full border text-sm font-mono-tabular focus:outline-none focus:border-cyan-400 transition-colors ${
+                  className={`w-full min-h-[48px] pl-11 pr-4 py-2.5 rounded-full border text-sm font-mono-tabular focus:outline-none focus:border-[color:var(--wp-border-strong)] transition-colors ${
                     isDark
-                      ? 'bg-[#0A1830]/90 border-cyan-500/35 text-white placeholder:text-[#64748B]'
-                      : 'bg-white border-cyan-700/25 text-black placeholder:text-[#64748B]'
+                      ? 'bg-[color:var(--wp-bg-secondary)]/90 border-[color:var(--wp-border)] text-white placeholder:text-[color:var(--wp-text-muted)]'
+                      : 'bg-white border-[color:var(--wp-border)] text-black placeholder:text-[color:var(--wp-text-muted)]'
                   }`}
                 />
               </div>
@@ -652,17 +661,17 @@ export const LandingPage: React.FC<LandingPageProps> = ({
            ===================================================================== */}
         <section aria-label="Live dashboard preview" className="relative">
           <div className="text-center mb-6 space-y-1">
-            <span className="text-xs font-mono-tabular uppercase tracking-widest text-[#22D3EE] font-semibold">
+            <span className="text-xs font-mono-tabular uppercase tracking-widest text-[color:var(--wp-accent)] font-semibold">
               LIVE SITUATION DESK PREVIEW
             </span>
-            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">
+            <h2 className="font-editorial text-3xl sm:text-5xl font-black tracking-[-0.04em] leading-[1.02]">
               A calm command centre for the entire planet
             </h2>
           </div>
 
-          <div className="wp-glass-card wp-float-preview p-4 sm:p-6 border border-cyan-500/35 shadow-[0_0_55px_-10px_rgba(34,211,238,0.25)]">
+          <div className="wp-glass-card wp-float-preview p-4 sm:p-6 border border-[color:var(--wp-border)] shadow-[0_0_55px_-10px_rgba(255,77,26,0.25)]">
             {/* Mock Browser Frame Top Bar */}
-            <div className="flex items-center justify-between pb-3 mb-4 border-b border-cyan-500/20 text-xs font-mono-tabular">
+            <div className="flex items-center justify-between pb-3 mb-4 border-b border-[color:var(--wp-border)] text-xs font-mono-tabular">
               <div className="flex items-center gap-2">
                 <span className="w-2.5 h-2.5 rounded-full bg-rose-500/80" />
                 <span className="w-2.5 h-2.5 rounded-full bg-amber-400/80" />
@@ -674,7 +683,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               <button
                 type="button"
                 onClick={() => handleOpenApp()}
-                className="min-h-[44px] px-3.5 py-1 rounded-full bg-cyan-500/15 border border-cyan-500/30 text-cyan-300 hover:bg-cyan-500/25 cursor-pointer transition-colors"
+                className="min-h-[44px] px-3.5 py-1 rounded-full bg-cyan-500/15 border border-[color:var(--wp-border)] text-cyan-300 hover:bg-cyan-500/25 cursor-pointer transition-colors"
               >
                 Enter Interactive View →
               </button>
@@ -684,11 +693,11 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               {/* Left Preview: Executive Briefing + Mini Map Status */}
               <div
                 className={`lg:col-span-7 p-4 rounded-2xl border flex flex-col justify-between space-y-4 ${
-                  isDark ? 'bg-[#050B16]/85 border-cyan-500/25' : 'bg-white border-cyan-700/20'
+                  isDark ? 'bg-[color:var(--wp-bg-primary)]/85 border-[color:var(--wp-border)]' : 'bg-white border-[color:var(--wp-border)]'
                 }`}
               >
                 <div className="space-y-2">
-                  <div className="text-[11px] font-mono-tabular uppercase tracking-wider text-[#22D3EE] font-semibold">
+                  <div className="text-[11px] font-mono-tabular uppercase tracking-wider text-[color:var(--wp-accent)] font-semibold">
                     Executive Daily Briefing · Live Synthesis
                   </div>
                   <h3 className="text-base sm:text-lg font-bold leading-snug">
@@ -696,24 +705,24 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                       top5Stories[0]?.headline ||
                       'Monitoring live global dispatches, seismic activity, and sovereign market shifts'}
                   </h3>
-                  <p className={`text-xs leading-relaxed ${isDark ? 'text-[#8FA5C2]' : 'text-[#1E3A5F]'}`}>
+                  <p className={`text-xs leading-relaxed ${isDark ? 'text-[color:var(--wp-text-secondary)]' : 'text-[color:var(--wp-text-secondary)]'}`}>
                     {briefing?.highlights?.[0] ||
                       top5Stories[0]?.summary ||
                       'Real-time dispatches verified across international news wires and public sensors.'}
                   </p>
                 </div>
 
-                <div className="grid grid-cols-3 gap-2 pt-2 border-t border-cyan-500/15 text-xs font-mono-tabular">
-                  <div className="p-2.5 rounded-xl bg-cyan-500/10 border border-cyan-500/20">
-                    <div className="text-[10px] text-[#22D3EE]">STORIES</div>
+                <div className="grid grid-cols-3 gap-2 pt-2 border-t border-[color:var(--wp-border)] text-xs font-mono-tabular">
+                  <div className="p-2.5 rounded-xl bg-cyan-500/10 border border-[color:var(--wp-border)]">
+                    <div className="text-[10px] text-[color:var(--wp-accent)]">STORIES</div>
                     <div className="text-base font-bold">{stats.totalStories}</div>
                   </div>
-                  <div className="p-2.5 rounded-xl bg-cyan-500/10 border border-cyan-500/20">
-                    <div className="text-[10px] text-[#22D3EE]">COUNTRIES</div>
+                  <div className="p-2.5 rounded-xl bg-cyan-500/10 border border-[color:var(--wp-border)]">
+                    <div className="text-[10px] text-[color:var(--wp-accent)]">COUNTRIES</div>
                     <div className="text-base font-bold">{stats.countriesCount}</div>
                   </div>
-                  <div className="p-2.5 rounded-xl bg-cyan-500/10 border border-cyan-500/20">
-                    <div className="text-[10px] text-[#22D3EE]">UPDATED</div>
+                  <div className="p-2.5 rounded-xl bg-cyan-500/10 border border-[color:var(--wp-border)]">
+                    <div className="text-[10px] text-[color:var(--wp-accent)]">UPDATED</div>
                     <div className="text-xs font-bold truncate">{stats.lastUpdatedStr}</div>
                   </div>
                 </div>
@@ -722,15 +731,15 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               {/* Right Preview: Live Top 5 Priority Dispatches */}
               <div
                 className={`lg:col-span-5 p-4 rounded-2xl border space-y-2.5 ${
-                  isDark ? 'bg-[#050B16]/85 border-cyan-500/25' : 'bg-white border-cyan-700/20'
+                  isDark ? 'bg-[color:var(--wp-bg-primary)]/85 border-[color:var(--wp-border)]' : 'bg-white border-[color:var(--wp-border)]'
                 }`}
               >
-                <div className="flex items-center justify-between text-[11px] font-mono-tabular uppercase tracking-wider text-[#22D3EE] font-semibold">
+                <div className="flex items-center justify-between text-[11px] font-mono-tabular uppercase tracking-wider text-[color:var(--wp-accent)] font-semibold">
                   <span>Top 5 Priority Dispatches</span>
                   <span className="text-[10px] opacity-75">Live</span>
                 </div>
                 {top5Stories.length === 0 ? (
-                  <p className="text-xs font-mono-tabular py-6 text-[#64748B]">
+                  <p className="text-xs font-mono-tabular py-6 text-[color:var(--wp-text-muted)]">
                     {labels.collectingData}
                   </p>
                 ) : (
@@ -739,7 +748,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                       key={st.id}
                       type="button"
                       onClick={() => handleOpenApp(undefined, st)}
-                      className="w-full text-left p-2 rounded-xl border border-cyan-500/20 hover:border-cyan-400/60 bg-cyan-500/5 transition-colors block cursor-pointer"
+                      className="w-full text-left p-2 rounded-xl border border-[color:var(--wp-border)] hover:border-[color:var(--wp-border-strong)] bg-cyan-500/5 transition-colors block cursor-pointer"
                     >
                       <div className="flex items-center justify-between text-[10px] font-mono-tabular text-cyan-400">
                         <span>
@@ -785,14 +794,14 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 sub: 'Wires, sensors & central banks',
               },
             ].map((item) => (
-              <div key={item.label} className="wp-glass-card p-5 text-center space-y-1 border border-cyan-500/25">
-                <div className="text-xs font-mono-tabular uppercase tracking-wider text-[#22D3EE]">
+              <div key={item.label} className="wp-glass-card p-5 text-center space-y-1 border border-[color:var(--wp-border)]">
+                <div className="text-xs font-mono-tabular uppercase tracking-wider text-[color:var(--wp-accent)]">
                   {item.label}
                 </div>
                 <div className="text-2xl sm:text-3xl font-extrabold font-mono-tabular">
                   {item.value}
                 </div>
-                <div className="text-[11px] text-[#8FA5C2]">{item.sub}</div>
+                <div className="text-[11px] text-[color:var(--wp-text-secondary)]">{item.sub}</div>
               </div>
             ))}
           </div>
@@ -802,7 +811,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             SECTION 5: "POWERED BY TRUSTED DATA" STRIP
            ===================================================================== */}
         <section aria-label="Powered by trusted data sources" className="text-center space-y-4">
-          <div className="text-xs font-mono-tabular uppercase tracking-widest text-[#22D3EE] font-semibold">
+          <div className="text-xs font-mono-tabular uppercase tracking-widest text-[color:var(--wp-accent)] font-semibold">
             POWERED BY PUBLIC WIRES &amp; SCIENTIFIC SENSORS
           </div>
           <div className="flex flex-wrap items-center justify-center gap-2.5">
@@ -811,8 +820,8 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 key={srcName}
                 className={`px-4 py-2 rounded-full border text-xs font-mono-tabular font-bold tracking-wider uppercase ${
                   isDark
-                    ? 'bg-[#0A1830] border-cyan-500/30 text-[#E6F1FF]'
-                    : 'bg-white border-cyan-700/25 text-[#1E3A5F]'
+                    ? 'bg-[color:var(--wp-bg-secondary)] border-[color:var(--wp-border)] text-[color:var(--wp-text-primary)]'
+                    : 'bg-white border-[color:var(--wp-border)] text-[color:var(--wp-text-secondary)]'
                 }`}
               >
                 {srcName}
@@ -837,10 +846,10 @@ export const LandingPage: React.FC<LandingPageProps> = ({
         <section aria-label="Live top stories" className="space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
             <div>
-              <span className="text-xs font-mono-tabular uppercase tracking-widest text-[#22D3EE] font-semibold">
+              <span className="text-xs font-mono-tabular uppercase tracking-widest text-[color:var(--wp-accent)] font-semibold">
                 LIVE TELEMETRY DISPATCHES
               </span>
-              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight mt-1">
+              <h2 className="font-editorial text-3xl sm:text-5xl font-black tracking-[-0.04em] leading-[1.02] mt-1">
                 Top 5 stories happening right now
               </h2>
             </div>
@@ -855,7 +864,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
           </div>
 
           {top5Stories.length === 0 ? (
-            <div className="wp-glass-card p-8 text-center text-sm font-mono-tabular text-[#8FA5C2]">
+            <div className="wp-glass-card p-8 text-center text-sm font-mono-tabular text-[color:var(--wp-text-secondary)]">
               {labels.collectingData}
             </div>
           ) : (
@@ -863,7 +872,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               {top5Stories.map((story, i) => (
                 <article
                   key={story.id}
-                  className="wp-glass-card wp-glass-card-lift p-4.5 flex flex-col justify-between space-y-3.5 border border-cyan-500/25"
+                  className="wp-glass-card wp-glass-card-lift p-4.5 flex flex-col justify-between space-y-3.5 border border-[color:var(--wp-border)]"
                 >
                   <div className="space-y-2">
                     <div className="flex items-center justify-between gap-2 text-xs font-mono-tabular">
@@ -873,8 +882,8 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                       <span
                         className="px-2 py-0.5 rounded-full text-[10px] font-semibold border shrink-0"
                         style={{
-                          borderColor: `${TOPIC_COLORS[story.topic]?.hex || '#22D3EE'}66`,
-                          color: TOPIC_COLORS[story.topic]?.hex || '#22D3EE',
+                          borderColor: `${TOPIC_COLORS[story.topic]?.hex || '#FF4D1A'}66`,
+                          color: TOPIC_COLORS[story.topic]?.hex || '#FF4D1A',
                         }}
                       >
                         {story.topic}
@@ -884,15 +893,15 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                     <h3 className="text-sm font-bold leading-snug line-clamp-2">{story.headline}</h3>
                     <p
                       className={`text-xs leading-relaxed line-clamp-3 ${
-                        isDark ? 'text-[#8FA5C2]' : 'text-[#1E3A5F]'
+                        isDark ? 'text-[color:var(--wp-text-secondary)]' : 'text-[color:var(--wp-text-secondary)]'
                       }`}
                     >
                       {story.summary}
                     </p>
                   </div>
 
-                  <div className="pt-2.5 border-t border-cyan-500/20 flex items-center justify-between text-xs font-mono-tabular">
-                    <span className="text-[11px] text-[#8FA5C2]">
+                  <div className="pt-2.5 border-t border-[color:var(--wp-border)] flex items-center justify-between text-xs font-mono-tabular">
+                    <span className="text-[11px] text-[color:var(--wp-text-secondary)]">
                       Imp <strong>{story.importance.toFixed(1)}/10</strong>
                     </span>
                     <button
@@ -915,10 +924,10 @@ export const LandingPage: React.FC<LandingPageProps> = ({
            ===================================================================== */}
         <section id="how-it-works" className="space-y-6">
           <div className="text-center space-y-1">
-            <span className="text-xs font-mono-tabular uppercase tracking-widest text-[#22D3EE] font-semibold">
+            <span className="text-xs font-mono-tabular uppercase tracking-widest text-[color:var(--wp-accent)] font-semibold">
               ARCHITECTURE &amp; PIPELINE
             </span>
-            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">
+            <h2 className="font-editorial text-3xl sm:text-5xl font-black tracking-[-0.04em] leading-[1.02]">
               How WorldPulse works in 3 steps
             </h2>
           </div>
@@ -941,12 +950,12 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 desc: 'Inspect the interactive world map, read or listen to the Daily Briefing in English, Hindi, or Punjabi, and see what escalated or faded in the last 24 hours.',
               },
             ].map((item) => (
-              <div key={item.step} className="wp-glass-card p-6 space-y-2.5 border border-cyan-500/25">
-                <div className="text-xs font-mono-tabular font-bold text-[#22D3EE]">
+              <div key={item.step} className="wp-glass-card p-6 space-y-2.5 border border-[color:var(--wp-border)]">
+                <div className="text-xs font-mono-tabular font-bold text-[color:var(--wp-accent)]">
                   {item.step}
                 </div>
-                <h3 className="text-lg font-bold">{item.title}</h3>
-                <p className={`text-xs sm:text-sm leading-relaxed ${isDark ? 'text-[#8FA5C2]' : 'text-[#1E3A5F]'}`}>
+                <h3 className="font-editorial text-xl font-extrabold tracking-[-0.025em]">{item.title}</h3>
+                <p className={`text-xs sm:text-sm leading-relaxed ${isDark ? 'text-[color:var(--wp-text-secondary)]' : 'text-[color:var(--wp-text-secondary)]'}`}>
                   {item.desc}
                 </p>
               </div>
@@ -959,10 +968,10 @@ export const LandingPage: React.FC<LandingPageProps> = ({
            ===================================================================== */}
         <section id="features" className="space-y-6">
           <div className="text-center space-y-1">
-            <span className="text-xs font-mono-tabular uppercase tracking-widest text-[#22D3EE] font-semibold">
+            <span className="text-xs font-mono-tabular uppercase tracking-widest text-[color:var(--wp-accent)] font-semibold">
               BUILT FOR CLARITY
             </span>
-            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">
+            <h2 className="font-editorial text-3xl sm:text-5xl font-black tracking-[-0.04em] leading-[1.02]">
               Everything you need to track the world
             </h2>
           </div>
@@ -1002,12 +1011,12 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 desc: 'Summarize major public addresses, central bank remarks, and UN summits by date & place.',
               },
             ].map((feat) => (
-              <div key={feat.title} className="wp-glass-card wp-glass-card-lift p-5 space-y-2 border border-cyan-500/20">
-                <div className="w-8 h-8 rounded-xl bg-cyan-500/15 border border-cyan-500/35 flex items-center justify-center text-cyan-400">
+              <div key={feat.title} className="wp-glass-card wp-glass-card-lift p-5 space-y-2 border border-[color:var(--wp-border)]">
+                <div className="w-8 h-8 rounded-xl bg-cyan-500/15 border border-[color:var(--wp-border)] flex items-center justify-center text-cyan-400">
                   <Sparkles className="w-4 h-4" />
                 </div>
-                <h3 className="text-base font-bold">{feat.title}</h3>
-                <p className={`text-xs leading-relaxed ${isDark ? 'text-[#8FA5C2]' : 'text-[#1E3A5F]'}`}>
+                <h3 className="font-editorial text-lg font-extrabold tracking-[-0.02em]">{feat.title}</h3>
+                <p className={`text-xs leading-relaxed ${isDark ? 'text-[color:var(--wp-text-secondary)]' : 'text-[color:var(--wp-text-secondary)]'}`}>
                   {feat.desc}
                 </p>
               </div>
@@ -1016,30 +1025,30 @@ export const LandingPage: React.FC<LandingPageProps> = ({
 
           {/* Two Highlighted Wide Cards: Hindi/Punjabi & Listen to the Briefing */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5 pt-2">
-            <div className="wp-glass-card p-6 border border-cyan-500/35 space-y-3">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/15 text-cyan-300 text-xs font-mono-tabular font-semibold border border-cyan-500/30">
+            <div className="wp-glass-card p-6 border border-[color:var(--wp-border)] space-y-3">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/15 text-cyan-300 text-xs font-mono-tabular font-semibold border border-[color:var(--wp-border)]">
                 <Languages className="w-3.5 h-3.5" />
                 <span>Multilingual Intelligence · English · हिन्दी · ਪੰਜਾਬੀ</span>
               </div>
-              <h3 className="text-xl font-bold">
+              <h3 className="font-editorial text-2xl font-extrabold tracking-[-0.03em]">
                 Native support for English, Hindi, and Punjabi
               </h3>
-              <p className={`text-xs sm:text-sm leading-relaxed ${isDark ? 'text-[#8FA5C2]' : 'text-[#1E3A5F]'}`}>
+              <p className={`text-xs sm:text-sm leading-relaxed ${isDark ? 'text-[color:var(--wp-text-secondary)]' : 'text-[color:var(--wp-text-secondary)]'}`}>
                 Switch the entire dashboard interface or translate any global dispatch on demand into
                 Hindi (हिन्दी) or Punjabi (ਪੰਜਾਬੀ), complete with a dedicated India &amp; Punjab
                 quick filter.
               </p>
             </div>
 
-            <div className="wp-glass-card p-6 border border-cyan-500/35 space-y-3">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/15 text-cyan-300 text-xs font-mono-tabular font-semibold border border-cyan-500/30">
+            <div className="wp-glass-card p-6 border border-[color:var(--wp-border)] space-y-3">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/15 text-cyan-300 text-xs font-mono-tabular font-semibold border border-[color:var(--wp-border)]">
                 <Volume2 className="w-3.5 h-3.5" />
                 <span>Hands-Free Audio Briefing</span>
               </div>
-              <h3 className="text-xl font-bold">
+              <h3 className="font-editorial text-2xl font-extrabold tracking-[-0.03em]">
                 Listen to the Daily Briefing &amp; Top 10 stories
               </h3>
-              <p className={`text-xs sm:text-sm leading-relaxed ${isDark ? 'text-[#8FA5C2]' : 'text-[#1E3A5F]'}`}>
+              <p className={`text-xs sm:text-sm leading-relaxed ${isDark ? 'text-[color:var(--wp-text-secondary)]' : 'text-[color:var(--wp-text-secondary)]'}`}>
                 Use built-in browser text-to-speech with play, pause, stop, 0.75x–1.5x speed
                 control, and automatic voice selection for English (en-IN), Hindi (hi-IN), and
                 Punjabi (pa-IN).
@@ -1053,10 +1062,10 @@ export const LandingPage: React.FC<LandingPageProps> = ({
            ===================================================================== */}
         <section id="languages" className="space-y-6">
           <div className="text-center space-y-1">
-            <span className="text-xs font-mono-tabular uppercase tracking-widest text-[#22D3EE] font-semibold">
+            <span className="text-xs font-mono-tabular uppercase tracking-widest text-[color:var(--wp-accent)] font-semibold">
               THREE SCRIPTS · ONE GLOBAL FEED
             </span>
-            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">
+            <h2 className="font-editorial text-3xl sm:text-5xl font-black tracking-[-0.04em] leading-[1.02]">
               Read the world in English, हिन्दी, or ਪੰਜਾਬੀ
             </h2>
           </div>
@@ -1085,11 +1094,11 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                   'ਗਲੋਬਲ ਕੇਂਦਰੀ ਬੈਂਕਾਂ ਅਤੇ ਊਰਜਾ ਬਾਜ਼ਾਰਾਂ ਵਿੱਚ ਹਲਚਲ; 40 ਤੋਂ ਵੱਧ ਦੇਸ਼ਾਂ ਤੋਂ ਪ੍ਰਮੁੱਖ ਕੂਟਨੀਤਕ ਅਤੇ ਭੂਚਾਲ ਸਬੰਧੀ ਖਬਰਾਂ ਦਰਜ।',
               },
             ].map((item) => (
-              <div key={item.code} className="wp-glass-card p-5 flex flex-col justify-between space-y-4 border border-cyan-500/25">
+              <div key={item.code} className="wp-glass-card p-5 flex flex-col justify-between space-y-4 border border-[color:var(--wp-border)]">
                 <div className="space-y-2">
                   <div className="flex items-center justify-between text-xs font-mono-tabular">
                     <span className="font-bold text-cyan-300">{item.name}</span>
-                    <span className="text-[#8FA5C2]">{item.scriptTag}</span>
+                    <span className="text-[color:var(--wp-text-secondary)]">{item.scriptTag}</span>
                   </div>
                   <p className="text-sm leading-relaxed font-medium">&ldquo;{item.sample}&rdquo;</p>
                 </div>
@@ -1111,13 +1120,13 @@ export const LandingPage: React.FC<LandingPageProps> = ({
         {/* =====================================================================
             SECTION 10: TRUST SECTION (Verification & AI Transparency)
            ===================================================================== */}
-        <section className="wp-glass-card p-6 sm:p-8 space-y-5 border border-cyan-500/30">
+        <section className="wp-glass-card p-6 sm:p-8 space-y-5 border border-[color:var(--wp-border)]">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div className="space-y-1">
-              <span className="text-xs font-mono-tabular uppercase tracking-widest text-[#22D3EE] font-semibold">
+              <span className="text-xs font-mono-tabular uppercase tracking-widest text-[color:var(--wp-accent)] font-semibold">
                 VERIFICATION &amp; TRANSPARENCY
               </span>
-              <h2 className="text-2xl font-bold">
+              <h2 className="font-editorial text-3xl font-black tracking-[-0.035em]">
                 AI-generated summaries — always check the original sources
               </h2>
             </div>
@@ -1147,29 +1156,29 @@ export const LandingPage: React.FC<LandingPageProps> = ({
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
-            <div className="p-4 rounded-xl border border-cyan-500/25 space-y-1 bg-cyan-500/5">
+            <div className="p-4 rounded-xl border border-[color:var(--wp-border)] space-y-1 bg-cyan-500/5">
               <div className="font-mono-tabular font-bold text-cyan-400">
                 Direct Source Attribution
               </div>
-              <p className={isDark ? 'text-[#8FA5C2]' : 'text-[#1E3A5F]'}>
+              <p className={isDark ? 'text-[color:var(--wp-text-secondary)]' : 'text-[color:var(--wp-text-secondary)]'}>
                 Every story card displays source-type badges (Wire, Broadcaster, Newspaper,
                 Government/Sensor) and links directly to the original report.
               </p>
             </div>
-            <div className="p-4 rounded-xl border border-cyan-500/25 space-y-1 bg-cyan-500/5">
+            <div className="p-4 rounded-xl border border-[color:var(--wp-border)] space-y-1 bg-cyan-500/5">
               <div className="font-mono-tabular font-bold text-cyan-400">
                 Confidence &amp; Contradiction Checks
               </div>
-              <p className={isDark ? 'text-[#8FA5C2]' : 'text-[#1E3A5F]'}>
+              <p className={isDark ? 'text-[color:var(--wp-text-secondary)]' : 'text-[color:var(--wp-text-secondary)]'}>
                 We show a 5-dot source diversity meter, a confidence score, and a &ldquo;Sources
                 differ&rdquo; tag when outlets report varying figures.
               </p>
             </div>
-            <div className="p-4 rounded-xl border border-cyan-500/25 space-y-1 bg-cyan-500/5">
+            <div className="p-4 rounded-xl border border-[color:var(--wp-border)] space-y-1 bg-cyan-500/5">
               <div className="font-mono-tabular font-bold text-cyan-400">
                 One-Click Issue Reporting
               </div>
-              <p className={isDark ? 'text-[#8FA5C2]' : 'text-[#1E3A5F]'}>
+              <p className={isDark ? 'text-[color:var(--wp-text-secondary)]' : 'text-[color:var(--wp-text-secondary)]'}>
                 Spot an inaccurate summary? Every AI briefing and story card includes a prefilled
                 &ldquo;Report wrong answer / issue&rdquo; button.
               </p>
@@ -1182,10 +1191,10 @@ export const LandingPage: React.FC<LandingPageProps> = ({
            ===================================================================== */}
         <section id="faq" className="max-w-3xl mx-auto space-y-6">
           <div className="text-center space-y-1">
-            <span className="text-xs font-mono-tabular uppercase tracking-widest text-[#22D3EE] font-semibold">
+            <span className="text-xs font-mono-tabular uppercase tracking-widest text-[color:var(--wp-accent)] font-semibold">
               FREQUENTLY ASKED QUESTIONS
             </span>
-            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">
+            <h2 className="font-editorial text-3xl sm:text-5xl font-black tracking-[-0.04em] leading-[1.02]">
               Common questions about WorldPulse
             </h2>
           </div>
@@ -1194,7 +1203,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             {FAQ_ITEMS.map((item, idx) => {
               const isOpen = openFaqIndex === idx;
               return (
-                <div key={item.q} className="wp-glass-card overflow-hidden border border-cyan-500/25">
+                <div key={item.q} className="wp-glass-card overflow-hidden border border-[color:var(--wp-border)]">
                   <button
                     type="button"
                     onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
@@ -1210,8 +1219,8 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                   </button>
                   {isOpen && (
                     <div
-                      className={`px-5 pb-4 text-xs sm:text-sm leading-relaxed border-t border-cyan-500/15 pt-3 ${
-                        isDark ? 'text-[#8FA5C2]' : 'text-[#1E3A5F]'
+                      className={`px-5 pb-4 text-xs sm:text-sm leading-relaxed border-t border-[color:var(--wp-border)] pt-3 ${
+                        isDark ? 'text-[color:var(--wp-text-secondary)]' : 'text-[color:var(--wp-text-secondary)]'
                       }`}
                     >
                       {item.a}
@@ -1226,11 +1235,11 @@ export const LandingPage: React.FC<LandingPageProps> = ({
         {/* =====================================================================
             SECTION 12: FINAL CALL-TO-ACTION BANNER WITH GLOWING CYAN GRADIENT
            ===================================================================== */}
-        <section className="rounded-3xl p-8 sm:p-12 text-center border border-cyan-500/35 bg-gradient-to-br from-[#0A1830] via-[#050B16] to-[#020617] shadow-[0_0_60px_-10px_rgba(34,211,238,0.25)] space-y-5">
+        <section className="rounded-3xl p-8 sm:p-12 text-center border border-[color:var(--wp-border)] bg-gradient-to-br from-[color:var(--wp-bg-secondary)] via-[color:var(--wp-bg-primary)] to-[color:var(--wp-bg-primary)] shadow-[0_0_60px_-10px_rgba(255,77,26,0.25)] space-y-5">
           <span className="text-xs font-mono-tabular uppercase tracking-widest text-cyan-400 font-semibold">
             READY WHEN YOU ARE
           </span>
-          <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-white">
+          <h2 className="font-editorial text-4xl sm:text-6xl font-black tracking-[-0.045em] leading-[0.98] text-[color:var(--wp-text-primary)]">
             Explore the live world dashboard now
           </h2>
           <p className="text-sm sm:text-base text-cyan-100/90 max-w-xl mx-auto">
@@ -1256,16 +1265,16 @@ export const LandingPage: React.FC<LandingPageProps> = ({
       <footer
         className={`border-t py-12 px-4 sm:px-6 text-xs ${
           isDark
-            ? 'border-cyan-500/20 bg-[#050B16] text-[#8FA5C2]'
-            : 'border-cyan-700/20 bg-[#F0F6FC] text-[#1E3A5F]'
+            ? 'border-[color:var(--wp-border)] bg-[color:var(--wp-bg-primary)] text-[color:var(--wp-text-secondary)]'
+            : 'border-[color:var(--wp-border)] bg-[color:var(--wp-bg-primary)] text-[color:var(--wp-text-secondary)]'
         }`}
       >
         <div className="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
           {/* Column 1: Brand & Language Switch */}
           <div className="space-y-3">
             <div className="flex items-center gap-2 font-editorial text-lg font-bold text-white">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#22D3EE] shadow-[0_0_8px_#22D3EE]" />
-              <span className={isDark ? 'text-white' : 'text-[#050B16]'}>WorldPulse</span>
+              <span className="w-2.5 h-2.5 rounded-full bg-[color:var(--wp-accent)] shadow-[0_0_8px_#FF4D1A]" />
+              <span className={isDark ? 'text-white' : 'text-[color:var(--wp-text-primary)]'}>WorldPulse</span>
             </div>
             <p className="leading-relaxed">
               Live global situation monitor aggregating verified public news wires, seismic sensors,
@@ -1279,8 +1288,8 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                   onClick={() => handleLanguageChange(code)}
                   className={`min-h-[44px] px-3 py-1.5 rounded-full font-mono-tabular border cursor-pointer ${
                     settings.language === code
-                      ? 'bg-[#22D3EE] border-[#22D3EE] text-[#050B16] font-bold'
-                      : 'border-cyan-500/30 hover:border-cyan-400'
+                      ? 'bg-[color:var(--wp-accent)] border-[color:var(--wp-accent)] text-[color:var(--wp-on-accent)] font-bold'
+                      : 'border-[color:var(--wp-border)] hover:border-[color:var(--wp-border-strong)]'
                   }`}
                 >
                   {code === 'en' ? 'English' : code === 'hi' ? 'हिन्दी' : 'ਪੰਜਾਬੀ'}

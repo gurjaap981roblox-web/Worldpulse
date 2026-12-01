@@ -142,16 +142,16 @@ export const CountryModal: React.FC<CountryModalProps> = ({
       aria-labelledby="country-modal-title"
     >
       <div
-        className={`w-full max-w-2xl border max-h-[88vh] flex flex-col overflow-hidden rounded-2xl shadow-[0_0_50px_rgba(34,211,238,0.18)] ${
+        className={`w-full max-w-2xl border max-h-[88vh] flex flex-col overflow-hidden rounded-2xl shadow-[0_0_50px_rgba(255,77,26,0.18)] ${
           isDark
-            ? 'bg-[#0A1830] border-cyan-500/35 text-[#E6F1FF]'
-            : 'bg-[#F0F6FC] border-cyan-600/30 text-[#050B16]'
+            ? 'bg-[color:var(--wp-bg-secondary)] border-[color:var(--wp-border)] text-[color:var(--wp-text-primary)]'
+            : 'bg-[color:var(--wp-bg-primary)] border-cyan-600/30 text-[color:var(--wp-text-primary)]'
         }`}
       >
         {/* Header */}
         <div
           className={`p-4 sm:p-5 border-b flex items-center justify-between gap-3 ${
-            isDark ? 'border-cyan-500/20 bg-[#050B16]/60' : 'border-cyan-700/20 bg-white/70'
+            isDark ? 'border-[color:var(--wp-border)] bg-[color:var(--wp-bg-primary)]/60' : 'border-[color:var(--wp-border)] bg-white/70'
           }`}
         >
           <div className="flex items-center gap-3 min-w-0">
@@ -163,7 +163,7 @@ export const CountryModal: React.FC<CountryModalProps> = ({
               <h2 id="country-modal-title" className="font-editorial text-xl font-bold tracking-tight truncate">
                 {meta.name} ({countryCode})
               </h2>
-              <p className={`text-xs font-mono-tabular truncate ${isDark ? 'text-[#8FA5C2]' : 'text-[#475569]'}`}>
+              <p className={`text-xs font-mono-tabular truncate ${isDark ? 'text-[color:var(--wp-text-secondary)]' : 'text-[color:var(--wp-text-muted)]'}`}>
                 Region: {meta.region} · {countryStories.length} active dispatches in 24h
               </p>
             </div>
@@ -177,7 +177,7 @@ export const CountryModal: React.FC<CountryModalProps> = ({
               onClick={handleCopyLink}
               aria-label="Copy country share link"
               title="Copy share link"
-              className="min-h-[44px] min-w-[44px] rounded-full border border-cyan-500/25 hover:border-cyan-400 flex items-center justify-center text-cyan-300 transition-colors cursor-pointer"
+              className="min-h-[44px] min-w-[44px] rounded-full border border-[color:var(--wp-border)] hover:border-[color:var(--wp-border-strong)] flex items-center justify-center text-cyan-300 transition-colors cursor-pointer"
             >
               {copiedLink ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
             </button>
@@ -189,7 +189,7 @@ export const CountryModal: React.FC<CountryModalProps> = ({
               rel="noopener noreferrer"
               aria-label="Share country dossier on WhatsApp"
               title="Share on WhatsApp"
-              className="min-h-[44px] min-w-[44px] rounded-full border border-cyan-500/25 hover:border-cyan-400 flex items-center justify-center text-emerald-400 transition-colors cursor-pointer text-xs font-bold font-mono-tabular"
+              className="min-h-[44px] min-w-[44px] rounded-full border border-[color:var(--wp-border)] hover:border-[color:var(--wp-border-strong)] flex items-center justify-center text-emerald-400 transition-colors cursor-pointer text-xs font-bold font-mono-tabular"
             >
               WA
             </a>
@@ -201,7 +201,7 @@ export const CountryModal: React.FC<CountryModalProps> = ({
               rel="noopener noreferrer"
               aria-label="Share country dossier on X"
               title="Share on X"
-              className="min-h-[44px] min-w-[44px] rounded-full border border-cyan-500/25 hover:border-cyan-400 flex items-center justify-center text-cyan-300 transition-colors cursor-pointer text-xs font-bold font-mono-tabular"
+              className="min-h-[44px] min-w-[44px] rounded-full border border-[color:var(--wp-border)] hover:border-[color:var(--wp-border-strong)] flex items-center justify-center text-cyan-300 transition-colors cursor-pointer text-xs font-bold font-mono-tabular"
             >
               X
             </a>
@@ -210,7 +210,7 @@ export const CountryModal: React.FC<CountryModalProps> = ({
               type="button"
               onClick={onClose}
               aria-label="Close country intelligence modal"
-              className="min-h-[44px] min-w-[44px] rounded-full border border-cyan-500/25 hover:border-cyan-400 flex items-center justify-center text-[#8FA5C2] hover:text-white transition-colors cursor-pointer"
+              className="min-h-[44px] min-w-[44px] rounded-full border border-[color:var(--wp-border)] hover:border-[color:var(--wp-border-strong)] flex items-center justify-center text-[color:var(--wp-text-secondary)] hover:text-white transition-colors cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
@@ -223,8 +223,8 @@ export const CountryModal: React.FC<CountryModalProps> = ({
           <div
             className={`p-4 rounded-xl border ${
               isDark
-                ? 'bg-[#050B16]/80 border-cyan-500/25'
-                : 'bg-white border-cyan-700/20'
+                ? 'bg-[color:var(--wp-bg-primary)]/80 border-[color:var(--wp-border)]'
+                : 'bg-white border-[color:var(--wp-border)]'
             }`}
           >
             <div className="flex items-center justify-between gap-2 mb-2">
@@ -251,7 +251,7 @@ export const CountryModal: React.FC<CountryModalProps> = ({
             ) : brief ? (
               <div className="space-y-2.5">
                 <h3 className="font-editorial text-base font-semibold text-white">{brief.headline}</h3>
-                <p className={`text-xs sm:text-sm leading-relaxed ${isDark ? 'text-[#E6F1FF]/85' : 'text-[#050B16]/85'}`}>
+                <p className={`text-xs sm:text-sm leading-relaxed ${isDark ? 'text-[color:var(--wp-text-primary)]/85' : 'text-[color:var(--wp-text-primary)]/85'}`}>
                   {brief.overview}
                 </p>
                 {brief.keyPoints.length > 0 && (
@@ -260,7 +260,7 @@ export const CountryModal: React.FC<CountryModalProps> = ({
                       <li
                         key={i}
                         className={`text-xs flex items-baseline gap-2 ${
-                          isDark ? 'text-[#8FA5C2]' : 'text-[#475569]'
+                          isDark ? 'text-[color:var(--wp-text-secondary)]' : 'text-[color:var(--wp-text-muted)]'
                         }`}
                       >
                         <span className="font-mono-tabular text-cyan-400 font-semibold">
@@ -278,21 +278,21 @@ export const CountryModal: React.FC<CountryModalProps> = ({
                 />
               </div>
             ) : (
-              <p className="text-xs font-mono-tabular text-[#8FA5C2]">No data available.</p>
+              <p className="text-xs font-mono-tabular text-[color:var(--wp-text-secondary)]">No data available.</p>
             )}
           </div>
 
           {/* 7-Day Activity Chart */}
           <div
             className={`p-4 rounded-xl border ${
-              isDark ? 'bg-[#050B16]/80 border-cyan-500/25' : 'bg-white border-cyan-700/20'
+              isDark ? 'bg-[color:var(--wp-bg-primary)]/80 border-[color:var(--wp-border)]' : 'bg-white border-[color:var(--wp-border)]'
             }`}
           >
             <div className="flex items-center justify-between mb-3 font-mono-tabular">
               <h3 className="text-xs uppercase tracking-wider font-semibold text-cyan-400">
                 7-Day Dispatch Volume ({meta.name})
               </h3>
-              <span className={`text-xs ${isDark ? 'text-[#8FA5C2]' : 'text-[#475569]'}`}>
+              <span className={`text-xs ${isDark ? 'text-[color:var(--wp-text-secondary)]' : 'text-[color:var(--wp-text-muted)]'}`}>
                 Peak: {maxBar} events/day
               </span>
             </div>
@@ -313,14 +313,14 @@ export const CountryModal: React.FC<CountryModalProps> = ({
                     >
                       <div
                         className={`w-full transition-all duration-300 rounded-t ${
-                          isLast ? 'bg-[#22D3EE] shadow-[0_0_8px_#22D3EE]' : isDark ? 'bg-cyan-700/60' : 'bg-cyan-600/60'
+                          isLast ? 'bg-[color:var(--wp-accent)] shadow-[0_0_8px_#FF4D1A]' : isDark ? 'bg-cyan-700/60' : 'bg-cyan-600/60'
                         }`}
                         style={{ height: `${heightPct}%` }}
                       />
                     </div>
                     <span
                       className={`text-[10px] font-mono-tabular ${
-                        isDark ? 'text-[#8FA5C2]' : 'text-[#475569]'
+                        isDark ? 'text-[color:var(--wp-text-secondary)]' : 'text-[color:var(--wp-text-muted)]'
                       }`}
                     >
                       {bar.label}
@@ -337,31 +337,31 @@ export const CountryModal: React.FC<CountryModalProps> = ({
               Active Dispatches in {meta.name} ({countryStories.length})
             </h3>
             {countryStories.length === 0 ? (
-              <p className={`text-sm py-4 font-mono-tabular ${isDark ? 'text-[#8FA5C2]' : 'text-[#475569]'}`}>
+              <p className={`text-sm py-4 font-mono-tabular ${isDark ? 'text-[color:var(--wp-text-secondary)]' : 'text-[color:var(--wp-text-muted)]'}`}>
                 No data reported for {meta.name} in the current 24-hour feed window.
               </p>
             ) : (
-              <ul className={`border rounded-xl overflow-hidden divide-y ${isDark ? 'border-cyan-500/20 divide-cyan-500/15' : 'border-cyan-700/20 divide-cyan-700/15'}`}>
+              <ul className={`border rounded-xl overflow-hidden divide-y ${isDark ? 'border-[color:var(--wp-border)] divide-[color:var(--wp-border)]' : 'border-[color:var(--wp-border)] divide-[color:var(--wp-border)]'}`}>
                 {countryStories.map((story) => (
                   <li key={story.id} className="p-3.5 hover:bg-cyan-500/5 transition-colors">
                     <div
                       className={`flex flex-wrap items-center gap-2 text-[11px] font-mono-tabular mb-1 ${
-                        isDark ? 'text-[#8FA5C2]' : 'text-[#475569]'
+                        isDark ? 'text-[color:var(--wp-text-secondary)]' : 'text-[color:var(--wp-text-muted)]'
                       }`}
                     >
                       <span
                         className="font-semibold px-2 py-0.5 rounded-full text-[10px]"
                         style={{
-                          backgroundColor: `${TOPIC_COLORS[story.topic]?.hex || '#22D3EE'}22`,
-                          color: TOPIC_COLORS[story.topic]?.hex || '#22D3EE',
+                          backgroundColor: `${TOPIC_COLORS[story.topic]?.hex || '#FF4D1A'}22`,
+                          color: TOPIC_COLORS[story.topic]?.hex || '#FF4D1A',
                         }}
                       >
                         {story.topic}
                       </span>
                       <span aria-hidden="true">·</span>
-                      <span className="text-[#8FA5C2]">Severity {story.importance.toFixed(1)}/10</span>
+                      <span className="text-[color:var(--wp-text-secondary)]">Severity {story.importance.toFixed(1)}/10</span>
                       <span aria-hidden="true">·</span>
-                      <span className="text-[#8FA5C2]">{formatRelativeTime(story.time)}</span>
+                      <span className="text-[color:var(--wp-text-secondary)]">{formatRelativeTime(story.time)}</span>
                     </div>
 
                     <button
@@ -370,12 +370,12 @@ export const CountryModal: React.FC<CountryModalProps> = ({
                         onSelectStory(story);
                         onClose();
                       }}
-                      className="text-left w-full font-semibold text-sm hover:text-[#22D3EE] transition-colors cursor-pointer"
+                      className="text-left w-full font-semibold text-sm hover:text-[color:var(--wp-accent)] transition-colors cursor-pointer"
                     >
                       {story.headline}
                     </button>
 
-                    <p className={`mt-1 text-xs leading-relaxed ${isDark ? 'text-[#E6F1FF]/80' : 'text-[#050B16]/80'}`}>
+                    <p className={`mt-1 text-xs leading-relaxed ${isDark ? 'text-[color:var(--wp-text-primary)]/80' : 'text-[color:var(--wp-text-primary)]/80'}`}>
                       {story.summary}
                     </p>
 

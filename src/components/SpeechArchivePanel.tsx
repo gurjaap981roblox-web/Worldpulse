@@ -180,26 +180,26 @@ export const SpeechArchivePanel: React.FC<SpeechArchivePanelProps> = ({
       aria-labelledby="speech-dossier-heading"
       className={`border border-t-2 transition-colors duration-200 ${
         isDark
-          ? 'bg-[#101217] border-[#222631] border-t-[#E05A2B] text-[#F3F2EE]'
-          : 'bg-[#FCFAF5] border-[#DCD5C7] border-t-[#E05A2B] text-[#181615]'
+          ? 'bg-[color:var(--wp-bg-secondary)] border-[color:var(--wp-border)] border-t-[color:var(--wp-accent)] text-[color:var(--wp-text-primary)]'
+          : 'bg-[color:var(--wp-bg-primary)] border-[color:var(--wp-border)] border-t-[color:var(--wp-accent)] text-[color:var(--wp-text-primary)]'
       }`}
     >
       {/* Editorial Section Header */}
       <div
         className={`px-4 sm:px-5 py-3.5 border-b flex flex-wrap items-center justify-between gap-3 ${
-          isDark ? 'border-[#222631]' : 'border-[#DCD5C7]'
+          isDark ? 'border-[color:var(--wp-border)]' : 'border-[color:var(--wp-border)]'
         }`}
       >
         <div>
           <div className="flex items-center gap-2">
-            <span className="text-[11px] font-mono-tabular uppercase tracking-widest text-[#E05A2B] font-semibold">
+            <span className="text-[11px] font-mono-tabular uppercase tracking-widest text-[color:var(--wp-accent)] font-semibold">
               SECTION 03 · DIPLOMATIC &amp; PUBLIC ADDRESS WIRE
             </span>
             <span
               className={`text-[11px] font-mono-tabular px-1.5 py-0.5 border ${
                 isDark
-                  ? 'border-[#222631] bg-[#090A0D] text-[#8C93A1]'
-                  : 'border-[#DCD5C7] bg-[#EFEAE0] text-[#666159]'
+                  ? 'border-[color:var(--wp-border)] bg-[color:var(--wp-bg-primary)] text-[color:var(--wp-text-muted)]'
+                  : 'border-[color:var(--wp-border)] bg-[color:var(--wp-bg-secondary)] text-[color:var(--wp-text-muted)]'
               }`}
             >
               GOOGLE SEARCH GROUNDED
@@ -215,18 +215,18 @@ export const SpeechArchivePanel: React.FC<SpeechArchivePanelProps> = ({
 
         <p
           className={`text-xs font-mono-tabular ${
-            isDark ? 'text-[#8C93A1]' : 'text-[#666159]'
+            isDark ? 'text-[color:var(--wp-text-muted)]' : 'text-[color:var(--wp-text-muted)]'
           }`}
         >
-          Ask <span className="text-[#E05A2B] font-semibold">When</span> &amp;{' '}
-          <span className="text-[#E05A2B] font-semibold">Where</span> any speech was delivered to synthesize its verified transcript &amp; impact
+          Ask <span className="text-[color:var(--wp-accent)] font-semibold">When</span> &amp;{' '}
+          <span className="text-[color:var(--wp-accent)] font-semibold">Where</span> any speech was delivered to synthesize its verified transcript &amp; impact
         </p>
       </div>
 
       {/* Query Bar: When + Where + Optional Speaker */}
       <div
         className={`p-4 sm:p-5 border-b ${
-          isDark ? 'border-[#222631] bg-[#090A0D]/50' : 'border-[#DCD5C7] bg-[#EFEAE0]/40'
+          isDark ? 'border-[color:var(--wp-border)] bg-[color:var(--wp-bg-primary)]/50' : 'border-[color:var(--wp-border)] bg-[color:var(--wp-bg-secondary)]/40'
         }`}
       >
         <form onSubmit={handleFormSubmit} className="grid grid-cols-1 md:grid-cols-12 gap-3">
@@ -235,7 +235,7 @@ export const SpeechArchivePanel: React.FC<SpeechArchivePanelProps> = ({
             <label
               htmlFor="speech-when-input"
               className={`block text-[11px] font-mono-tabular uppercase tracking-wider mb-1 font-semibold ${
-                isDark ? 'text-[#8C93A1]' : 'text-[#666159]'
+                isDark ? 'text-[color:var(--wp-text-muted)]' : 'text-[color:var(--wp-text-muted)]'
               }`}
             >
               1. When (Date, Month, or Event Timeframe) *
@@ -243,7 +243,7 @@ export const SpeechArchivePanel: React.FC<SpeechArchivePanelProps> = ({
             <div className="relative">
               <Calendar
                 className={`w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none ${
-                  isDark ? 'text-[#8C93A1]' : 'text-[#666159]'
+                  isDark ? 'text-[color:var(--wp-text-muted)]' : 'text-[color:var(--wp-text-muted)]'
                 }`}
               />
               <input
@@ -252,10 +252,10 @@ export const SpeechArchivePanel: React.FC<SpeechArchivePanelProps> = ({
                 value={whenInput}
                 onChange={(e) => setWhenInput(e.target.value)}
                 placeholder="e.g. Yesterday, Sept 2024, August 2024..."
-                className={`w-full min-h-[44px] pl-9 pr-3 py-2 border text-xs sm:text-sm font-mono-tabular transition-colors focus:outline-none focus:border-[#E05A2B] ${
+                className={`w-full min-h-[44px] pl-9 pr-3 py-2 border text-xs sm:text-sm font-mono-tabular transition-colors focus:outline-none focus:border-[color:var(--wp-accent)] ${
                   isDark
-                    ? 'bg-[#101217] border-[#222631] text-[#F3F2EE] placeholder:text-[#8C93A1]/60'
-                    : 'bg-[#FCFAF5] border-[#DCD5C7] text-[#181615] placeholder:text-[#666159]/60'
+                    ? 'bg-[color:var(--wp-bg-secondary)] border-[color:var(--wp-border)] text-[color:var(--wp-text-primary)] placeholder:text-[color:var(--wp-text-muted)]/60'
+                    : 'bg-[color:var(--wp-bg-primary)] border-[color:var(--wp-border)] text-[color:var(--wp-text-primary)] placeholder:text-[color:var(--wp-text-muted)]/60'
                 }`}
               />
             </div>
@@ -266,7 +266,7 @@ export const SpeechArchivePanel: React.FC<SpeechArchivePanelProps> = ({
             <label
               htmlFor="speech-where-input"
               className={`block text-[11px] font-mono-tabular uppercase tracking-wider mb-1 font-semibold ${
-                isDark ? 'text-[#8C93A1]' : 'text-[#666159]'
+                isDark ? 'text-[color:var(--wp-text-muted)]' : 'text-[color:var(--wp-text-muted)]'
               }`}
             >
               2. Where (City, Venue, Parliament, or Summit) *
@@ -274,7 +274,7 @@ export const SpeechArchivePanel: React.FC<SpeechArchivePanelProps> = ({
             <div className="relative">
               <MapPin
                 className={`w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none ${
-                  isDark ? 'text-[#8C93A1]' : 'text-[#666159]'
+                  isDark ? 'text-[color:var(--wp-text-muted)]' : 'text-[color:var(--wp-text-muted)]'
                 }`}
               />
               <input
@@ -283,10 +283,10 @@ export const SpeechArchivePanel: React.FC<SpeechArchivePanelProps> = ({
                 value={whereInput}
                 onChange={(e) => setWhereInput(e.target.value)}
                 placeholder="e.g. UN New York, Davos, New Delhi, Tokyo..."
-                className={`w-full min-h-[44px] pl-9 pr-3 py-2 border text-xs sm:text-sm font-mono-tabular transition-colors focus:outline-none focus:border-[#E05A2B] ${
+                className={`w-full min-h-[44px] pl-9 pr-3 py-2 border text-xs sm:text-sm font-mono-tabular transition-colors focus:outline-none focus:border-[color:var(--wp-accent)] ${
                   isDark
-                    ? 'bg-[#101217] border-[#222631] text-[#F3F2EE] placeholder:text-[#8C93A1]/60'
-                    : 'bg-[#FCFAF5] border-[#DCD5C7] text-[#181615] placeholder:text-[#666159]/60'
+                    ? 'bg-[color:var(--wp-bg-secondary)] border-[color:var(--wp-border)] text-[color:var(--wp-text-primary)] placeholder:text-[color:var(--wp-text-muted)]/60'
+                    : 'bg-[color:var(--wp-bg-primary)] border-[color:var(--wp-border)] text-[color:var(--wp-text-primary)] placeholder:text-[color:var(--wp-text-muted)]/60'
                 }`}
               />
             </div>
@@ -297,7 +297,7 @@ export const SpeechArchivePanel: React.FC<SpeechArchivePanelProps> = ({
             <label
               htmlFor="speech-speaker-input"
               className={`block text-[11px] font-mono-tabular uppercase tracking-wider mb-1 font-semibold ${
-                isDark ? 'text-[#8C93A1]' : 'text-[#666159]'
+                isDark ? 'text-[color:var(--wp-text-muted)]' : 'text-[color:var(--wp-text-muted)]'
               }`}
             >
               3. Speaker (Optional — Auto-detects if blank)
@@ -306,7 +306,7 @@ export const SpeechArchivePanel: React.FC<SpeechArchivePanelProps> = ({
               <div className="relative flex-1">
                 <User
                   className={`w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none ${
-                    isDark ? 'text-[#8C93A1]' : 'text-[#666159]'
+                    isDark ? 'text-[color:var(--wp-text-muted)]' : 'text-[color:var(--wp-text-muted)]'
                   }`}
                 />
                 <input
@@ -315,10 +315,10 @@ export const SpeechArchivePanel: React.FC<SpeechArchivePanelProps> = ({
                   value={speakerInput}
                   onChange={(e) => setSpeakerInput(e.target.value)}
                   placeholder="Anyone (or name/role)..."
-                  className={`w-full min-h-[44px] pl-9 pr-3 py-2 border text-xs sm:text-sm font-mono-tabular transition-colors focus:outline-none focus:border-[#E05A2B] ${
+                  className={`w-full min-h-[44px] pl-9 pr-3 py-2 border text-xs sm:text-sm font-mono-tabular transition-colors focus:outline-none focus:border-[color:var(--wp-accent)] ${
                     isDark
-                      ? 'bg-[#101217] border-[#222631] text-[#F3F2EE] placeholder:text-[#8C93A1]/60'
-                      : 'bg-[#FCFAF5] border-[#DCD5C7] text-[#181615] placeholder:text-[#666159]/60'
+                      ? 'bg-[color:var(--wp-bg-secondary)] border-[color:var(--wp-border)] text-[color:var(--wp-text-primary)] placeholder:text-[color:var(--wp-text-muted)]/60'
+                      : 'bg-[color:var(--wp-bg-primary)] border-[color:var(--wp-border)] text-[color:var(--wp-text-primary)] placeholder:text-[color:var(--wp-text-muted)]/60'
                   }`}
                 />
               </div>
@@ -326,7 +326,7 @@ export const SpeechArchivePanel: React.FC<SpeechArchivePanelProps> = ({
               <button
                 type="submit"
                 disabled={isAnalyzing}
-                className="min-h-[44px] px-4 py-2 bg-[#E05A2B] hover:bg-[#c94b20] disabled:opacity-60 text-white text-xs font-mono-tabular uppercase tracking-wider font-semibold flex items-center gap-2 shrink-0 transition-colors cursor-pointer"
+                className="min-h-[44px] px-4 py-2 bg-[color:var(--wp-accent)] hover:bg-[color:var(--wp-accent-deep)] disabled:opacity-60 text-white text-xs font-mono-tabular uppercase tracking-wider font-semibold flex items-center gap-2 shrink-0 transition-colors cursor-pointer"
               >
                 {isAnalyzing ? (
                   <>
@@ -355,10 +355,10 @@ export const SpeechArchivePanel: React.FC<SpeechArchivePanelProps> = ({
         )}
 
         {/* Quick 1-Tap Diplomatic & Central Bank Speech Presets */}
-        <div className="mt-3.5 pt-3 border-t border-dashed border-[#222631]/60 flex items-center gap-2 overflow-x-auto no-scrollbar">
+        <div className="mt-3.5 pt-3 border-t border-dashed border-[color:var(--wp-border)]/60 flex items-center gap-2 overflow-x-auto no-scrollbar">
           <span
             className={`text-[11px] font-mono-tabular uppercase tracking-wider shrink-0 ${
-              isDark ? 'text-[#8C93A1]' : 'text-[#666159]'
+              isDark ? 'text-[color:var(--wp-text-muted)]' : 'text-[color:var(--wp-text-muted)]'
             }`}
           >
             Quick Lookup:
@@ -371,8 +371,8 @@ export const SpeechArchivePanel: React.FC<SpeechArchivePanelProps> = ({
               onClick={() => handlePresetClick(preset)}
               className={`min-h-[34px] px-2.5 py-1 border text-xs font-mono-tabular transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 isDark
-                  ? 'bg-[#101217] border-[#222631] hover:border-[#E05A2B] text-[#F3F2EE]'
-                  : 'bg-[#FCFAF5] border-[#DCD5C7] hover:border-[#E05A2B] text-[#181615]'
+                  ? 'bg-[color:var(--wp-bg-secondary)] border-[color:var(--wp-border)] hover:border-[color:var(--wp-accent)] text-[color:var(--wp-text-primary)]'
+                  : 'bg-[color:var(--wp-bg-primary)] border-[color:var(--wp-border)] hover:border-[color:var(--wp-accent)] text-[color:var(--wp-text-primary)]'
               }`}
             >
               {preset.label}
@@ -384,7 +384,7 @@ export const SpeechArchivePanel: React.FC<SpeechArchivePanelProps> = ({
       {/* Loading Skeleton State */}
       {isAnalyzing && (
         <div className="p-5 space-y-4">
-          <div className="flex items-center gap-2 text-xs font-mono-tabular text-[#E05A2B]">
+          <div className="flex items-center gap-2 text-xs font-mono-tabular text-[color:var(--wp-accent)]">
             <Loader2 className="w-4 h-4 animate-spin" />
             <span>
               Searching verified transcripts &amp; grounding public remarks for &ldquo;{whereInput || 'Global'}&rdquo; ({whenInput || 'Recent'})...
@@ -405,19 +405,19 @@ export const SpeechArchivePanel: React.FC<SpeechArchivePanelProps> = ({
           {/* Dossier Top Metadata Bar */}
           <div
             className={`pb-4 border-b flex flex-col lg:flex-row lg:items-center justify-between gap-3 ${
-              isDark ? 'border-[#222631]' : 'border-[#DCD5C7]'
+              isDark ? 'border-[color:var(--wp-border)]' : 'border-[color:var(--wp-border)]'
             }`}
           >
             <div className="space-y-1.5">
               <div className="flex flex-wrap items-center gap-2 text-xs font-mono-tabular">
-                <span className="px-2 py-0.5 bg-[#E05A2B]/15 text-[#E05A2B] border border-[#E05A2B]/40 font-semibold">
+                <span className="px-2 py-0.5 bg-[color:var(--wp-accent)]/15 text-[color:var(--wp-accent)] border border-[color:var(--wp-accent)]/40 font-semibold">
                   {activeSpeech.found ? 'VERIFIED ADDRESS DOSSIER' : 'UNVERIFIED / NO RECORD'}
                 </span>
                 <span
                   className={`px-2 py-0.5 border ${
                     isDark
-                      ? 'border-[#222631] bg-[#090A0D] text-[#F3F2EE]'
-                      : 'border-[#DCD5C7] bg-[#EFEAE0] text-[#181615]'
+                      ? 'border-[color:var(--wp-border)] bg-[color:var(--wp-bg-primary)] text-[color:var(--wp-text-primary)]'
+                      : 'border-[color:var(--wp-border)] bg-[color:var(--wp-bg-secondary)] text-[color:var(--wp-text-primary)]'
                   }`}
                 >
                   SPEAKER: {activeSpeech.speaker}
@@ -425,8 +425,8 @@ export const SpeechArchivePanel: React.FC<SpeechArchivePanelProps> = ({
                 <span
                   className={`px-2 py-0.5 border ${
                     isDark
-                      ? 'border-[#222631] bg-[#090A0D] text-[#8C93A1]'
-                      : 'border-[#DCD5C7] bg-[#EFEAE0] text-[#666159]'
+                      ? 'border-[color:var(--wp-border)] bg-[color:var(--wp-bg-primary)] text-[color:var(--wp-text-muted)]'
+                      : 'border-[color:var(--wp-border)] bg-[color:var(--wp-bg-secondary)] text-[color:var(--wp-text-muted)]'
                   }`}
                 >
                   WHEN: {activeSpeech.when}
@@ -434,8 +434,8 @@ export const SpeechArchivePanel: React.FC<SpeechArchivePanelProps> = ({
                 <span
                   className={`px-2 py-0.5 border ${
                     isDark
-                      ? 'border-[#222631] bg-[#090A0D] text-[#8C93A1]'
-                      : 'border-[#DCD5C7] bg-[#EFEAE0] text-[#666159]'
+                      ? 'border-[color:var(--wp-border)] bg-[color:var(--wp-bg-primary)] text-[color:var(--wp-text-muted)]'
+                      : 'border-[color:var(--wp-border)] bg-[color:var(--wp-bg-secondary)] text-[color:var(--wp-text-muted)]'
                   }`}
                 >
                   WHERE: {activeSpeech.where}
@@ -443,8 +443,8 @@ export const SpeechArchivePanel: React.FC<SpeechArchivePanelProps> = ({
                 <span
                   className={`px-2 py-0.5 border ${
                     isDark
-                      ? 'border-[#222631] bg-[#090A0D] text-[#10B981]'
-                      : 'border-[#DCD5C7] bg-[#EFEAE0] text-[#059669]'
+                      ? 'border-[color:var(--wp-border)] bg-[color:var(--wp-bg-primary)] text-[#10B981]'
+                      : 'border-[color:var(--wp-border)] bg-[color:var(--wp-bg-secondary)] text-[#059669]'
                   }`}
                 >
                   CONFIDENCE: {Math.round(activeSpeech.confidence * 100)}%
@@ -462,11 +462,11 @@ export const SpeechArchivePanel: React.FC<SpeechArchivePanelProps> = ({
                 onClick={() => handleExportSpeech(activeSpeech)}
                 className={`min-h-[38px] px-3 py-1.5 border text-xs font-mono-tabular flex items-center gap-1.5 transition-colors cursor-pointer ${
                   isDark
-                    ? 'border-[#222631] bg-[#090A0D] hover:border-[#F3F2EE] text-[#F3F2EE]'
-                    : 'border-[#DCD5C7] bg-[#EFEAE0] hover:border-[#181615] text-[#181615]'
+                    ? 'border-[color:var(--wp-border)] bg-[color:var(--wp-bg-primary)] hover:border-[color:var(--wp-text-primary)] text-[color:var(--wp-text-primary)]'
+                    : 'border-[color:var(--wp-border)] bg-[color:var(--wp-bg-secondary)] hover:border-[color:var(--wp-text-primary)] text-[color:var(--wp-text-primary)]'
                 }`}
               >
-                <FileText className="w-3.5 h-3.5 text-[#E05A2B]" />
+                <FileText className="w-3.5 h-3.5 text-[color:var(--wp-accent)]" />
                 <span>Export Dossier (.txt)</span>
               </button>
             </div>
@@ -479,7 +479,7 @@ export const SpeechArchivePanel: React.FC<SpeechArchivePanelProps> = ({
               <div>
                 <h4
                   className={`text-xs font-mono-tabular uppercase tracking-wider font-semibold mb-2 ${
-                    isDark ? 'text-[#8C93A1]' : 'text-[#666159]'
+                    isDark ? 'text-[color:var(--wp-text-muted)]' : 'text-[color:var(--wp-text-muted)]'
                   }`}
                 >
                   Executive Synthesis
@@ -491,13 +491,13 @@ export const SpeechArchivePanel: React.FC<SpeechArchivePanelProps> = ({
 
               {/* Policy, Diplomatic or Economic Impact */}
               <div
-                className={`p-3.5 border-l-2 border-l-[#E05A2B] border ${
+                className={`p-3.5 border-l-2 border-l-[color:var(--wp-accent)] border ${
                   isDark
-                    ? 'bg-[#090A0D] border-[#222631]'
-                    : 'bg-[#EFEAE0]/60 border-[#DCD5C7]'
+                    ? 'bg-[color:var(--wp-bg-primary)] border-[color:var(--wp-border)]'
+                    : 'bg-[color:var(--wp-bg-secondary)]/60 border-[color:var(--wp-border)]'
                 }`}
               >
-                <p className="text-[11px] font-mono-tabular uppercase tracking-wider text-[#E05A2B] font-semibold mb-1">
+                <p className="text-[11px] font-mono-tabular uppercase tracking-wider text-[color:var(--wp-accent)] font-semibold mb-1">
                   Geopolitical, Policy &amp; Market Implications
                 </p>
                 <p className="text-xs sm:text-sm leading-relaxed">
@@ -510,10 +510,10 @@ export const SpeechArchivePanel: React.FC<SpeechArchivePanelProps> = ({
                 <div>
                   <h4
                     className={`text-xs font-mono-tabular uppercase tracking-wider font-semibold mb-2 flex items-center gap-1.5 ${
-                      isDark ? 'text-[#8C93A1]' : 'text-[#666159]'
+                      isDark ? 'text-[color:var(--wp-text-muted)]' : 'text-[color:var(--wp-text-muted)]'
                     }`}
                   >
-                    <Quote className="w-3.5 h-3.5 text-[#E05A2B]" />
+                    <Quote className="w-3.5 h-3.5 text-[color:var(--wp-accent)]" />
                     <span>Key Statements &amp; Verbatim Excerpts</span>
                   </h4>
                   <div className="space-y-2">
@@ -522,8 +522,8 @@ export const SpeechArchivePanel: React.FC<SpeechArchivePanelProps> = ({
                         key={idx}
                         className={`p-3 border text-xs sm:text-sm font-serif-editorial italic leading-relaxed ${
                           isDark
-                            ? 'bg-[#090A0D]/70 border-[#222631] text-[#F3F2EE]'
-                            : 'bg-[#EFEAE0]/40 border-[#DCD5C7] text-[#181615]'
+                            ? 'bg-[color:var(--wp-bg-primary)]/70 border-[color:var(--wp-border)] text-[color:var(--wp-text-primary)]'
+                            : 'bg-[color:var(--wp-bg-secondary)]/40 border-[color:var(--wp-border)] text-[color:var(--wp-text-primary)]'
                         }`}
                       >
                         &ldquo;{quote}&rdquo;
@@ -538,12 +538,12 @@ export const SpeechArchivePanel: React.FC<SpeechArchivePanelProps> = ({
             <div className="lg:col-span-5 space-y-4">
               <div
                 className={`p-4 border ${
-                  isDark ? 'bg-[#090A0D] border-[#222631]' : 'bg-[#EFEAE0]/40 border-[#DCD5C7]'
+                  isDark ? 'bg-[color:var(--wp-bg-primary)] border-[color:var(--wp-border)]' : 'bg-[color:var(--wp-bg-secondary)]/40 border-[color:var(--wp-border)]'
                 }`}
               >
                 <h4
                   className={`text-xs font-mono-tabular uppercase tracking-wider font-semibold mb-3 ${
-                    isDark ? 'text-[#8C93A1]' : 'text-[#666159]'
+                    isDark ? 'text-[color:var(--wp-text-muted)]' : 'text-[color:var(--wp-text-muted)]'
                   }`}
                 >
                   Key Takeaways ({activeSpeech.keyTakeaways.length})
@@ -552,7 +552,7 @@ export const SpeechArchivePanel: React.FC<SpeechArchivePanelProps> = ({
                   <ol className="space-y-2.5">
                     {activeSpeech.keyTakeaways.map((point, index) => (
                       <li key={index} className="flex items-start gap-2.5 text-xs sm:text-sm leading-relaxed">
-                        <span className="font-mono-tabular text-xs font-semibold text-[#E05A2B] shrink-0 mt-0.5">
+                        <span className="font-mono-tabular text-xs font-semibold text-[color:var(--wp-accent)] shrink-0 mt-0.5">
                           {String(index + 1).padStart(2, '0')}
                         </span>
                         <span>{point}</span>
@@ -560,25 +560,25 @@ export const SpeechArchivePanel: React.FC<SpeechArchivePanelProps> = ({
                     ))}
                   </ol>
                 ) : (
-                  <p className="text-xs font-mono-tabular text-[#8C93A1]">No data</p>
+                  <p className="text-xs font-mono-tabular text-[color:var(--wp-text-muted)]">No data</p>
                 )}
               </div>
 
               {/* Verified Source Links */}
               <div
                 className={`p-4 border ${
-                  isDark ? 'bg-[#090A0D] border-[#222631]' : 'bg-[#EFEAE0]/40 border-[#DCD5C7]'
+                  isDark ? 'bg-[color:var(--wp-bg-primary)] border-[color:var(--wp-border)]' : 'bg-[color:var(--wp-bg-secondary)]/40 border-[color:var(--wp-border)]'
                 }`}
               >
                 <div className="flex items-center justify-between mb-2.5">
                   <h4
                     className={`text-xs font-mono-tabular uppercase tracking-wider font-semibold ${
-                      isDark ? 'text-[#8C93A1]' : 'text-[#666159]'
+                      isDark ? 'text-[color:var(--wp-text-muted)]' : 'text-[color:var(--wp-text-muted)]'
                     }`}
                   >
                     Verified Transcript &amp; Press Sources
                   </h4>
-                  <span className="text-[11px] font-mono-tabular text-[#8C93A1]">
+                  <span className="text-[11px] font-mono-tabular text-[color:var(--wp-text-muted)]">
                     {formatTimeInTz(activeSpeech.generatedAt, settings.timezone)}
                   </span>
                 </div>
@@ -593,17 +593,17 @@ export const SpeechArchivePanel: React.FC<SpeechArchivePanelProps> = ({
                         rel="noopener noreferrer"
                         className={`min-h-[38px] px-3 py-2 border text-xs font-mono-tabular flex items-center justify-between gap-2 transition-colors ${
                           isDark
-                            ? 'bg-[#101217] border-[#222631] hover:border-[#E05A2B] text-[#F3F2EE]'
-                            : 'bg-[#FCFAF5] border-[#DCD5C7] hover:border-[#E05A2B] text-[#181615]'
+                            ? 'bg-[color:var(--wp-bg-secondary)] border-[color:var(--wp-border)] hover:border-[color:var(--wp-accent)] text-[color:var(--wp-text-primary)]'
+                            : 'bg-[color:var(--wp-bg-primary)] border-[color:var(--wp-border)] hover:border-[color:var(--wp-accent)] text-[color:var(--wp-text-primary)]'
                         }`}
                       >
                         <span className="truncate">{src.title}</span>
-                        <ExternalLink className="w-3.5 h-3.5 text-[#E05A2B] shrink-0" />
+                        <ExternalLink className="w-3.5 h-3.5 text-[color:var(--wp-accent)] shrink-0" />
                       </a>
                     ))}
                   </div>
                 ) : (
-                  <p className="text-xs font-mono-tabular text-[#8C93A1]">
+                  <p className="text-xs font-mono-tabular text-[color:var(--wp-text-muted)]">
                     No direct web source links returned for this query.
                   </p>
                 )}
@@ -622,14 +622,14 @@ export const SpeechArchivePanel: React.FC<SpeechArchivePanelProps> = ({
       {/* Empty State when no speech has been queried yet */}
       {!isAnalyzing && !activeSpeech && (
         <div className="p-6 text-center space-y-2">
-          <Mic className="w-6 h-6 text-[#E05A2B] mx-auto" />
+          <Mic className="w-6 h-6 text-[color:var(--wp-accent)] mx-auto" />
           <p className="text-sm font-medium">
-            Enter <span className="font-mono-tabular text-[#E05A2B]">When</span> and{' '}
-            <span className="font-mono-tabular text-[#E05A2B]">Where</span> above (or tap a Quick Lookup preset) to summarize any public speech, parliamentary address, or diplomatic summit remarks.
+            Enter <span className="font-mono-tabular text-[color:var(--wp-accent)]">When</span> and{' '}
+            <span className="font-mono-tabular text-[color:var(--wp-accent)]">Where</span> above (or tap a Quick Lookup preset) to summarize any public speech, parliamentary address, or diplomatic summit remarks.
           </p>
           <p
             className={`text-xs font-mono-tabular ${
-              isDark ? 'text-[#8C93A1]' : 'text-[#666159]'
+              isDark ? 'text-[color:var(--wp-text-muted)]' : 'text-[color:var(--wp-text-muted)]'
             }`}
           >
             Powered by Gemini Google Search grounding · Strictly factual synthesis with source links
@@ -641,12 +641,12 @@ export const SpeechArchivePanel: React.FC<SpeechArchivePanelProps> = ({
       {history.length > 1 && (
         <div
           className={`px-4 sm:px-5 py-3 border-t flex items-center gap-2 overflow-x-auto no-scrollbar ${
-            isDark ? 'border-[#222631] bg-[#090A0D]' : 'border-[#DCD5C7] bg-[#EFEAE0]/50'
+            isDark ? 'border-[color:var(--wp-border)] bg-[color:var(--wp-bg-primary)]' : 'border-[color:var(--wp-border)] bg-[color:var(--wp-bg-secondary)]/50'
           }`}
         >
           <span
             className={`text-[11px] font-mono-tabular uppercase tracking-wider shrink-0 ${
-              isDark ? 'text-[#8C93A1]' : 'text-[#666159]'
+              isDark ? 'text-[color:var(--wp-text-muted)]' : 'text-[color:var(--wp-text-muted)]'
             }`}
           >
             Recent Dossiers ({history.length}):
@@ -660,10 +660,10 @@ export const SpeechArchivePanel: React.FC<SpeechArchivePanelProps> = ({
                 onClick={() => setActiveSpeech(item)}
                 className={`min-h-[34px] px-2.5 py-1 border text-xs font-mono-tabular transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   isSelected
-                    ? 'border-[#E05A2B] bg-[#E05A2B]/15 text-[#E05A2B] font-semibold'
+                    ? 'border-[color:var(--wp-accent)] bg-[color:var(--wp-accent)]/15 text-[color:var(--wp-accent)] font-semibold'
                     : isDark
-                    ? 'border-[#222631] bg-[#101217] text-[#8C93A1] hover:text-[#F3F2EE]'
-                    : 'border-[#DCD5C7] bg-[#FCFAF5] text-[#666159] hover:text-[#181615]'
+                    ? 'border-[color:var(--wp-border)] bg-[color:var(--wp-bg-secondary)] text-[color:var(--wp-text-muted)] hover:text-[color:var(--wp-text-primary)]'
+                    : 'border-[color:var(--wp-border)] bg-[color:var(--wp-bg-primary)] text-[color:var(--wp-text-muted)] hover:text-[color:var(--wp-text-primary)]'
                 }`}
               >
                 {item.speaker} · {item.where} ({item.when})

@@ -7,6 +7,18 @@ export interface ChangelogEntry {
 
 export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
   {
+    version: 'v2.5.0',
+    date: '2026-12-01',
+    title: 'Bold Black Redesign',
+    highlights: [
+      'New "Bold Black" look: pure black canvas, white type, and a single signal-orange accent across the landing page and dashboard.',
+      'Heavier, tighter typography (Inter Tight Black) for headlines and section titles, with a giant two-tone hero.',
+      'Every component now reads colour from one set of design tokens, so dark, light and high-contrast modes stay consistent.',
+      'Black is now the default theme; the light theme is a stark white-paper variant you can switch to anytime.',
+      'Fixed a build error in the Supabase pagination code that stopped the app from compiling.',
+    ],
+  },
+  {
     version: 'v2.4.0',
     date: '2026-10-12',
     title: 'Black & Purple Glow Redesign, Landing Page, Trust Signals & Accessibility Suite',

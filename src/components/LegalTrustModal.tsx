@@ -120,24 +120,24 @@ export const LegalTrustModal: React.FC<LegalTrustModalProps> = ({
         ref={modalRef}
         className={`w-full max-w-5xl max-h-[90vh] flex flex-col rounded-2xl border overflow-hidden shadow-2xl ${
           isDark
-            ? 'bg-[#050B16] border-[#22D3EE]/40 text-[#E6F1FF]'
-            : 'bg-[#F0F6FC] border-[#0284C7]/30 text-[#140E24]'
+            ? 'bg-[color:var(--wp-bg-primary)] border-[color:var(--wp-accent)]/40 text-[color:var(--wp-text-primary)]'
+            : 'bg-[color:var(--wp-bg-primary)] border-[color:var(--wp-accent)]/30 text-[color:var(--wp-text-primary)]'
         }`}
       >
         {/* Top Modal Header */}
         <div
           className={`px-5 py-4 border-b flex items-center justify-between gap-3 ${
-            isDark ? 'border-[#22D3EE]/25 bg-[#050B16]' : 'border-[#0284C7]/20 bg-[#E6F1FF]'
+            isDark ? 'border-[color:var(--wp-accent)]/25 bg-[color:var(--wp-bg-primary)]' : 'border-[color:var(--wp-accent)]/20 bg-[color:var(--wp-text-primary)]'
           }`}
         >
           <div>
-            <div className="flex items-center gap-2 text-xs font-mono-tabular uppercase tracking-wider text-[#38BDF8] font-semibold">
+            <div className="flex items-center gap-2 text-xs font-mono-tabular uppercase tracking-wider text-[color:var(--wp-accent)] font-semibold">
               <Scale className="w-3.5 h-3.5" />
               <span>WorldPulse Legal, Trust &amp; Transparency Center</span>
             </div>
             <h2
               id="legal-trust-modal-title"
-              className="font-editorial text-xl font-bold tracking-tight mt-0.5"
+              className="font-editorial text-xl sm:text-2xl font-black tracking-[-0.035em] mt-0.5"
             >
               {LEGAL_NAV_ITEMS.find((i) => i.id === activePage)?.defaultLabel || 'Legal & Trust'}
             </h2>
@@ -149,8 +149,8 @@ export const LegalTrustModal: React.FC<LegalTrustModalProps> = ({
             aria-label="Close Legal and Trust modal"
             className={`min-h-[44px] min-w-[44px] rounded-full border flex items-center justify-center transition-colors cursor-pointer ${
               isDark
-                ? 'border-[#22D3EE]/35 bg-[#0A1830] text-[#8FA5C2] hover:text-white hover:border-[#38BDF8]'
-                : 'border-[#0284C7]/30 bg-white text-[#3F3559] hover:text-black'
+                ? 'border-[color:var(--wp-accent)]/35 bg-[color:var(--wp-bg-secondary)] text-[color:var(--wp-text-secondary)] hover:text-white hover:border-[color:var(--wp-accent)]'
+                : 'border-[color:var(--wp-accent)]/30 bg-white text-[color:var(--wp-text-secondary)] hover:text-black'
             }`}
           >
             <X className="w-5 h-5" />
@@ -163,7 +163,7 @@ export const LegalTrustModal: React.FC<LegalTrustModalProps> = ({
           <nav
             aria-label="Legal and trust pages"
             className={`md:w-64 shrink-0 border-b md:border-b-0 md:border-r p-3 flex md:flex-col gap-1.5 overflow-x-auto md:overflow-y-auto ${
-              isDark ? 'border-[#22D3EE]/20 bg-[#050B16]/70' : 'border-[#0284C7]/15 bg-[#E6F1FF]/60'
+              isDark ? 'border-[color:var(--wp-accent)]/20 bg-[color:var(--wp-bg-primary)]/70' : 'border-[color:var(--wp-accent)]/15 bg-[color:var(--wp-text-primary)]/60'
             }`}
           >
             {LEGAL_NAV_ITEMS.map((item) => {
@@ -175,10 +175,10 @@ export const LegalTrustModal: React.FC<LegalTrustModalProps> = ({
                   onClick={() => onSelectPage(item.id)}
                   className={`min-h-[44px] px-3.5 py-2 rounded-xl text-left text-xs font-mono-tabular font-semibold transition-all whitespace-nowrap md:whitespace-normal shrink-0 cursor-pointer ${
                     isSelected
-                      ? 'bg-gradient-to-r from-[#22D3EE] to-[#0369A1] text-white shadow-md'
+                      ? 'bg-gradient-to-r from-[color:var(--wp-accent)] to-[color:var(--wp-accent-deep)] text-white shadow-md'
                       : isDark
-                      ? 'text-[#8FA5C2] hover:bg-[#22D3EE]/15 hover:text-white'
-                      : 'text-[#3F3559] hover:bg-[#0284C7]/10 hover:text-black'
+                      ? 'text-[color:var(--wp-text-secondary)] hover:bg-[color:var(--wp-accent)]/15 hover:text-white'
+                      : 'text-[color:var(--wp-text-secondary)] hover:bg-[color:var(--wp-accent)]/10 hover:text-black'
                   }`}
                 >
                   {labels[item.labelKey] || item.defaultLabel}
@@ -192,8 +192,8 @@ export const LegalTrustModal: React.FC<LegalTrustModalProps> = ({
             <div
               className={`inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono-tabular border ${
                 isDark
-                  ? 'border-[#22D3EE]/30 bg-[#22D3EE]/10 text-[#38BDF8]'
-                  : 'border-[#0284C7]/25 bg-[#0284C7]/10 text-[#0369A1]'
+                  ? 'border-[color:var(--wp-accent)]/30 bg-[color:var(--wp-accent)]/10 text-[color:var(--wp-accent)]'
+                  : 'border-[color:var(--wp-accent)]/25 bg-[color:var(--wp-accent)]/10 text-[color:var(--wp-accent-deep)]'
               }`}
             >
               <span>Last updated: {LAST_UPDATED_DATE}</span>
@@ -212,7 +212,7 @@ export const LegalTrustModal: React.FC<LegalTrustModalProps> = ({
                 </p>
 
                 <div className="space-y-2">
-                  <h4 className="font-semibold text-[#38BDF8]">1. What is Stored on Your Device</h4>
+                  <h4 className="font-semibold text-[color:var(--wp-accent)]">1. What is Stored on Your Device</h4>
                   <p>
                     By default, WorldPulse stores your preferences (theme, language, font size, followed
                     countries/topics, saved filter presets), 7-day story snapshots, bookmarks, and AI
@@ -225,7 +225,7 @@ export const LegalTrustModal: React.FC<LegalTrustModalProps> = ({
                 </div>
 
                 <div className="space-y-2">
-                  <h4 className="font-semibold text-[#38BDF8]">2. What is Sent to the AI Server</h4>
+                  <h4 className="font-semibold text-[color:var(--wp-accent)]">2. What is Sent to the AI Server</h4>
                   <p>
                     When AI synthesis, translation, or &ldquo;Ask the World&rdquo; is used, only public news
                     headlines, short public dispatches, or your question text (capped at 1,000 characters)
@@ -235,7 +235,7 @@ export const LegalTrustModal: React.FC<LegalTrustModalProps> = ({
                 </div>
 
                 <div className="space-y-2">
-                  <h4 className="font-semibold text-[#38BDF8]">
+                  <h4 className="font-semibold text-[color:var(--wp-accent)]">
                     3. India DPDP Act (2023) &amp; EU GDPR Rights
                   </h4>
                   <p>
@@ -248,10 +248,10 @@ export const LegalTrustModal: React.FC<LegalTrustModalProps> = ({
 
                 <div
                   className={`p-4 rounded-xl border space-y-3 ${
-                    isDark ? 'border-[#22D3EE]/30 bg-[#050B16]' : 'border-[#0284C7]/25 bg-white'
+                    isDark ? 'border-[color:var(--wp-accent)]/30 bg-[color:var(--wp-bg-primary)]' : 'border-[color:var(--wp-accent)]/25 bg-white'
                   }`}
                 >
-                  <h4 className="font-semibold text-[#38BDF8]">
+                  <h4 className="font-semibold text-[color:var(--wp-accent)]">
                     4. Delete Your Data Immediately (&ldquo;Purge Local Cache&rdquo;)
                   </h4>
                   <p className="text-xs">
@@ -275,7 +275,7 @@ export const LegalTrustModal: React.FC<LegalTrustModalProps> = ({
                     <button
                       type="button"
                       onClick={() => onSelectPage('contact')}
-                      className="min-h-[44px] px-4 py-2 rounded-full border border-[#22D3EE]/40 text-xs font-mono-tabular text-[#38BDF8] hover:bg-[#22D3EE]/15 cursor-pointer"
+                      className="min-h-[44px] px-4 py-2 rounded-full border border-[color:var(--wp-accent)]/40 text-xs font-mono-tabular text-[color:var(--wp-accent)] hover:bg-[color:var(--wp-accent)]/15 cursor-pointer"
                     >
                       Contact Privacy / Grievance Officer →
                     </button>
@@ -377,10 +377,10 @@ export const LegalTrustModal: React.FC<LegalTrustModalProps> = ({
 
                 <div
                   className={`p-4 rounded-xl border space-y-3 ${
-                    isDark ? 'border-[#22D3EE]/30 bg-[#050B16]' : 'border-[#0284C7]/25 bg-white'
+                    isDark ? 'border-[color:var(--wp-accent)]/30 bg-[color:var(--wp-bg-primary)]' : 'border-[color:var(--wp-accent)]/25 bg-white'
                   }`}
                 >
-                  <div className="text-xs font-mono-tabular font-semibold text-[#38BDF8]">
+                  <div className="text-xs font-mono-tabular font-semibold text-[color:var(--wp-accent)]">
                     Current Preference Status:{' '}
                     {cookiePref.decided
                       ? cookiePref.preferences
@@ -392,14 +392,14 @@ export const LegalTrustModal: React.FC<LegalTrustModalProps> = ({
                     <button
                       type="button"
                       onClick={() => handleSaveCookiePref(true)}
-                      className="min-h-[44px] px-4 py-2 rounded-full bg-[#22D3EE] text-white text-xs font-mono-tabular font-semibold cursor-pointer"
+                      className="min-h-[44px] px-4 py-2 rounded-full bg-[color:var(--wp-accent)] text-white text-xs font-mono-tabular font-semibold cursor-pointer"
                     >
                       Accept All (Necessary + Preferences)
                     </button>
                     <button
                       type="button"
                       onClick={() => handleSaveCookiePref(false)}
-                      className="min-h-[44px] px-4 py-2 rounded-full border border-[#22D3EE]/40 text-xs font-mono-tabular font-semibold cursor-pointer"
+                      className="min-h-[44px] px-4 py-2 rounded-full border border-[color:var(--wp-accent)]/40 text-xs font-mono-tabular font-semibold cursor-pointer"
                     >
                       Reject Optional (Necessary Only)
                     </button>
@@ -418,49 +418,49 @@ export const LegalTrustModal: React.FC<LegalTrustModalProps> = ({
                 </p>
 
                 <div className="space-y-2">
-                  <h4 className="font-semibold text-[#38BDF8]">1. Complete List of Data Sources</h4>
+                  <h4 className="font-semibold text-[color:var(--wp-accent)]">1. Complete List of Data Sources</h4>
                   <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-mono-tabular">
-                    <li className="p-2.5 rounded-xl border border-[#22D3EE]/20">
+                    <li className="p-2.5 rounded-xl border border-[color:var(--wp-accent)]/20">
                       • <strong>BBC World</strong> — Global Broadcast &amp; Wire RSS
                     </li>
-                    <li className="p-2.5 rounded-xl border border-[#22D3EE]/20">
+                    <li className="p-2.5 rounded-xl border border-[color:var(--wp-accent)]/20">
                       • <strong>Al Jazeera</strong> — International News RSS
                     </li>
-                    <li className="p-2.5 rounded-xl border border-[#22D3EE]/20">
+                    <li className="p-2.5 rounded-xl border border-[color:var(--wp-accent)]/20">
                       • <strong>The Guardian / World</strong> — Global Newspaper Dispatches
                     </li>
-                    <li className="p-2.5 rounded-xl border border-[#22D3EE]/20">
+                    <li className="p-2.5 rounded-xl border border-[color:var(--wp-accent)]/20">
                       • <strong>Reuters / Global Wires</strong> — International Agency Feeds
                     </li>
-                    <li className="p-2.5 rounded-xl border border-[#22D3EE]/20">
+                    <li className="p-2.5 rounded-xl border border-[color:var(--wp-accent)]/20">
                       • <strong>USGS Earthquake Hazards</strong> — M4.5+ Global Seismic Sensors
                     </li>
-                    <li className="p-2.5 rounded-xl border border-[#22D3EE]/20">
+                    <li className="p-2.5 rounded-xl border border-[color:var(--wp-accent)]/20">
                       • <strong>NASA EONET</strong> — Wildfires, Volcanoes &amp; Severe Storms
                     </li>
-                    <li className="p-2.5 rounded-xl border border-[#22D3EE]/20">
+                    <li className="p-2.5 rounded-xl border border-[color:var(--wp-accent)]/20">
                       • <strong>GDELT Project</strong> — Global Event &amp; Media Mention Telemetry
                     </li>
-                    <li className="p-2.5 rounded-xl border border-[#22D3EE]/20">
+                    <li className="p-2.5 rounded-xl border border-[color:var(--wp-accent)]/20">
                       • <strong>CoinGecko</strong> — Digital Asset Prices &amp; 7-Day Sparklines
                     </li>
-                    <li className="p-2.5 rounded-xl border border-[#22D3EE]/20">
+                    <li className="p-2.5 rounded-xl border border-[color:var(--wp-accent)]/20">
                       • <strong>European Central Bank (ECB / Frankfurter)</strong> — Sovereign FX Rates
                     </li>
-                    <li className="p-2.5 rounded-xl border border-[#22D3EE]/20">
+                    <li className="p-2.5 rounded-xl border border-[color:var(--wp-accent)]/20">
                       • <strong>World Bank Open Data</strong> — Sovereign GDP &amp; CPI Inflation
                     </li>
-                    <li className="p-2.5 rounded-xl border border-[#22D3EE]/20">
+                    <li className="p-2.5 rounded-xl border border-[color:var(--wp-accent)]/20">
                       • <strong>Open-Meteo</strong> — Global City Weather &amp; Extreme Wind/Temp
                     </li>
-                    <li className="p-2.5 rounded-xl border border-[#22D3EE]/20">
+                    <li className="p-2.5 rounded-xl border border-[color:var(--wp-accent)]/20">
                       • <strong>Wikimedia REST API</strong> — Most-Read Global Attention Trends
                     </li>
                   </ul>
                 </div>
 
                 <div className="space-y-2">
-                  <h4 className="font-semibold text-[#38BDF8]">
+                  <h4 className="font-semibold text-[color:var(--wp-accent)]">
                     2. Collection Cadence &amp; Importance Ranking (1–10)
                   </h4>
                   <p>
@@ -472,7 +472,7 @@ export const LegalTrustModal: React.FC<LegalTrustModalProps> = ({
                 </div>
 
                 <div className="space-y-2">
-                  <h4 className="font-semibold text-[#38BDF8]">
+                  <h4 className="font-semibold text-[color:var(--wp-accent)]">
                     3. &ldquo;Confirmed&rdquo; vs. &ldquo;Developing&rdquo; Status
                   </h4>
                   <p>
@@ -484,7 +484,7 @@ export const LegalTrustModal: React.FC<LegalTrustModalProps> = ({
                 </div>
 
                 <div className="space-y-2">
-                  <h4 className="font-semibold text-[#38BDF8]">4. Known Limitations</h4>
+                  <h4 className="font-semibold text-[color:var(--wp-accent)]">4. Known Limitations</h4>
                   <p>
                     Public RSS feeds and APIs focus primarily on English-language and major regional
                     dispatches; rural or unindexed local events may appear with a delay. Country coordinates
@@ -505,7 +505,7 @@ export const LegalTrustModal: React.FC<LegalTrustModalProps> = ({
                 </p>
 
                 <div className="space-y-2">
-                  <h4 className="font-semibold text-[#38BDF8]">1. Strict Content Security Policy (CSP) &amp; Headers</h4>
+                  <h4 className="font-semibold text-[color:var(--wp-accent)]">1. Strict Content Security Policy (CSP) &amp; Headers</h4>
                   <ul className="list-disc pl-5 space-y-1.5 text-xs">
                     <li>
                       <strong>Content-Security-Policy:</strong> Configured via Helmet with strict origin allowlists. Disables <code>unsafe-eval</code> and only allows vetted script, style, and media origins.
@@ -526,7 +526,7 @@ export const LegalTrustModal: React.FC<LegalTrustModalProps> = ({
                 </div>
 
                 <div className="space-y-2">
-                  <h4 className="font-semibold text-[#38BDF8]">2. Server-Side Request Forgery (SSRF) Protection</h4>
+                  <h4 className="font-semibold text-[color:var(--wp-accent)]">2. Server-Side Request Forgery (SSRF) Protection</h4>
                   <p className="text-xs">
                     Our outgoing proxies (<code>/api/proxy/rss</code>, <code>/api/proxy/gdelt</code>) enforce strict destination allowlists:
                   </p>
@@ -539,7 +539,7 @@ export const LegalTrustModal: React.FC<LegalTrustModalProps> = ({
                 </div>
 
                 <div className="space-y-2">
-                  <h4 className="font-semibold text-[#38BDF8]">3. Rate Limiting &amp; Input Validation</h4>
+                  <h4 className="font-semibold text-[color:var(--wp-accent)]">3. Rate Limiting &amp; Input Validation</h4>
                   <p className="text-xs">
                     Per-IP rate limiters prevent denial-of-service abuse while allowing seamless browsing:
                   </p>
@@ -637,10 +637,10 @@ export const LegalTrustModal: React.FC<LegalTrustModalProps> = ({
                 {/* Clearly Marked Placeholders as Requested */}
                 <div
                   className={`p-4 rounded-xl border font-mono-tabular text-xs space-y-1.5 ${
-                    isDark ? 'border-[#22D3EE]/35 bg-[#050B16]' : 'border-[#0284C7]/30 bg-white'
+                    isDark ? 'border-[color:var(--wp-accent)]/35 bg-[color:var(--wp-bg-primary)]' : 'border-[color:var(--wp-accent)]/30 bg-white'
                   }`}
                 >
-                  <div className="text-[#38BDF8] font-semibold uppercase tracking-wider mb-1">
+                  <div className="text-[color:var(--wp-accent)] font-semibold uppercase tracking-wider mb-1">
                     Designated Grievance Officer &amp; Contact Details
                   </div>
                   <div>
@@ -670,8 +670,8 @@ export const LegalTrustModal: React.FC<LegalTrustModalProps> = ({
                         onChange={(e) => setContactCategory(e.target.value)}
                         className={`w-full min-h-[44px] px-3 rounded-xl border text-xs font-mono-tabular ${
                           isDark
-                            ? 'bg-[#050B16] border-[#22D3EE]/30 text-white'
-                            : 'bg-white border-[#0284C7]/25 text-black'
+                            ? 'bg-[color:var(--wp-bg-primary)] border-[color:var(--wp-accent)]/30 text-white'
+                            : 'bg-white border-[color:var(--wp-accent)]/25 text-black'
                         }`}
                       >
                         <option value="General Feedback">General Feedback</option>
@@ -702,8 +702,8 @@ export const LegalTrustModal: React.FC<LegalTrustModalProps> = ({
                         placeholder="Brief summary of your request..."
                         className={`w-full min-h-[44px] px-3 rounded-xl border text-xs font-mono-tabular ${
                           isDark
-                            ? 'bg-[#050B16] border-[#22D3EE]/30 text-white'
-                            : 'bg-white border-[#0284C7]/25 text-black'
+                            ? 'bg-[color:var(--wp-bg-primary)] border-[color:var(--wp-accent)]/30 text-white'
+                            : 'bg-white border-[color:var(--wp-accent)]/25 text-black'
                         }`}
                       />
                     </div>
@@ -725,8 +725,8 @@ export const LegalTrustModal: React.FC<LegalTrustModalProps> = ({
                       placeholder="Include any story headline, source link, or details..."
                       className={`w-full p-3 rounded-xl border text-xs font-mono-tabular ${
                         isDark
-                          ? 'bg-[#050B16] border-[#22D3EE]/30 text-white'
-                          : 'bg-white border-[#0284C7]/25 text-black'
+                          ? 'bg-[color:var(--wp-bg-primary)] border-[color:var(--wp-accent)]/30 text-white'
+                          : 'bg-white border-[color:var(--wp-accent)]/25 text-black'
                       }`}
                     />
                   </div>
@@ -754,14 +754,14 @@ export const LegalTrustModal: React.FC<LegalTrustModalProps> = ({
                 </p>
 
                 <div className="space-y-2">
-                  <h4 className="font-semibold text-[#38BDF8]">How It Works in 3 Steps</h4>
+                  <h4 className="font-semibold text-[color:var(--wp-accent)]">How It Works in 3 Steps</h4>
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                     <div
                       className={`p-4 rounded-xl border ${
-                        isDark ? 'border-[#22D3EE]/30 bg-[#050B16]' : 'border-[#0284C7]/20 bg-white'
+                        isDark ? 'border-[color:var(--wp-accent)]/30 bg-[color:var(--wp-bg-primary)]' : 'border-[color:var(--wp-accent)]/20 bg-white'
                       }`}
                     >
-                      <div className="text-xs font-mono-tabular font-bold text-[#38BDF8] mb-1">
+                      <div className="text-xs font-mono-tabular font-bold text-[color:var(--wp-accent)] mb-1">
                         01 / COLLECT
                       </div>
                       <p className="text-xs">
@@ -771,10 +771,10 @@ export const LegalTrustModal: React.FC<LegalTrustModalProps> = ({
                     </div>
                     <div
                       className={`p-4 rounded-xl border ${
-                        isDark ? 'border-[#22D3EE]/30 bg-[#050B16]' : 'border-[#0284C7]/20 bg-white'
+                        isDark ? 'border-[color:var(--wp-accent)]/30 bg-[color:var(--wp-bg-primary)]' : 'border-[color:var(--wp-accent)]/20 bg-white'
                       }`}
                     >
-                      <div className="text-xs font-mono-tabular font-bold text-[#38BDF8] mb-1">
+                      <div className="text-xs font-mono-tabular font-bold text-[color:var(--wp-accent)] mb-1">
                         02 / UNDERSTAND
                       </div>
                       <p className="text-xs">
@@ -784,10 +784,10 @@ export const LegalTrustModal: React.FC<LegalTrustModalProps> = ({
                     </div>
                     <div
                       className={`p-4 rounded-xl border ${
-                        isDark ? 'border-[#22D3EE]/30 bg-[#050B16]' : 'border-[#0284C7]/20 bg-white'
+                        isDark ? 'border-[color:var(--wp-accent)]/30 bg-[color:var(--wp-bg-primary)]' : 'border-[color:var(--wp-accent)]/20 bg-white'
                       }`}
                     >
-                      <div className="text-xs font-mono-tabular font-bold text-[#38BDF8] mb-1">
+                      <div className="text-xs font-mono-tabular font-bold text-[color:var(--wp-accent)] mb-1">
                         03 / SHOW
                       </div>
                       <p className="text-xs">
@@ -799,7 +799,7 @@ export const LegalTrustModal: React.FC<LegalTrustModalProps> = ({
                 </div>
 
                 <div className="space-y-1.5">
-                  <h4 className="font-semibold text-[#38BDF8]">Data-Source Summary</h4>
+                  <h4 className="font-semibold text-[color:var(--wp-accent)]">Data-Source Summary</h4>
                   <p className="text-xs">
                     Powered by Supabase primary tables plus BBC, Al Jazeera, The Guardian, Reuters, USGS,
                     NASA EONET, GDELT, CoinGecko, European Central Bank, World Bank, Open-Meteo, WHO, and
@@ -813,7 +813,7 @@ export const LegalTrustModal: React.FC<LegalTrustModalProps> = ({
             {activePage === 'changelog' && (
               <div className="space-y-4">
                 <h3 className="text-lg font-bold">WorldPulse Changelog</h3>
-                <p className="text-xs font-mono-tabular text-[#38BDF8]">
+                <p className="text-xs font-mono-tabular text-[color:var(--wp-accent)]">
                   Maintained in <code>src/data/changelog.ts</code>
                 </p>
                 <div className="space-y-4">
@@ -821,14 +821,14 @@ export const LegalTrustModal: React.FC<LegalTrustModalProps> = ({
                     <div
                       key={entry.version}
                       className={`p-4 rounded-xl border space-y-2 ${
-                        isDark ? 'border-[#22D3EE]/30 bg-[#050B16]' : 'border-[#0284C7]/20 bg-white'
+                        isDark ? 'border-[color:var(--wp-accent)]/30 bg-[color:var(--wp-bg-primary)]' : 'border-[color:var(--wp-accent)]/20 bg-white'
                       }`}
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="px-2.5 py-0.5 rounded-full bg-[#22D3EE]/20 text-[#38BDF8] text-xs font-mono-tabular font-bold">
+                        <span className="px-2.5 py-0.5 rounded-full bg-[color:var(--wp-accent)]/20 text-[color:var(--wp-accent)] text-xs font-mono-tabular font-bold">
                           {entry.version}
                         </span>
-                        <span className="text-xs font-mono-tabular text-[#8FA5C2]">
+                        <span className="text-xs font-mono-tabular text-[color:var(--wp-text-secondary)]">
                           {entry.date}
                         </span>
                       </div>

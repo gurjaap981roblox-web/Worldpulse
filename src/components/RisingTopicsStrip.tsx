@@ -59,17 +59,17 @@ export const RisingTopicsStrip: React.FC<RisingTopicsStripProps> = ({
       aria-label="Rising topics vs 7-day average"
       className={`border transition-colors duration-200 ${
         isDark
-          ? 'bg-[#101217] border-[#222631] text-[#F3F2EE]'
-          : 'bg-[#FCFAF5] border-[#DCD5C7] text-[#181615]'
+          ? 'bg-[color:var(--wp-bg-secondary)] border-[color:var(--wp-border)] text-[color:var(--wp-text-primary)]'
+          : 'bg-[color:var(--wp-bg-primary)] border-[color:var(--wp-border)] text-[color:var(--wp-text-primary)]'
       }`}
     >
-      <div className="flex items-stretch overflow-x-auto no-scrollbar divide-x divide-[#222631]">
+      <div className="flex items-stretch overflow-x-auto no-scrollbar divide-x divide-[color:var(--wp-border)]">
         <div
           className={`px-4 py-2.5 shrink-0 flex flex-col justify-center ${
-            isDark ? 'bg-[#090A0D]' : 'bg-[#EFEAE0]/60'
+            isDark ? 'bg-[color:var(--wp-bg-primary)]' : 'bg-[color:var(--wp-bg-secondary)]/60'
           }`}
         >
-          <span className="text-[11px] font-mono-tabular uppercase tracking-wider text-[#E05A2B] font-semibold">
+          <span className="text-[11px] font-mono-tabular uppercase tracking-wider text-[color:var(--wp-accent)] font-semibold">
             7-Day Velocity
           </span>
           <span className="text-xs font-semibold whitespace-nowrap">
@@ -79,7 +79,7 @@ export const RisingTopicsStrip: React.FC<RisingTopicsStripProps> = ({
             <button
               type="button"
               onClick={() => onSelectTopic('All')}
-              className="mt-0.5 text-[11px] font-mono-tabular text-[#E05A2B] underline text-left cursor-pointer"
+              className="mt-0.5 text-[11px] font-mono-tabular text-[color:var(--wp-accent)] underline text-left cursor-pointer"
             >
               Reset ({selectedTopicFilter})
             </button>
@@ -88,7 +88,7 @@ export const RisingTopicsStrip: React.FC<RisingTopicsStripProps> = ({
 
         {metrics.map((m) => {
           const isSelected = selectedTopicFilter === m.topic;
-          const colorHex = TOPIC_COLORS[m.topic]?.hex || '#E05A2B';
+          const colorHex = TOPIC_COLORS[m.topic]?.hex || '#FF4D1A';
           const isPositive = m.spikePct >= 0;
 
           return (
@@ -101,11 +101,11 @@ export const RisingTopicsStrip: React.FC<RisingTopicsStripProps> = ({
               className={`min-h-[52px] px-4 py-2.5 flex items-center gap-3.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 isSelected
                   ? isDark
-                    ? 'bg-[#F3F2EE] text-[#090A0D]'
-                    : 'bg-[#181615] text-[#FCFAF5]'
+                    ? 'bg-[color:var(--wp-text-primary)] text-[color:var(--wp-bg-primary)]'
+                    : 'bg-[color:var(--wp-text-primary)] text-[color:var(--wp-bg-primary)]'
                   : isDark
-                  ? 'hover:bg-[#151820]'
-                  : 'hover:bg-[#EFEAE0]/50'
+                  ? 'hover:bg-[color:var(--wp-bg-elevated)]'
+                  : 'hover:bg-[color:var(--wp-bg-secondary)]/50'
               }`}
             >
               <div className="text-left">
@@ -124,7 +124,7 @@ export const RisingTopicsStrip: React.FC<RisingTopicsStripProps> = ({
                     isSelected
                       ? 'opacity-90'
                       : isPositive
-                      ? 'text-[#E05A2B]'
+                      ? 'text-[color:var(--wp-accent)]'
                       : 'text-emerald-500'
                   }`}
                 >
@@ -140,7 +140,7 @@ export const RisingTopicsStrip: React.FC<RisingTopicsStripProps> = ({
                 </div>
               </div>
 
-              {renderMiniSparkline(m.sparkline, isSelected ? '#E05A2B' : colorHex)}
+              {renderMiniSparkline(m.sparkline, isSelected ? '#FF4D1A' : colorHex)}
             </button>
           );
         })}

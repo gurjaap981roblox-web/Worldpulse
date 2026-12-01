@@ -156,7 +156,7 @@ export const WorldMapPanel: React.FC<WorldMapPanelProps> = ({
       if (typeof story.lat !== 'number' || typeof story.lng !== 'number') return;
       if (Number.isNaN(story.lat) || Number.isNaN(story.lng)) return;
 
-      const colorHex = TOPIC_COLORS[story.topic]?.hex || '#E05A2B';
+      const colorHex = TOPIC_COLORS[story.topic]?.hex || '#FF4D1A';
       const dotDiameter = Math.round(11 + (story.importance / 10) * 16);
       const isUnderOneHour = story.time >= oneHourAgo && !reducedMotion;
       const isSelected = selectedStory?.id === story.id;
@@ -324,26 +324,26 @@ export const WorldMapPanel: React.FC<WorldMapPanelProps> = ({
       aria-labelledby="map-section-heading"
       className={`border border-t-2 overflow-hidden flex flex-col relative transition-colors duration-200 ${
         isDark
-          ? 'bg-[#101217] border-[#222631] border-t-[#F3F2EE] text-[#F3F2EE]'
-          : 'bg-[#FCFAF5] border-[#DCD5C7] border-t-[#181615] text-[#181615]'
+          ? 'bg-[color:var(--wp-bg-secondary)] border-[color:var(--wp-border)] border-t-[color:var(--wp-text-primary)] text-[color:var(--wp-text-primary)]'
+          : 'bg-[color:var(--wp-bg-primary)] border-[color:var(--wp-border)] border-t-[color:var(--wp-text-primary)] text-[color:var(--wp-text-primary)]'
       }`}
     >
       {/* Top Map Masthead & Filter Bar */}
       <div
         className={`p-4 border-b flex flex-col gap-3 ${
-          isDark ? 'border-[#222631]' : 'border-[#DCD5C7]'
+          isDark ? 'border-[color:var(--wp-border)]' : 'border-[color:var(--wp-border)]'
         }`}
       >
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <div className="flex items-center gap-2 text-[11px] font-mono-tabular uppercase tracking-wider text-[#E05A2B]">
+            <div className="flex items-center gap-2 text-[11px] font-mono-tabular uppercase tracking-wider text-[color:var(--wp-accent)]">
               <span>Section 02</span>
               <span aria-hidden="true">/</span>
               <span>Geospatial Telemetry</span>
             </div>
             <h2
               id="map-section-heading"
-              className="font-editorial text-lg font-semibold tracking-tight mt-0.5"
+              className="font-editorial text-xl sm:text-2xl font-black tracking-[-0.035em] mt-0.5"
             >
               Global Activity Map ({stories.length} Plotted Dispatches)
             </h2>
@@ -354,7 +354,7 @@ export const WorldMapPanel: React.FC<WorldMapPanelProps> = ({
               <button
                 type="button"
                 onClick={onClearCountryFilter}
-                className="min-h-[44px] px-3 py-1.5 border border-[#E05A2B] bg-[#E05A2B]/15 text-[#E05A2B] text-xs font-mono-tabular font-semibold flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                className="min-h-[44px] px-3 py-1.5 border border-[color:var(--wp-accent)] bg-[color:var(--wp-accent)]/15 text-[color:var(--wp-accent)] text-xs font-mono-tabular font-semibold flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap shrink-0"
                 title="Clear country filter"
               >
                 <span>{getCountryFlag(selectedCountryFilter)}</span>
@@ -374,8 +374,8 @@ export const WorldMapPanel: React.FC<WorldMapPanelProps> = ({
               }}
               className={`min-h-[44px] px-3 py-1.5 border text-xs font-mono-tabular flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                 isDark
-                  ? 'bg-[#090A0D] border-cyan-500/30 text-cyan-300 hover:text-[#F3F2EE] hover:border-cyan-400'
-                  : 'bg-[#EFEAE0]/60 border-cyan-700/30 text-cyan-800 hover:text-[#181615] hover:border-cyan-600'
+                  ? 'bg-[color:var(--wp-bg-primary)] border-[color:var(--wp-border)] text-cyan-300 hover:text-[color:var(--wp-text-primary)] hover:border-[color:var(--wp-border-strong)]'
+                  : 'bg-[color:var(--wp-bg-secondary)]/60 border-[color:var(--wp-border)] text-cyan-800 hover:text-[color:var(--wp-text-primary)] hover:border-[color:var(--wp-border-strong)]'
               }`}
               aria-label={viewMode === 'map' ? 'Switch to accessible list view' : 'Switch to map view'}
               title={viewMode === 'map' ? 'Switch to accessible list view' : 'Switch to map view'}
@@ -389,8 +389,8 @@ export const WorldMapPanel: React.FC<WorldMapPanelProps> = ({
               onClick={handleResetView}
               className={`min-h-[44px] px-3 py-1.5 border text-xs font-mono-tabular flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                 isDark
-                  ? 'bg-[#090A0D] border-[#222631] text-[#8C93A1] hover:text-[#F3F2EE] hover:border-[#F3F2EE]'
-                  : 'bg-[#EFEAE0]/60 border-[#DCD5C7] text-[#666159] hover:text-[#181615] hover:border-[#181615]'
+                  ? 'bg-[color:var(--wp-bg-primary)] border-[color:var(--wp-border)] text-[color:var(--wp-text-muted)] hover:text-[color:var(--wp-text-primary)] hover:border-[color:var(--wp-text-primary)]'
+                  : 'bg-[color:var(--wp-bg-secondary)]/60 border-[color:var(--wp-border)] text-[color:var(--wp-text-muted)] hover:text-[color:var(--wp-text-primary)] hover:border-[color:var(--wp-text-primary)]'
               }`}
               title="Reset world map zoom"
             >
@@ -408,7 +408,7 @@ export const WorldMapPanel: React.FC<WorldMapPanelProps> = ({
         >
           {MAP_FILTER_TOPICS.map((topic) => {
             const isActive = selectedTopicFilter === topic;
-            const colorHex = topic !== 'All' ? TOPIC_COLORS[topic]?.hex : '#E05A2B';
+            const colorHex = topic !== 'All' ? TOPIC_COLORS[topic]?.hex : '#FF4D1A';
 
             return (
               <button
@@ -420,11 +420,11 @@ export const WorldMapPanel: React.FC<WorldMapPanelProps> = ({
                 className={`min-h-[40px] px-3 py-1.5 border text-xs font-mono-tabular flex items-center gap-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   isActive
                     ? isDark
-                      ? 'bg-[#F3F2EE] text-[#090A0D] border-[#F3F2EE] font-semibold'
-                      : 'bg-[#181615] text-[#FCFAF5] border-[#181615] font-semibold'
+                      ? 'bg-[color:var(--wp-text-primary)] text-[color:var(--wp-bg-primary)] border-[color:var(--wp-text-primary)] font-semibold'
+                      : 'bg-[color:var(--wp-text-primary)] text-[color:var(--wp-bg-primary)] border-[color:var(--wp-text-primary)] font-semibold'
                     : isDark
-                    ? 'bg-[#090A0D] text-[#8C93A1] border-[#222631] hover:text-[#F3F2EE]'
-                    : 'bg-[#EFEAE0]/50 text-[#666159] border-[#DCD5C7] hover:text-[#181615]'
+                    ? 'bg-[color:var(--wp-bg-primary)] text-[color:var(--wp-text-muted)] border-[color:var(--wp-border)] hover:text-[color:var(--wp-text-primary)]'
+                    : 'bg-[color:var(--wp-bg-secondary)]/50 text-[color:var(--wp-text-muted)] border-[color:var(--wp-border)] hover:text-[color:var(--wp-text-primary)]'
                 }`}
               >
                 {topic !== 'All' && (
@@ -453,12 +453,12 @@ export const WorldMapPanel: React.FC<WorldMapPanelProps> = ({
         {viewMode === 'list' && (
           <div
             className={`w-full h-full overflow-y-auto p-4 space-y-2.5 z-10 ${
-              isDark ? 'bg-[#050B16] text-[#E6F1FF]' : 'bg-[#F0F6FC] text-[#050B16]'
+              isDark ? 'bg-[color:var(--wp-bg-primary)] text-[color:var(--wp-text-primary)]' : 'bg-[color:var(--wp-bg-primary)] text-[color:var(--wp-text-primary)]'
             }`}
             role="region"
             aria-label="Accessible list view of plotted map dispatches"
           >
-            <div className="flex items-center justify-between text-xs font-mono-tabular text-cyan-400 font-semibold border-b pb-2 border-cyan-500/20">
+            <div className="flex items-center justify-between text-xs font-mono-tabular text-cyan-400 font-semibold border-b pb-2 border-[color:var(--wp-border)]">
               <span>{stories.length} Geolocated Events Tracked</span>
               <span>Select any event to view intelligence</span>
             </div>
@@ -476,27 +476,27 @@ export const WorldMapPanel: React.FC<WorldMapPanelProps> = ({
                 }}
                 className={`p-3 rounded-xl border transition-all cursor-pointer flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 ${
                   selectedStory?.id === s.id
-                    ? 'border-cyan-400 bg-cyan-500/15 ring-1 ring-cyan-400'
+                    ? 'border-[color:var(--wp-border-strong)] bg-cyan-500/15 ring-1 ring-cyan-400'
                     : isDark
-                    ? 'bg-[#0A1830] border-cyan-500/20 hover:border-cyan-400/60 hover:bg-[#0E2244]'
-                    : 'bg-white border-cyan-700/20 hover:border-cyan-500/60 hover:bg-cyan-50/50'
+                    ? 'bg-[color:var(--wp-bg-secondary)] border-[color:var(--wp-border)] hover:border-[color:var(--wp-border-strong)] hover:bg-[color:var(--wp-bg-elevated)]'
+                    : 'bg-white border-[color:var(--wp-border)] hover:border-[color:var(--wp-border)] hover:bg-cyan-50/50'
                 }`}
               >
                 <div className="space-y-1 min-w-0 flex-1">
                   <div className="flex items-center gap-2 text-xs font-mono-tabular">
                     <span className="text-base">{getCountryFlag(s.country)}</span>
                     <span className="font-bold text-cyan-400">{s.countryName}</span>
-                    <span className="text-[#8FA5C2]">·</span>
+                    <span className="text-[color:var(--wp-text-secondary)]">·</span>
                     <span
                       className="font-semibold px-2 py-0.5 rounded-full text-[10px]"
                       style={{
-                        backgroundColor: `${TOPIC_COLORS[s.topic]?.hex || '#22D3EE'}22`,
-                        color: TOPIC_COLORS[s.topic]?.hex || '#22D3EE',
+                        backgroundColor: `${TOPIC_COLORS[s.topic]?.hex || '#FF4D1A'}22`,
+                        color: TOPIC_COLORS[s.topic]?.hex || '#FF4D1A',
                       }}
                     >
                       {s.topic}
                     </span>
-                    <span className="text-[#8FA5C2] hidden sm:inline">
+                    <span className="text-[color:var(--wp-text-secondary)] hidden sm:inline">
                       ({s.lat.toFixed(1)}°, {s.lng.toFixed(1)}°)
                     </span>
                   </div>
@@ -508,7 +508,7 @@ export const WorldMapPanel: React.FC<WorldMapPanelProps> = ({
                   <span className="px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 font-bold text-[11px]">
                     Score {s.importance}/10
                   </span>
-                  <span className="text-[#8FA5C2] text-[11px]">{formatRelativeTime(s.time)}</span>
+                  <span className="text-[color:var(--wp-text-secondary)] text-[11px]">{formatRelativeTime(s.time)}</span>
                 </div>
               </div>
             ))}
@@ -533,8 +533,8 @@ export const WorldMapPanel: React.FC<WorldMapPanelProps> = ({
         <div
           className={`absolute bottom-3 left-3 z-20 px-3 py-1.5 text-[11px] font-mono-tabular border pointer-events-none hidden sm:flex items-center gap-3 flex-wrap ${
             isDark
-              ? 'bg-[#090A0D]/90 border-[#222631] text-[#8C93A1]'
-              : 'bg-[#FCFAF5]/95 border-[#DCD5C7] text-[#666159]'
+              ? 'bg-[color:var(--wp-bg-primary)]/90 border-[color:var(--wp-border)] text-[color:var(--wp-text-muted)]'
+              : 'bg-[color:var(--wp-bg-primary)]/95 border-[color:var(--wp-border)] text-[color:var(--wp-text-muted)]'
           }`}
         >
           {(['Conflict', 'Disaster', 'Economy', 'Markets', 'Tech', 'Climate', 'Politics'] as Topic[]).map(
@@ -563,14 +563,14 @@ export const WorldMapPanel: React.FC<WorldMapPanelProps> = ({
             }}
             className={`absolute bottom-0 left-0 right-0 z-30 border-t-2 p-4 sm:p-5 shadow-2xl transition-transform duration-200 max-h-[82%] overflow-y-auto ${
               isDark
-                ? 'bg-[#101217]/98 border-t-[#E05A2B] text-[#F3F2EE]'
-                : 'bg-[#FCFAF5]/98 border-t-[#E05A2B] text-[#181615]'
+                ? 'bg-[color:var(--wp-bg-secondary)]/98 border-t-[color:var(--wp-accent)] text-[color:var(--wp-text-primary)]'
+                : 'bg-[color:var(--wp-bg-primary)]/98 border-t-[color:var(--wp-accent)] text-[color:var(--wp-text-primary)]'
             }`}
           >
             <div
               aria-hidden="true"
               className={`w-10 h-1 mx-auto mb-3 ${
-                isDark ? 'bg-[#323846]' : 'bg-[#DCD5C7]'
+                isDark ? 'bg-[color:var(--wp-bg-elevated)]' : 'bg-[color:var(--wp-border)]'
               }`}
             />
 
@@ -578,13 +578,13 @@ export const WorldMapPanel: React.FC<WorldMapPanelProps> = ({
               <div className="space-y-1.5 flex-1 min-w-0">
                 <div
                   className={`flex flex-wrap items-center gap-2 text-xs font-mono-tabular ${
-                    isDark ? 'text-[#8C93A1]' : 'text-[#666159]'
+                    isDark ? 'text-[color:var(--wp-text-muted)]' : 'text-[color:var(--wp-text-muted)]'
                   }`}
                 >
                   <button
                     type="button"
                     onClick={() => onSelectCountry(selectedStory.country)}
-                    className="font-semibold text-[#E05A2B] hover:underline flex items-center gap-1 cursor-pointer"
+                    className="font-semibold text-[color:var(--wp-accent)] hover:underline flex items-center gap-1 cursor-pointer"
                   >
                     <span>{getCountryFlag(selectedStory.country)}</span>
                     <span>{selectedStory.countryName} ({selectedStory.country})</span>
@@ -614,7 +614,7 @@ export const WorldMapPanel: React.FC<WorldMapPanelProps> = ({
                   {selectedStory.headline}
                 </h3>
 
-                <p className={`text-sm leading-relaxed ${isDark ? 'text-[#F3F2EE]/85' : 'text-[#181615]/85'}`}>
+                <p className={`text-sm leading-relaxed ${isDark ? 'text-[color:var(--wp-text-primary)]/85' : 'text-[color:var(--wp-text-primary)]/85'}`}>
                   {selectedStory.summary}
                 </p>
               </div>
@@ -625,8 +625,8 @@ export const WorldMapPanel: React.FC<WorldMapPanelProps> = ({
                 aria-label="Close story details"
                 className={`min-h-[44px] min-w-[44px] border flex items-center justify-center shrink-0 cursor-pointer ${
                   isDark
-                    ? 'bg-[#090A0D] border-[#222631] text-[#8C93A1] hover:text-[#F3F2EE]'
-                    : 'bg-[#EFEAE0] border-[#DCD5C7] text-[#666159] hover:text-[#181615]'
+                    ? 'bg-[color:var(--wp-bg-primary)] border-[color:var(--wp-border)] text-[color:var(--wp-text-muted)] hover:text-[color:var(--wp-text-primary)]'
+                    : 'bg-[color:var(--wp-bg-secondary)] border-[color:var(--wp-border)] text-[color:var(--wp-text-muted)] hover:text-[color:var(--wp-text-primary)]'
                 }`}
               >
                 <X className="w-5 h-5" />
@@ -637,11 +637,11 @@ export const WorldMapPanel: React.FC<WorldMapPanelProps> = ({
               <div
                 className={`mt-3 p-3 border text-xs leading-relaxed ${
                   isDark
-                    ? 'bg-[#090A0D] border-[#222631] text-[#F3F2EE]'
-                    : 'bg-[#EFEAE0]/60 border-[#DCD5C7] text-[#181615]'
+                    ? 'bg-[color:var(--wp-bg-primary)] border-[color:var(--wp-border)] text-[color:var(--wp-text-primary)]'
+                    : 'bg-[color:var(--wp-bg-secondary)]/60 border-[color:var(--wp-border)] text-[color:var(--wp-text-primary)]'
                 }`}
               >
-                <p className="font-mono-tabular font-semibold text-[#E05A2B] mb-1">
+                <p className="font-mono-tabular font-semibold text-[color:var(--wp-accent)] mb-1">
                   Google Search Grounding Verification:
                 </p>
                 <p>{selectedStory.verificationNote}</p>
@@ -653,7 +653,7 @@ export const WorldMapPanel: React.FC<WorldMapPanelProps> = ({
                         href={gs.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="underline hover:text-[#E05A2B] inline-flex items-center gap-1"
+                        className="underline hover:text-[color:var(--wp-accent)] inline-flex items-center gap-1"
                       >
                         <span>{gs.title}</span>
                         <ExternalLink className="w-3 h-3" />
@@ -666,11 +666,11 @@ export const WorldMapPanel: React.FC<WorldMapPanelProps> = ({
 
             <div
               className={`mt-4 pt-3 border-t flex flex-wrap items-center justify-between gap-3 ${
-                isDark ? 'border-[#222631]' : 'border-[#DCD5C7]'
+                isDark ? 'border-[color:var(--wp-border)]' : 'border-[color:var(--wp-border)]'
               }`}
             >
               <div className="flex flex-wrap items-center gap-3 font-mono-tabular">
-                <span className={`text-xs ${isDark ? 'text-[#8C93A1]' : 'text-[#666159]'}`}>
+                <span className={`text-xs ${isDark ? 'text-[color:var(--wp-text-muted)]' : 'text-[color:var(--wp-text-muted)]'}`}>
                   Sources ({selectedStory.sources.length}):
                 </span>
                 {selectedStory.sources.map((src, idx) => (
@@ -679,7 +679,7 @@ export const WorldMapPanel: React.FC<WorldMapPanelProps> = ({
                     href={src.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="min-h-[36px] inline-flex items-center gap-1.5 text-xs font-semibold text-[#E05A2B] hover:underline"
+                    className="min-h-[36px] inline-flex items-center gap-1.5 text-xs font-semibold text-[color:var(--wp-accent)] hover:underline"
                   >
                     <span>{src.name}</span>
                     <ExternalLink className="w-3.5 h-3.5" />
@@ -694,11 +694,11 @@ export const WorldMapPanel: React.FC<WorldMapPanelProps> = ({
                   disabled={verifyingStoryId === selectedStory.id}
                   className={`min-h-[44px] px-3.5 py-2 border text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap ${
                     isDark
-                      ? 'bg-[#090A0D] border-[#222631] text-[#F3F2EE] hover:border-[#F3F2EE]'
-                      : 'bg-[#EFEAE0] border-[#DCD5C7] text-[#181615] hover:border-[#181615]'
+                      ? 'bg-[color:var(--wp-bg-primary)] border-[color:var(--wp-border)] text-[color:var(--wp-text-primary)] hover:border-[color:var(--wp-text-primary)]'
+                      : 'bg-[color:var(--wp-bg-secondary)] border-[color:var(--wp-border)] text-[color:var(--wp-text-primary)] hover:border-[color:var(--wp-text-primary)]'
                   } disabled:opacity-50`}
                 >
-                  <SearchCheck className="w-4 h-4 text-[#E05A2B]" />
+                  <SearchCheck className="w-4 h-4 text-[color:var(--wp-accent)]" />
                   <span>
                     {verifyingStoryId === selectedStory.id
                       ? 'Verifying...'
@@ -711,8 +711,8 @@ export const WorldMapPanel: React.FC<WorldMapPanelProps> = ({
                   onClick={() => onSelectCountry(selectedStory.country)}
                   className={`min-h-[44px] px-3.5 py-2 text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap ${
                     isDark
-                      ? 'bg-[#F3F2EE] text-[#090A0D] hover:bg-white'
-                      : 'bg-[#181615] text-[#FCFAF5] hover:bg-black'
+                      ? 'bg-[color:var(--wp-text-primary)] text-[color:var(--wp-bg-primary)] hover:bg-white'
+                      : 'bg-[color:var(--wp-text-primary)] text-[color:var(--wp-bg-primary)] hover:bg-black'
                   }`}
                 >
                   <Globe className="w-4 h-4" />
