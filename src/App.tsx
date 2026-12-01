@@ -1215,12 +1215,12 @@ export default function App() {
     return (
       <div
         className={`min-h-screen p-4 font-sans ${
-          isDark ? 'bg-[#0A1830] text-[#E6F1FF]' : 'bg-[#F0F6FC] text-[#140E24]'
+          isDark ? 'bg-[color:var(--wp-bg-secondary)] text-[color:var(--wp-text-primary)]' : 'bg-[color:var(--wp-bg-primary)] text-[color:var(--wp-text-primary)]'
         }`}
       >
-        <div className="flex items-center justify-between border-b border-[#22D3EE]/25 pb-2.5 mb-3">
+        <div className="flex items-center justify-between border-b border-[color:var(--wp-accent)]/25 pb-2.5 mb-3">
           <div>
-            <span className="text-[10px] font-mono-tabular uppercase tracking-wider text-[#38BDF8] font-semibold">
+            <span className="text-[10px] font-mono-tabular uppercase tracking-wider text-[color:var(--wp-accent)] font-semibold">
               LIVE SYNDICATION WIDGET · {labels.updatedAgo} {minutesAgo} {labels.minAgo}
             </span>
             <h1 className="font-editorial text-lg font-bold">WorldPulse Top 5 Global Dispatches</h1>
@@ -1229,22 +1229,22 @@ export default function App() {
             href={`${window.location.origin}/app`}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-xs font-mono-tabular text-[#38BDF8] hover:underline"
+            className="text-xs font-mono-tabular text-[color:var(--wp-accent)] hover:underline"
           >
             Open Full Desk ↗
           </a>
         </div>
         {topFive.length === 0 ? (
-          <p className="text-xs font-mono-tabular py-8 text-center text-[#8FA5C2]">
+          <p className="text-xs font-mono-tabular py-8 text-center text-[color:var(--wp-text-secondary)]">
             {labels.collectingData}
           </p>
         ) : (
-          <ol className="divide-y divide-[#22D3EE]/20">
+          <ol className="divide-y divide-[color:var(--wp-accent)]/20">
             {topFive.map((s, idx) => (
               <li key={s.id} className="py-2.5 flex items-start justify-between gap-3">
                 <div className="space-y-1 min-w-0">
-                  <div className="flex items-center gap-2 text-[11px] font-mono-tabular text-[#8FA5C2]">
-                    <span className="text-[#38BDF8] font-bold">0{idx + 1}</span>
+                  <div className="flex items-center gap-2 text-[11px] font-mono-tabular text-[color:var(--wp-text-secondary)]">
+                    <span className="text-[color:var(--wp-accent)] font-bold">0{idx + 1}</span>
                     <span>
                       {getCountryFlag(s.country)} {s.country}
                     </span>
@@ -1262,7 +1262,7 @@ export default function App() {
                     href={s.sources[0].url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[11px] font-mono-tabular text-[#38BDF8] hover:underline shrink-0 inline-flex items-center gap-1"
+                    className="text-[11px] font-mono-tabular text-[color:var(--wp-accent)] hover:underline shrink-0 inline-flex items-center gap-1"
                   >
                     <span>{s.sources[0].name}</span>
                     <ExternalLink className="w-3 h-3" />
@@ -1332,7 +1332,7 @@ export default function App() {
     <div
       id="top"
       className={`min-h-screen pb-20 md:pb-0 flex flex-col transition-colors duration-200 ${
-        isDark ? 'bg-[#050B16] text-[#E6F1FF]' : 'bg-[#F0F6FC] text-[#050B16]'
+        isDark ? 'bg-[color:var(--wp-bg-primary)] text-[color:var(--wp-text-primary)]' : 'bg-[color:var(--wp-bg-primary)] text-[color:var(--wp-text-primary)]'
       }`}
     >
       {/* Requirement 12: Skip to content link as the first focusable element */}
@@ -1375,8 +1375,8 @@ export default function App() {
       <div
         className={`border-b px-4 sm:px-6 py-2 text-xs font-mono-tabular transition-colors no-print ${
           isDark
-            ? 'bg-[#0A1830] border-cyan-500/20 text-[#8FA5C2]'
-            : 'bg-[#E2ECF7] border-cyan-700/20 text-[#1E3A5F]'
+            ? 'bg-[color:var(--wp-bg-secondary)] border-[color:var(--wp-border)] text-[color:var(--wp-text-secondary)]'
+            : 'bg-[color:var(--wp-bg-secondary)] border-[color:var(--wp-border)] text-[color:var(--wp-text-secondary)]'
         }`}
       >
         <div className="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-3">
@@ -1430,10 +1430,10 @@ export default function App() {
               }}
               className={`min-h-[36px] px-2.5 py-1 rounded-full border text-[11px] cursor-pointer transition-colors ${
                 settings.strictSupabaseOnly
-                  ? 'border-[#22D3EE] bg-[#22D3EE]/20 text-[#38BDF8] font-semibold'
+                  ? 'border-[color:var(--wp-accent)] bg-[color:var(--wp-accent)]/20 text-[color:var(--wp-accent)] font-semibold'
                   : isDark
-                  ? 'border-[#22D3EE]/25 hover:border-[#38BDF8]'
-                  : 'border-[#0284C7]/25 hover:border-[#0284C7]'
+                  ? 'border-[color:var(--wp-accent)]/25 hover:border-[color:var(--wp-accent)]'
+                  : 'border-[color:var(--wp-accent)]/25 hover:border-[color:var(--wp-accent)]'
               }`}
               title="Toggle between strict Supabase-only view and Live Browser Fallback"
             >
@@ -1441,7 +1441,7 @@ export default function App() {
             </button>
 
             {/* Language Switcher: English, Hindi, Punjabi */}
-            <div className="flex items-center rounded-full border border-cyan-500/30 p-0.5">
+            <div className="flex items-center rounded-full border border-[color:var(--wp-border)] p-0.5">
               {(['en', 'hi', 'pa'] as AppLanguage[]).map((lang) => (
                 <button
                   key={lang}
@@ -1449,8 +1449,8 @@ export default function App() {
                   onClick={() => handleUpdateSettings({ ...settings, language: lang })}
                   className={`min-h-[32px] px-2.5 py-0.5 rounded-full text-[11px] cursor-pointer transition-colors ${
                     settings.language === lang
-                      ? 'bg-[#22D3EE] text-[#050B16] font-bold'
-                      : 'hover:text-[#22D3EE]'
+                      ? 'bg-[color:var(--wp-accent)] text-[color:var(--wp-on-accent)] font-bold'
+                      : 'hover:text-[color:var(--wp-accent)]'
                   }`}
                 >
                   {lang === 'en' ? 'EN' : lang === 'hi' ? 'हिन्दी' : 'ਪੰਜਾਬੀ'}
@@ -1480,8 +1480,8 @@ export default function App() {
         <div
           className={`p-2.5 rounded-2xl border flex flex-wrap items-center justify-between gap-2 no-print ${
             isDark
-              ? 'bg-[#0A1830]/85 border-cyan-500/25'
-              : 'bg-white/90 border-cyan-700/20'
+              ? 'bg-[color:var(--wp-bg-secondary)]/85 border-[color:var(--wp-border)]'
+              : 'bg-white/90 border-[color:var(--wp-border)]'
           }`}
         >
           {/* Left: Domain Tabs (Overview, All Countries, India + Punjab, Cyber, WHO Health, Conflict ACLED, My Feed, Saved) */}
@@ -1491,8 +1491,8 @@ export default function App() {
               onClick={() => setActiveTab('overview')}
               className={`min-h-[44px] px-3.5 py-1.5 rounded-full text-xs font-mono-tabular whitespace-nowrap cursor-pointer transition-colors ${
                 activeTab === 'overview'
-                  ? 'bg-[#22D3EE] text-[#050B16] font-bold shadow-[0_0_16px_rgba(34,211,238,0.4)]'
-                  : 'hover:text-[#22D3EE]'
+                  ? 'bg-[color:var(--wp-accent)] text-[color:var(--wp-on-accent)] font-bold shadow-[0_0_16px_rgba(255,77,26,0.4)]'
+                  : 'hover:text-[color:var(--wp-accent)]'
               }`}
             >
               {labels.overview}
@@ -1503,8 +1503,8 @@ export default function App() {
               onClick={() => setActiveTab('countries')}
               className={`min-h-[44px] px-3.5 py-1.5 rounded-full text-xs font-mono-tabular inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer transition-colors ${
                 activeTab === 'countries'
-                  ? 'bg-[#22D3EE] text-[#050B16] font-bold shadow-[0_0_16px_rgba(34,211,238,0.4)]'
-                  : 'hover:text-[#22D3EE]'
+                  ? 'bg-[color:var(--wp-accent)] text-[color:var(--wp-on-accent)] font-bold shadow-[0_0_16px_rgba(255,77,26,0.4)]'
+                  : 'hover:text-[color:var(--wp-accent)]'
               }`}
             >
               <Globe className="w-3.5 h-3.5" />
@@ -1516,8 +1516,8 @@ export default function App() {
               onClick={() => setActiveTab('india')}
               className={`min-h-[44px] px-3.5 py-1.5 rounded-full text-xs font-mono-tabular inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer transition-colors ${
                 activeTab === 'india'
-                  ? 'bg-[#22D3EE] text-[#050B16] font-bold shadow-[0_0_16px_rgba(34,211,238,0.4)]'
-                  : 'hover:text-[#22D3EE]'
+                  ? 'bg-[color:var(--wp-accent)] text-[color:var(--wp-on-accent)] font-bold shadow-[0_0_16px_rgba(255,77,26,0.4)]'
+                  : 'hover:text-[color:var(--wp-accent)]'
               }`}
             >
               <span>🇮🇳</span>
@@ -1533,10 +1533,10 @@ export default function App() {
               }}
               className={`min-h-[44px] px-3 py-1.5 rounded-full text-xs font-mono-tabular border whitespace-nowrap cursor-pointer transition-colors ${
                 activeTab === 'india' && punjabOnly
-                  ? 'border-cyan-400 bg-cyan-500/25 text-white font-semibold'
+                  ? 'border-[color:var(--wp-border-strong)] bg-cyan-500/25 text-white font-semibold'
                   : isDark
-                  ? 'border-cyan-500/25 text-[#8FA5C2] hover:border-cyan-400'
-                  : 'border-cyan-700/25 text-[#1E3A5F] hover:border-cyan-700'
+                  ? 'border-[color:var(--wp-border)] text-[color:var(--wp-text-secondary)] hover:border-[color:var(--wp-border-strong)]'
+                  : 'border-[color:var(--wp-border)] text-[color:var(--wp-text-secondary)] hover:border-cyan-700'
               }`}
               title="Filter India dispatches specifically for Punjab (Chandigarh, Amritsar, Ludhiana, Jalandhar, Patiala)"
             >
@@ -1548,8 +1548,8 @@ export default function App() {
               onClick={() => setActiveTab('cyber')}
               className={`min-h-[44px] px-3.5 py-1.5 rounded-full text-xs font-mono-tabular inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer transition-colors ${
                 activeTab === 'cyber'
-                  ? 'bg-[#22D3EE] text-[#050B16] font-bold shadow-[0_0_16px_rgba(34,211,238,0.4)]'
-                  : 'hover:text-[#22D3EE]'
+                  ? 'bg-[color:var(--wp-accent)] text-[color:var(--wp-on-accent)] font-bold shadow-[0_0_16px_rgba(255,77,26,0.4)]'
+                  : 'hover:text-[color:var(--wp-accent)]'
               }`}
             >
               <ShieldAlert className="w-3.5 h-3.5 text-cyan-400" />
@@ -1561,8 +1561,8 @@ export default function App() {
               onClick={() => setActiveTab('health')}
               className={`min-h-[44px] px-3.5 py-1.5 rounded-full text-xs font-mono-tabular inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer transition-colors ${
                 activeTab === 'health'
-                  ? 'bg-[#22D3EE] text-[#050B16] font-bold shadow-[0_0_16px_rgba(34,211,238,0.4)]'
-                  : 'hover:text-[#22D3EE]'
+                  ? 'bg-[color:var(--wp-accent)] text-[color:var(--wp-on-accent)] font-bold shadow-[0_0_16px_rgba(255,77,26,0.4)]'
+                  : 'hover:text-[color:var(--wp-accent)]'
               }`}
             >
               <Stethoscope className="w-3.5 h-3.5 text-pink-500" />
@@ -1574,8 +1574,8 @@ export default function App() {
               onClick={() => setActiveTab('conflict')}
               className={`min-h-[44px] px-3.5 py-1.5 rounded-full text-xs font-mono-tabular inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer transition-colors ${
                 activeTab === 'conflict'
-                  ? 'bg-[#22D3EE] text-[#050B16] font-bold shadow-[0_0_16px_rgba(34,211,238,0.4)]'
-                  : 'hover:text-[#22D3EE]'
+                  ? 'bg-[color:var(--wp-accent)] text-[color:var(--wp-on-accent)] font-bold shadow-[0_0_16px_rgba(255,77,26,0.4)]'
+                  : 'hover:text-[color:var(--wp-accent)]'
               }`}
             >
               <Swords className="w-3.5 h-3.5 text-rose-500" />
@@ -1587,8 +1587,8 @@ export default function App() {
               onClick={() => setActiveTab('myfeed')}
               className={`min-h-[44px] px-3.5 py-1.5 rounded-full text-xs font-mono-tabular whitespace-nowrap cursor-pointer transition-colors ${
                 activeTab === 'myfeed'
-                  ? 'bg-[#22D3EE] text-[#050B16] font-bold shadow-[0_0_16px_rgba(34,211,238,0.4)]'
-                  : 'hover:text-[#22D3EE]'
+                  ? 'bg-[color:var(--wp-accent)] text-[color:var(--wp-on-accent)] font-bold shadow-[0_0_16px_rgba(255,77,26,0.4)]'
+                  : 'hover:text-[color:var(--wp-accent)]'
               }`}
             >
               {labels.myfeed}
@@ -1599,8 +1599,8 @@ export default function App() {
               onClick={() => setActiveTab('saved')}
               className={`min-h-[44px] px-3.5 py-1.5 rounded-full text-xs font-mono-tabular inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer transition-colors ${
                 activeTab === 'saved'
-                  ? 'bg-[#22D3EE] text-[#050B16] font-bold shadow-[0_0_16px_rgba(34,211,238,0.4)]'
-                  : 'hover:text-[#22D3EE]'
+                  ? 'bg-[color:var(--wp-accent)] text-[color:var(--wp-on-accent)] font-bold shadow-[0_0_16px_rgba(255,77,26,0.4)]'
+                  : 'hover:text-[color:var(--wp-accent)]'
               }`}
             >
               <Bookmark className="w-3.5 h-3.5" />
@@ -1629,7 +1629,7 @@ export default function App() {
               onClick={() => setIsCompareOpen(true)}
               className="wp-btn-secondary min-h-[44px] px-3 py-1.5 text-xs font-mono-tabular inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
             >
-              <Scale className="w-3.5 h-3.5 text-[#22D3EE]" />
+              <Scale className="w-3.5 h-3.5 text-[color:var(--wp-accent)]" />
               <span>{labels.compareCountries}</span>
             </button>
 
@@ -1641,7 +1641,7 @@ export default function App() {
               {currentUser ? (
                 <UserCheck className="w-3.5 h-3.5 text-emerald-400" />
               ) : (
-                <Bell className="w-3.5 h-3.5 text-[#22D3EE]" />
+                <Bell className="w-3.5 h-3.5 text-[color:var(--wp-accent)]" />
               )}
               <span>{labels.alertsAndAccount}</span>
             </button>
@@ -1651,7 +1651,7 @@ export default function App() {
               onClick={() => setIsDevApiOpen(true)}
               className="wp-btn-secondary min-h-[44px] px-3 py-1.5 text-xs font-mono-tabular inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
             >
-              <Code2 className="w-3.5 h-3.5 text-[#22D3EE]" />
+              <Code2 className="w-3.5 h-3.5 text-[color:var(--wp-accent)]" />
               <span>{labels.devApi}</span>
             </button>
           </div>
@@ -1684,7 +1684,7 @@ export default function App() {
         {/* Active Country Dossier Strip & View Density Switcher */}
         <div className="flex flex-wrap items-center justify-between gap-2 no-print">
           <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-            <span className="text-[11px] font-mono-tabular uppercase tracking-wider text-[#8FA5C2] mr-1">
+            <span className="text-[11px] font-mono-tabular uppercase tracking-wider text-[color:var(--wp-text-secondary)] mr-1">
               Active Country Dossiers:
             </span>
             {topCountries.slice(0, 6).map((c) => (
@@ -1694,8 +1694,8 @@ export default function App() {
                 onClick={() => setSelectedCountryCode(c.code)}
                 className={`min-h-[44px] px-3 py-1.5 rounded-full border text-xs font-mono-tabular font-medium flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   isDark
-                    ? 'bg-[#0A1830] border-cyan-500/25 hover:border-cyan-400 text-[#E6F1FF]'
-                    : 'bg-white border-cyan-700/25 hover:border-cyan-700 text-[#050B16]'
+                    ? 'bg-[color:var(--wp-bg-secondary)] border-[color:var(--wp-border)] hover:border-[color:var(--wp-border-strong)] text-[color:var(--wp-text-primary)]'
+                    : 'bg-white border-[color:var(--wp-border)] hover:border-cyan-700 text-[color:var(--wp-text-primary)]'
                 }`}
                 title={`Open ${c.name} Country Dossier (${c.count} active dispatches)`}
               >
@@ -1710,7 +1710,7 @@ export default function App() {
             role="group"
             aria-label="Dashboard panel density"
             className={`flex items-center rounded-full border p-0.5 shrink-0 ${
-              isDark ? 'bg-[#0A1830] border-cyan-500/25' : 'bg-white border-cyan-700/25'
+              isDark ? 'bg-[color:var(--wp-bg-secondary)] border-[color:var(--wp-border)]' : 'bg-white border-[color:var(--wp-border)]'
             }`}
           >
             <button
@@ -1718,8 +1718,8 @@ export default function App() {
               onClick={() => setViewMode('all')}
               className={`min-h-[38px] px-3.5 py-1 rounded-full text-xs font-mono-tabular transition-colors whitespace-nowrap cursor-pointer ${
                 viewMode === 'all'
-                  ? 'bg-[#22D3EE] text-[#050B16] font-bold'
-                  : 'text-[#8FA5C2] hover:text-white'
+                  ? 'bg-[color:var(--wp-accent)] text-[color:var(--wp-on-accent)] font-bold'
+                  : 'text-[color:var(--wp-text-secondary)] hover:text-white'
               }`}
             >
               Full Desk
@@ -1729,8 +1729,8 @@ export default function App() {
               onClick={() => setViewMode('core')}
               className={`min-h-[38px] px-3.5 py-1 rounded-full text-xs font-mono-tabular transition-colors whitespace-nowrap cursor-pointer ${
                 viewMode === 'core'
-                  ? 'bg-[#22D3EE] text-[#050B16] font-bold'
-                  : 'text-[#8FA5C2] hover:text-white'
+                  ? 'bg-[color:var(--wp-accent)] text-[color:var(--wp-on-accent)] font-bold'
+                  : 'text-[color:var(--wp-text-secondary)] hover:text-white'
               }`}
             >
               Core View
@@ -1804,7 +1804,7 @@ export default function App() {
         <Suspense
           fallback={
             <div className="wp-glass-card rounded-2xl p-6 min-h-[140px] flex items-center justify-center animate-pulse">
-              <div className="w-6 h-6 border-2 border-cyan-400 border-t-transparent rounded-full animate-spin" />
+              <div className="w-6 h-6 border-2 border-[color:var(--wp-border-strong)] border-t-transparent rounded-full animate-spin" />
             </div>
           }
         >
@@ -1819,7 +1819,7 @@ export default function App() {
               <Suspense
                 fallback={
                   <div className="wp-glass-card rounded-2xl p-6 min-h-[420px] flex flex-col items-center justify-center gap-3 animate-pulse">
-                    <div className="w-8 h-8 border-2 border-cyan-400 border-t-transparent rounded-full animate-spin" />
+                    <div className="w-8 h-8 border-2 border-[color:var(--wp-border-strong)] border-t-transparent rounded-full animate-spin" />
                     <span className="text-xs font-mono-tabular text-cyan-300">Loading Geospatial Telemetry Map...</span>
                   </div>
                 }
@@ -1913,8 +1913,8 @@ export default function App() {
       <footer
         className={`mt-10 border-t py-8 px-4 sm:px-6 text-xs transition-colors duration-200 no-print ${
           isDark
-            ? 'border-cyan-500/20 bg-[#050B16] text-[#8FA5C2]'
-            : 'border-cyan-700/20 bg-[#F0F6FC] text-[#1E3A5F]'
+            ? 'border-[color:var(--wp-border)] bg-[color:var(--wp-bg-primary)] text-[color:var(--wp-text-secondary)]'
+            : 'border-[color:var(--wp-border)] bg-[color:var(--wp-bg-primary)] text-[color:var(--wp-text-secondary)]'
         }`}
       >
         <div className="max-w-[1440px] mx-auto space-y-5">
@@ -1937,28 +1937,28 @@ export default function App() {
               <button
                 type="button"
                 onClick={handleGoToLanding}
-                className="min-h-[44px] px-3 py-1.5 rounded-full border border-cyan-500/30 hover:border-cyan-400 text-cyan-300 cursor-pointer"
+                className="min-h-[44px] px-3 py-1.5 rounded-full border border-[color:var(--wp-border)] hover:border-[color:var(--wp-border-strong)] text-cyan-300 cursor-pointer"
               >
                 Landing Page (/)
               </button>
               <button
                 type="button"
                 onClick={() => setIsAccountAlertsOpen(true)}
-                className="min-h-[44px] px-3 py-1.5 rounded-full border border-cyan-500/30 hover:border-cyan-400 cursor-pointer"
+                className="min-h-[44px] px-3 py-1.5 rounded-full border border-[color:var(--wp-border)] hover:border-[color:var(--wp-border-strong)] cursor-pointer"
               >
                 Supabase Auth &amp; RLS SQL
               </button>
               <button
                 type="button"
                 onClick={() => setIsDevApiOpen(true)}
-                className="min-h-[44px] px-3 py-1.5 rounded-full border border-cyan-500/30 hover:border-cyan-400 cursor-pointer"
+                className="min-h-[44px] px-3 py-1.5 rounded-full border border-[color:var(--wp-border)] hover:border-[color:var(--wp-border-strong)] cursor-pointer"
               >
                 Developer API &amp; Widget
               </button>
               <button
                 type="button"
                 onClick={() => setIsSettingsOpen(true)}
-                className="min-h-[44px] px-3 py-1.5 rounded-full border border-cyan-500/30 hover:border-cyan-400 cursor-pointer"
+                className="min-h-[44px] px-3 py-1.5 rounded-full border border-[color:var(--wp-border)] hover:border-[color:var(--wp-border-strong)] cursor-pointer"
               >
                 Source Health &amp; Settings
               </button>
@@ -1966,7 +1966,7 @@ export default function App() {
           </div>
 
           {/* All Legal & Trust Page Links */}
-          <div className="pt-4 border-t border-cyan-500/20">
+          <div className="pt-4 border-t border-[color:var(--wp-border)]">
             <LegalFooterLinks settings={settings} onOpenLegalPage={handleOpenLegalPage} />
           </div>
         </div>
@@ -1974,7 +1974,7 @@ export default function App() {
 
       {/* Mobile "More" Quick Sheet when user taps "More" in PhoneBottomNav */}
       {showMobileMoreDrawer && (
-        <div className="md:hidden fixed inset-x-0 bottom-14 z-40 p-4 border-t border-cyan-500/35 bg-[#050B16]/98 backdrop-blur-xl space-y-3 no-print">
+        <div className="md:hidden fixed inset-x-0 bottom-14 z-40 p-4 border-t border-[color:var(--wp-border)] bg-[color:var(--wp-bg-primary)]/98 backdrop-blur-xl space-y-3 no-print">
           <div className="flex items-center justify-between">
             <span className="text-xs font-mono-tabular uppercase tracking-wider text-cyan-400 font-semibold">
               More Sections &amp; Tools
@@ -1982,7 +1982,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => setShowMobileMoreDrawer(false)}
-              className="min-h-[44px] min-w-[44px] flex items-center justify-center text-[#8FA5C2] hover:text-white"
+              className="min-h-[44px] min-w-[44px] flex items-center justify-center text-[color:var(--wp-text-secondary)] hover:text-white"
             >
               <X className="w-4 h-4" />
             </button>
@@ -1991,7 +1991,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => handleSelectMobileTab('saved')}
-              className="min-h-[44px] px-3 py-2 rounded-xl border border-cyan-500/30 bg-[#0A1830] text-left flex items-center gap-2 hover:border-cyan-400"
+              className="min-h-[44px] px-3 py-2 rounded-xl border border-[color:var(--wp-border)] bg-[color:var(--wp-bg-secondary)] text-left flex items-center gap-2 hover:border-[color:var(--wp-border-strong)]"
             >
               <Bookmark className="w-4 h-4 text-cyan-400" />
               <span>Saved ({bookmarks.length})</span>
@@ -1999,7 +1999,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => handleSelectMobileTab('changes')}
-              className="min-h-[44px] px-3 py-2 rounded-xl border border-cyan-500/30 bg-[#0A1830] text-left flex items-center gap-2 hover:border-cyan-400"
+              className="min-h-[44px] px-3 py-2 rounded-xl border border-[color:var(--wp-border)] bg-[color:var(--wp-bg-secondary)] text-left flex items-center gap-2 hover:border-[color:var(--wp-border-strong)]"
             >
               <Sparkles className="w-4 h-4 text-cyan-400" />
               <span>Economy &amp; 24h</span>
@@ -2010,7 +2010,7 @@ export default function App() {
                 setShowMobileMoreDrawer(false);
                 setIsSettingsOpen(true);
               }}
-              className="min-h-[44px] px-3 py-2 rounded-xl border border-cyan-500/30 bg-[#0A1830] text-left flex items-center gap-2 hover:border-cyan-400"
+              className="min-h-[44px] px-3 py-2 rounded-xl border border-[color:var(--wp-border)] bg-[color:var(--wp-bg-secondary)] text-left flex items-center gap-2 hover:border-[color:var(--wp-border-strong)]"
             >
               <Shield className="w-4 h-4 text-cyan-400" />
               <span>Settings &amp; A11y</span>
@@ -2021,7 +2021,7 @@ export default function App() {
                 setShowMobileMoreDrawer(false);
                 handleOpenLegalPage('privacy');
               }}
-              className="min-h-[44px] px-3 py-2 rounded-xl border border-cyan-500/30 bg-[#0A1830] text-left flex items-center gap-2 hover:border-cyan-400"
+              className="min-h-[44px] px-3 py-2 rounded-xl border border-[color:var(--wp-border)] bg-[color:var(--wp-bg-secondary)] text-left flex items-center gap-2 hover:border-[color:var(--wp-border-strong)]"
             >
               <Shield className="w-4 h-4 text-cyan-400" />
               <span>Legal &amp; Trust</span>
@@ -2032,7 +2032,7 @@ export default function App() {
                 setShowMobileMoreDrawer(false);
                 handleGoToLanding();
               }}
-              className="min-h-[44px] px-3 py-2 rounded-xl border border-cyan-500/30 bg-[#0A1830] text-left flex items-center gap-2 col-span-2 hover:border-cyan-400"
+              className="min-h-[44px] px-3 py-2 rounded-xl border border-[color:var(--wp-border)] bg-[color:var(--wp-bg-secondary)] text-left flex items-center gap-2 col-span-2 hover:border-[color:var(--wp-border-strong)]"
             >
               <Home className="w-4 h-4 text-cyan-400" />
               <span>Open WorldPulse Landing Page (/)</span>

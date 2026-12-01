@@ -13,9 +13,20 @@ body {
   overflow-x: hidden;
 }
 
+::selection {
+  background: var(--wp-accent);
+  color: var(--wp-on-accent);
+}
+
+h1, h2, h3 {
+  font-family: var(--wp-font-display);
+  letter-spacing: -0.03em;
+}
+
 .font-editorial {
   font-family: var(--wp-font-display);
-  letter-spacing: -0.025em;
+  font-weight: 800;
+  letter-spacing: -0.035em;
 }
 
 .font-mono-tabular {
@@ -23,19 +34,19 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-/* Visible Keyboard Focus Outlines on all buttons, links, inputs (WCAG AA/AAA - Requirement 15) */
+/* Visible Keyboard Focus Outlines on all buttons, links, inputs (WCAG AA/AAA) */
 *:focus-visible,
 button:focus-visible,
 a:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-  outline: 2px solid #38BDF8 !important;
+  outline: 2px solid var(--wp-accent) !important;
   outline-offset: 2px !important;
-  box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.35) !important;
+  box-shadow: none !important;
 }
 
-/* Ensure every interactive tap target is at least 44px tall on phones (Requirement 18) */
+/* Ensure every interactive tap target is at least 44px tall on phones */
 @media (max-width: 640px) {
   button,
   a[role="button"],
@@ -55,173 +66,116 @@ textarea:focus-visible {
   z-index: 9999;
   min-height: 44px;
   padding: 10px 18px;
-  background: linear-gradient(135deg, #22D3EE 0%, #0891B2 100%);
-  color: #050B16;
-  font-weight: 700;
+  background: var(--wp-text-primary);
+  color: var(--wp-bg-primary);
+  font-weight: 800;
   border-radius: 9999px;
-  box-shadow: 0 0 24px rgba(34, 211, 238, 0.6);
   transition: top 0.2s ease;
 }
 .wp-skip-link:focus {
   top: 14px;
 }
 
-/* Cyber Circuit-Line / Grid Pattern & Soft Top Cyan Glow */
+/* Flat black canvas with a faint engineering grid */
 .wp-grain-bg {
   background-image:
-    radial-gradient(ellipse 80% 320px at 50% 0%, rgba(34, 211, 238, 0.16) 0%, transparent 70%),
-    linear-gradient(rgba(34, 211, 238, 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(34, 211, 238, 0.035) 1px, transparent 1px);
-  background-size: 100% 100%, 36px 36px, 36px 36px;
+    linear-gradient(color-mix(in srgb, var(--wp-text-primary) 4%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--wp-text-primary) 4%, transparent) 1px, transparent 1px);
+  background-size: 48px 48px, 48px 48px;
 }
 
-/* Cyber Infographic Glass Cards with Subtle Cyan Border Glow */
-.wp-glass-card {
-  background: var(--wp-bg-glass);
-  backdrop-filter: blur(var(--wp-blur-glass));
-  -webkit-backdrop-filter: blur(var(--wp-blur-glass));
+/* Solid cards: hairline border, white edge on hover — no blur, no glow */
+.wp-glass-card,
+.bento-card {
+  background: var(--wp-bg-secondary);
   border: 1px solid var(--wp-border);
   border-radius: var(--wp-radius-card);
-  box-shadow: var(--wp-shadow-card);
-  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 0.22s ease,
-    box-shadow 0.22s ease;
+  box-shadow: none;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.15s ease,
+    background-color 0.15s ease;
 }
 
-.wp-glass-card:hover {
+.bento-card {
+  overflow: hidden;
+}
+
+.wp-glass-card:hover,
+.bento-card:hover {
   border-color: var(--wp-border-strong);
-  box-shadow: var(--wp-shadow-glow);
 }
 
 .wp-glass-card-lift:hover {
   transform: translateY(-2px);
-  border-color: var(--wp-border-strong);
-  box-shadow: var(--wp-shadow-glow);
+  border-color: var(--wp-text-primary);
 }
 
-/* Floating Pill Navbar with Curved Cyan Glow Arc */
+/* Top navigation bar */
 .wp-pill-navbar {
   position: relative;
   background: var(--wp-bg-glass-strong);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid var(--wp-border-strong);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--wp-border);
   border-radius: var(--wp-radius-pill);
-  box-shadow: 0 12px 36px -6px rgba(0, 0, 0, 0.75),
-    0 -2px 24px -2px rgba(34, 211, 238, 0.35);
+  box-shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.8);
 }
 
-.wp-pill-navbar::before {
-  content: '';
-  position: absolute;
-  top: -10px;
-  left: 12%;
-  right: 12%;
-  height: 12px;
-  background: radial-gradient(ellipse at center, rgba(34, 211, 238, 0.85) 0%, rgba(56, 189, 248, 0.3) 55%, transparent 80%);
-  filter: blur(6px);
-  pointer-events: none;
-  border-radius: 9999px;
-}
-
-/* Buttons: Primary Cyan Gradient Pill & Secondary Outlined Pill */
+/* Buttons: inverted primary (white on black), outlined secondary */
 .wp-btn-primary {
   min-height: 44px;
   border-radius: var(--wp-radius-pill);
-  background: linear-gradient(135deg, #22D3EE 0%, #0284C7 60%, #0369A1 100%);
-  color: #050B16;
-  font-weight: 700;
-  border: 1px solid rgba(56, 189, 248, 0.5);
-  box-shadow: 0 0 22px -2px rgba(34, 211, 238, 0.55);
-  transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+  background: var(--wp-text-primary);
+  color: var(--wp-bg-primary);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  border: 2px solid var(--wp-text-primary);
+  box-shadow: none;
+  transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 
 .wp-btn-primary:hover:not(:disabled) {
-  filter: brightness(1.12);
-  box-shadow: 0 0 30px 0 rgba(34, 211, 238, 0.75);
+  background: var(--wp-accent);
+  border-color: var(--wp-accent);
+  color: var(--wp-on-accent);
   transform: translateY(-1px);
 }
 
 .wp-btn-secondary {
   min-height: 44px;
   border-radius: var(--wp-radius-pill);
-  background: rgba(34, 211, 238, 0.08);
+  background: transparent;
   color: var(--wp-text-primary);
-  font-weight: 600;
-  border: 1px solid var(--wp-border-strong);
-  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+  font-weight: 700;
+  border: 2px solid var(--wp-border-strong);
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
 }
 
 .wp-btn-secondary:hover:not(:disabled) {
-  background: rgba(34, 211, 238, 0.16);
-  border-color: var(--wp-accent-light);
-  box-shadow: 0 0 16px -2px rgba(34, 211, 238, 0.3);
+  background: var(--wp-bg-elevated);
+  border-color: var(--wp-text-primary);
   transform: translateY(-1px);
 }
 
-/* Bento Card container styling and subtle cyan glow */
-.bento-card {
-  background: var(--wp-bg-glass);
-  backdrop-filter: blur(var(--wp-blur-glass));
-  -webkit-backdrop-filter: blur(var(--wp-blur-glass));
-  border: 1px solid var(--wp-border);
-  border-radius: var(--wp-radius-card);
-  box-shadow: var(--wp-shadow-card);
-  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 0.22s ease,
-    box-shadow 0.22s ease;
-  overflow: hidden;
-}
-
-.bento-card:hover {
-  border-color: var(--wp-border-strong);
-  box-shadow: var(--wp-shadow-glow);
-}
-
-/* Harmonize Dashboard Panels with Dark Navy & Cyan Glow Tokens */
-.wp-purple-theme .text-\[\#E05A2B\] {
-  color: var(--wp-accent-light) !important;
-}
-.wp-purple-theme .bg-\[\#E05A2B\] {
-  background-color: var(--wp-accent) !important;
-  color: #050B16 !important;
-}
-.wp-purple-theme .hover\:bg-\[\#c94b20\]:hover {
-  background-color: var(--wp-accent-deep) !important;
-}
-.wp-purple-theme .border-\[\#E05A2B\] {
-  border-color: var(--wp-accent) !important;
-}
-.wp-purple-theme .border-t-\[\#E05A2B\],
-.wp-purple-theme .border-t-\[\#F3F2EE\],
-.wp-purple-theme .border-t-\[\#181615\] {
-  border-top-color: var(--wp-accent) !important;
-}
-.wp-purple-theme .hover\:border-\[\#E05A2B\]:hover {
-  border-color: var(--wp-accent-light) !important;
-}
-.wp-purple-theme .hover\:text-\[\#E05A2B\]:hover {
-  color: var(--wp-accent-light) !important;
-}
-.wp-purple-theme .bg-\[\#090A0D\] {
-  background-color: var(--wp-bg-primary) !important;
-}
-.wp-purple-theme .bg-\[\#101217\] {
-  background-color: var(--wp-bg-glass) !important;
-  backdrop-filter: blur(var(--wp-blur-glass));
-}
-.wp-purple-theme .border-\[\#222631\] {
-  border-color: var(--wp-border) !important;
-}
+/* Dashboard panels */
 .wp-purple-theme section.border {
   border-radius: var(--wp-radius-card);
   overflow: hidden;
-  box-shadow: var(--wp-shadow-card);
   border-color: var(--wp-border) !important;
+  background-color: var(--wp-bg-secondary);
 }
 .wp-purple-theme section.border:hover {
   border-color: var(--wp-border-strong) !important;
-  box-shadow: var(--wp-shadow-glow) !important;
+}
+
+/* Bold section label: small caps mono with an accent tick */
+.wp-kicker {
+  font-family: var(--wp-font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--wp-accent);
 }
 
 /* Gentle Float Animation for Product Preview */
@@ -242,21 +196,21 @@ textarea:focus-visible {
 /* Custom Leaflet dark/light styling overrides */
 .leaflet-container {
   font-family: var(--font-sans) !important;
-  background: #050B16 !important;
+  background: var(--wp-bg-primary) !important;
 }
 
 .leaflet-popup-content-wrapper {
-  background: #0A1830 !important;
-  color: #E6F1FF !important;
-  border: 1px solid rgba(34, 211, 238, 0.35) !important;
+  background: var(--wp-bg-secondary) !important;
+  color: var(--wp-text-primary) !important;
+  border: 1px solid var(--wp-border-strong) !important;
   border-radius: 14px !important;
-  box-shadow: 0 16px 36px -6px rgba(0, 0, 0, 0.85), 0 0 24px -4px rgba(34, 211, 238, 0.35) !important;
+  box-shadow: 0 16px 36px -6px rgba(0, 0, 0, 0.85) !important;
   padding: 0 !important;
 }
 
 .leaflet-popup-tip {
-  background: #0A1830 !important;
-  border: 1px solid rgba(34, 211, 238, 0.35) !important;
+  background: var(--wp-bg-secondary) !important;
+  border: 1px solid var(--wp-border-strong) !important;
 }
 
 .leaflet-popup-content {
@@ -265,14 +219,14 @@ textarea:focus-visible {
 }
 
 .leaflet-control-attribution {
-  background: rgba(8, 5, 16, 0.82) !important;
-  color: #9389b0 !important;
+  background: rgba(0, 0, 0, 0.8) !important;
+  color: #A3A3A3 !important;
   font-size: 10px !important;
   font-family: var(--font-mono) !important;
 }
 
 .leaflet-control-attribution a {
-  color: #a78bfa !important;
+  color: var(--wp-text-primary) !important;
 }
 
 /* Custom scrollbar */
@@ -286,12 +240,12 @@ textarea:focus-visible {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(139, 92, 246, 0.3);
+  background: var(--wp-border-strong);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(167, 139, 250, 0.55);
+  background: var(--wp-text-muted);
 }
 
 .no-scrollbar::-webkit-scrollbar {
@@ -315,9 +269,9 @@ textarea:focus-visible {
 .skeleton-shimmer {
   background: linear-gradient(
     90deg,
-    rgba(139, 92, 246, 0.06) 25%,
-    rgba(167, 139, 250, 0.16) 50%,
-    rgba(139, 92, 246, 0.06) 75%
+    color-mix(in srgb, var(--wp-text-primary) 4%, transparent) 25%,
+    color-mix(in srgb, var(--wp-text-primary) 10%, transparent) 50%,
+    color-mix(in srgb, var(--wp-text-primary) 4%, transparent) 75%
   );
   background-size: 200% 100%;
   animation: shimmer 1.8s infinite linear;
@@ -404,4 +358,16 @@ textarea:focus-visible {
     box-shadow: none !important;
     backdrop-filter: none !important;
   }
+}
+
+/* Light theme: many components hard-code `text-white` for the black canvas.
+   Flip it to ink unless the element paints its own background (badges, buttons). */
+html.light .text-white:not([class*='bg-']),
+html.light .hover\:text-white:hover:not([class*='bg-']) {
+  color: var(--wp-text-primary);
+}
+html.light .text-white\/90:not([class*='bg-']),
+html.light .text-white\/80:not([class*='bg-']),
+html.light .text-white\/70:not([class*='bg-']) {
+  color: var(--wp-text-secondary);
 }

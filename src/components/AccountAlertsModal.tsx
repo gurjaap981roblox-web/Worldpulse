@@ -200,21 +200,21 @@ export const AccountAlertsModal: React.FC<AccountAlertsModalProps> = ({
       <div
         className={`w-full max-w-4xl max-h-[90vh] flex flex-col border border-t-2 ${
           isDark
-            ? 'bg-[#101217] border-[#222631] border-t-[#E05A2B] text-[#F3F2EE]'
-            : 'bg-[#FCFAF5] border-[#DCD5C7] border-t-[#E05A2B] text-[#181615]'
+            ? 'bg-[color:var(--wp-bg-secondary)] border-[color:var(--wp-border)] border-t-[color:var(--wp-accent)] text-[color:var(--wp-text-primary)]'
+            : 'bg-[color:var(--wp-bg-primary)] border-[color:var(--wp-border)] border-t-[color:var(--wp-accent)] text-[color:var(--wp-text-primary)]'
         }`}
       >
         {/* Header */}
         <div
           className={`px-5 py-4 border-b flex items-center justify-between gap-3 ${
-            isDark ? 'border-[#222631]' : 'border-[#DCD5C7]'
+            isDark ? 'border-[color:var(--wp-border)]' : 'border-[color:var(--wp-border)]'
           }`}
         >
           <div>
-            <span className="text-[11px] font-mono-tabular uppercase tracking-wider text-[#E05A2B] font-semibold">
+            <span className="text-[11px] font-mono-tabular uppercase tracking-wider text-[color:var(--wp-accent)] font-semibold">
               Section 04 · Supabase Auth, Custom Alerts, Web Push &amp; RLS Schema
             </span>
-            <h2 id="account-alerts-title" className="font-editorial text-xl font-semibold mt-0.5">
+            <h2 id="account-alerts-title" className="font-editorial text-xl sm:text-2xl font-black tracking-[-0.035em] mt-0.5">
               Accounts, Custom Alerts &amp; Supabase RLS SQL
             </h2>
           </div>
@@ -222,7 +222,7 @@ export const AccountAlertsModal: React.FC<AccountAlertsModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Close Account & Alerts modal"
-            className="p-2 border border-transparent hover:border-[#E05A2B] cursor-pointer"
+            className="p-2 border border-transparent hover:border-[color:var(--wp-accent)] cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -231,7 +231,7 @@ export const AccountAlertsModal: React.FC<AccountAlertsModalProps> = ({
         {/* Navigation Sub-Tabs */}
         <div
           className={`px-5 border-b flex items-center gap-2 overflow-x-auto no-scrollbar ${
-            isDark ? 'border-[#222631] bg-[#090A0D]' : 'border-[#DCD5C7] bg-[#EFEAE0]/50'
+            isDark ? 'border-[color:var(--wp-border)] bg-[color:var(--wp-bg-primary)]' : 'border-[color:var(--wp-border)] bg-[color:var(--wp-bg-secondary)]/50'
           }`}
         >
           <button
@@ -239,8 +239,8 @@ export const AccountAlertsModal: React.FC<AccountAlertsModalProps> = ({
             onClick={() => setActiveSection('account')}
             className={`min-h-[42px] px-4 py-2 text-xs font-mono-tabular uppercase tracking-wider border-b-2 transition-colors cursor-pointer ${
               activeSection === 'account'
-                ? 'border-[#E05A2B] text-[#E05A2B] font-semibold'
-                : 'border-transparent text-[#8C93A1]'
+                ? 'border-[color:var(--wp-accent)] text-[color:var(--wp-accent)] font-semibold'
+                : 'border-transparent text-[color:var(--wp-text-muted)]'
             }`}
           >
             1. Supabase Auth &amp; Sync
@@ -250,8 +250,8 @@ export const AccountAlertsModal: React.FC<AccountAlertsModalProps> = ({
             onClick={() => setActiveSection('alerts')}
             className={`min-h-[42px] px-4 py-2 text-xs font-mono-tabular uppercase tracking-wider border-b-2 transition-colors cursor-pointer ${
               activeSection === 'alerts'
-                ? 'border-[#E05A2B] text-[#E05A2B] font-semibold'
-                : 'border-transparent text-[#8C93A1]'
+                ? 'border-[color:var(--wp-accent)] text-[color:var(--wp-accent)] font-semibold'
+                : 'border-transparent text-[color:var(--wp-text-muted)]'
             }`}
           >
             2. Custom Alerts &amp; Web Push ({alertRules.filter((r) => r.enabled).length})
@@ -261,8 +261,8 @@ export const AccountAlertsModal: React.FC<AccountAlertsModalProps> = ({
             onClick={() => setActiveSection('sql')}
             className={`min-h-[42px] px-4 py-2 text-xs font-mono-tabular uppercase tracking-wider border-b-2 transition-colors cursor-pointer ${
               activeSection === 'sql'
-                ? 'border-[#E05A2B] text-[#E05A2B] font-semibold'
-                : 'border-transparent text-[#8C93A1]'
+                ? 'border-[color:var(--wp-accent)] text-[color:var(--wp-accent)] font-semibold'
+                : 'border-transparent text-[color:var(--wp-text-muted)]'
             }`}
           >
             3. Exact Supabase RLS SQL Script
@@ -277,7 +277,7 @@ export const AccountAlertsModal: React.FC<AccountAlertsModalProps> = ({
               {user ? (
                 <div
                   className={`p-4 border flex flex-wrap items-center justify-between gap-4 ${
-                    isDark ? 'bg-[#090A0D] border-[#222631]' : 'bg-[#EFEAE0]/50 border-[#DCD5C7]'
+                    isDark ? 'bg-[color:var(--wp-bg-primary)] border-[color:var(--wp-border)]' : 'bg-[color:var(--wp-bg-secondary)]/50 border-[color:var(--wp-border)]'
                   }`}
                 >
                   <div className="flex items-center gap-3">
@@ -287,7 +287,7 @@ export const AccountAlertsModal: React.FC<AccountAlertsModalProps> = ({
                         Authenticated via Supabase
                       </div>
                       <div className="text-sm font-semibold">{user.email || user.id}</div>
-                      <div className="text-xs font-mono-tabular text-[#8C93A1]">
+                      <div className="text-xs font-mono-tabular text-[color:var(--wp-text-muted)]">
                         Syncing user_follows, user_bookmarks, user_alerts &amp; push_subscriptions automatically
                       </div>
                     </div>
@@ -306,10 +306,10 @@ export const AccountAlertsModal: React.FC<AccountAlertsModalProps> = ({
                   {/* Google OAuth */}
                   <div
                     className={`p-4 border space-y-3 ${
-                      isDark ? 'bg-[#090A0D] border-[#222631]' : 'bg-[#EFEAE0]/50 border-[#DCD5C7]'
+                      isDark ? 'bg-[color:var(--wp-bg-primary)] border-[color:var(--wp-border)]' : 'bg-[color:var(--wp-bg-secondary)]/50 border-[color:var(--wp-border)]'
                     }`}
                   >
-                    <h3 className="text-xs font-mono-tabular uppercase tracking-wider text-[#E05A2B] font-semibold">
+                    <h3 className="text-xs font-mono-tabular uppercase tracking-wider text-[color:var(--wp-accent)] font-semibold">
                       Option A · Google Sign-In (Supabase OAuth)
                     </h3>
                     <p className="text-xs leading-relaxed opacity-80">
@@ -318,7 +318,7 @@ export const AccountAlertsModal: React.FC<AccountAlertsModalProps> = ({
                     <button
                       type="button"
                       onClick={handleGoogleLogin}
-                      className="w-full min-h-[44px] px-4 py-2 bg-[#E05A2B] hover:bg-[#c94b20] text-white text-xs font-mono-tabular uppercase tracking-wider font-semibold inline-flex items-center justify-center gap-2 cursor-pointer"
+                      className="w-full min-h-[44px] px-4 py-2 bg-[color:var(--wp-accent)] hover:bg-[color:var(--wp-accent-deep)] text-white text-xs font-mono-tabular uppercase tracking-wider font-semibold inline-flex items-center justify-center gap-2 cursor-pointer"
                     >
                       <LogIn className="w-4 h-4" />
                       <span>Continue with Google</span>
@@ -329,10 +329,10 @@ export const AccountAlertsModal: React.FC<AccountAlertsModalProps> = ({
                   <form
                     onSubmit={handleMagicLink}
                     className={`p-4 border space-y-3 ${
-                      isDark ? 'bg-[#090A0D] border-[#222631]' : 'bg-[#EFEAE0]/50 border-[#DCD5C7]'
+                      isDark ? 'bg-[color:var(--wp-bg-primary)] border-[color:var(--wp-border)]' : 'bg-[color:var(--wp-bg-secondary)]/50 border-[color:var(--wp-border)]'
                     }`}
                   >
-                    <h3 className="text-xs font-mono-tabular uppercase tracking-wider text-[#E05A2B] font-semibold">
+                    <h3 className="text-xs font-mono-tabular uppercase tracking-wider text-[color:var(--wp-accent)] font-semibold">
                       Option B · Email Magic Link (Passwordless OTP)
                     </h3>
                     <p className="text-xs leading-relaxed opacity-80">
@@ -347,14 +347,14 @@ export const AccountAlertsModal: React.FC<AccountAlertsModalProps> = ({
                         placeholder="you@example.com"
                         className={`flex-1 min-h-[44px] px-3 py-2 border text-xs font-mono-tabular ${
                           isDark
-                            ? 'bg-[#101217] border-[#222631] text-[#F3F2EE]'
-                            : 'bg-[#FCFAF5] border-[#DCD5C7] text-[#181615]'
+                            ? 'bg-[color:var(--wp-bg-secondary)] border-[color:var(--wp-border)] text-[color:var(--wp-text-primary)]'
+                            : 'bg-[color:var(--wp-bg-primary)] border-[color:var(--wp-border)] text-[color:var(--wp-text-primary)]'
                         }`}
                       />
                       <button
                         type="submit"
                         disabled={isSendingLink}
-                        className="min-h-[44px] px-4 py-2 border border-[#E05A2B] text-[#E05A2B] hover:bg-[#E05A2B] hover:text-white text-xs font-mono-tabular uppercase tracking-wider font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+                        className="min-h-[44px] px-4 py-2 border border-[color:var(--wp-accent)] text-[color:var(--wp-accent)] hover:bg-[color:var(--wp-accent)] hover:text-white text-xs font-mono-tabular uppercase tracking-wider font-semibold inline-flex items-center gap-1.5 cursor-pointer"
                       >
                         <Mail className="w-3.5 h-3.5" />
                         <span>{isSendingLink ? 'Sending...' : 'Send Link'}</span>
@@ -365,7 +365,7 @@ export const AccountAlertsModal: React.FC<AccountAlertsModalProps> = ({
               )}
 
               {authStatusMsg && (
-                <div className="p-3 border border-[#E05A2B]/50 bg-[#E05A2B]/10 text-xs font-mono-tabular text-[#E05A2B]">
+                <div className="p-3 border border-[color:var(--wp-accent)]/50 bg-[color:var(--wp-accent)]/10 text-xs font-mono-tabular text-[color:var(--wp-accent)]">
                   {authStatusMsg}
                 </div>
               )}
@@ -378,12 +378,12 @@ export const AccountAlertsModal: React.FC<AccountAlertsModalProps> = ({
               {/* Web Push Permission Prompt Box */}
               <div
                 className={`p-4 border space-y-3 ${
-                  isDark ? 'bg-[#090A0D] border-[#222631]' : 'bg-[#EFEAE0]/50 border-[#DCD5C7]'
+                  isDark ? 'bg-[color:var(--wp-bg-primary)] border-[color:var(--wp-border)]' : 'bg-[color:var(--wp-bg-secondary)]/50 border-[color:var(--wp-border)]'
                 }`}
               >
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>
-                    <h3 className="text-xs font-mono-tabular uppercase tracking-wider text-[#E05A2B] font-semibold flex items-center gap-1.5">
+                    <h3 className="text-xs font-mono-tabular uppercase tracking-wider text-[color:var(--wp-accent)] font-semibold flex items-center gap-1.5">
                       <Bell className="w-3.5 h-3.5" />
                       <span>Web Push Notifications Permission Prompt</span>
                     </h3>
@@ -399,7 +399,7 @@ export const AccountAlertsModal: React.FC<AccountAlertsModalProps> = ({
                       className={`min-h-[40px] px-3.5 py-2 text-xs font-mono-tabular uppercase tracking-wider font-semibold cursor-pointer ${
                         notifPermission === 'granted'
                           ? 'bg-emerald-600 text-white'
-                          : 'bg-[#E05A2B] text-white hover:bg-[#c94b20]'
+                          : 'bg-[color:var(--wp-accent)] text-white hover:bg-[color:var(--wp-accent-deep)]'
                       }`}
                     >
                       {notifPermission === 'granted'
@@ -410,7 +410,7 @@ export const AccountAlertsModal: React.FC<AccountAlertsModalProps> = ({
                       <button
                         type="button"
                         onClick={handleTestNotification}
-                        className="min-h-[40px] px-3 py-2 border border-[#222631] text-xs font-mono-tabular hover:border-[#E05A2B] cursor-pointer"
+                        className="min-h-[40px] px-3 py-2 border border-[color:var(--wp-border)] text-xs font-mono-tabular hover:border-[color:var(--wp-accent)] cursor-pointer"
                       >
                         Test Push
                       </button>
@@ -418,7 +418,7 @@ export const AccountAlertsModal: React.FC<AccountAlertsModalProps> = ({
                   </div>
                 </div>
                 {pushStatusMsg && (
-                  <p className="text-xs font-mono-tabular text-[#E05A2B]">{pushStatusMsg}</p>
+                  <p className="text-xs font-mono-tabular text-[color:var(--wp-accent)]">{pushStatusMsg}</p>
                 )}
               </div>
 
@@ -426,11 +426,11 @@ export const AccountAlertsModal: React.FC<AccountAlertsModalProps> = ({
               <form
                 onSubmit={handleAddAlertRule}
                 className={`p-4 border space-y-4 ${
-                  isDark ? 'bg-[#090A0D] border-[#222631]' : 'bg-[#EFEAE0]/50 border-[#DCD5C7]'
+                  isDark ? 'bg-[color:var(--wp-bg-primary)] border-[color:var(--wp-border)]' : 'bg-[color:var(--wp-bg-secondary)]/50 border-[color:var(--wp-border)]'
                 }`}
               >
                 <div className="flex items-center justify-between">
-                  <h3 className="text-xs font-mono-tabular uppercase tracking-wider text-[#E05A2B] font-semibold">
+                  <h3 className="text-xs font-mono-tabular uppercase tracking-wider text-[color:var(--wp-accent)] font-semibold">
                     Create Custom Alert Rule
                   </h3>
                   <div className="flex items-center gap-2 text-xs font-mono-tabular">
@@ -439,8 +439,8 @@ export const AccountAlertsModal: React.FC<AccountAlertsModalProps> = ({
                       onClick={() => setNewRuleType('story')}
                       className={`px-2.5 py-1 border cursor-pointer ${
                         newRuleType === 'story'
-                          ? 'border-[#E05A2B] bg-[#E05A2B]/15 text-[#E05A2B] font-semibold'
-                          : 'border-[#222631] text-[#8C93A1]'
+                          ? 'border-[color:var(--wp-accent)] bg-[color:var(--wp-accent)]/15 text-[color:var(--wp-accent)] font-semibold'
+                          : 'border-[color:var(--wp-border)] text-[color:var(--wp-text-muted)]'
                       }`}
                     >
                       Story Severity Rule
@@ -450,8 +450,8 @@ export const AccountAlertsModal: React.FC<AccountAlertsModalProps> = ({
                       onClick={() => setNewRuleType('market')}
                       className={`px-2.5 py-1 border cursor-pointer ${
                         newRuleType === 'market'
-                          ? 'border-[#E05A2B] bg-[#E05A2B]/15 text-[#E05A2B] font-semibold'
-                          : 'border-[#222631] text-[#8C93A1]'
+                          ? 'border-[color:var(--wp-accent)] bg-[color:var(--wp-accent)]/15 text-[color:var(--wp-accent)] font-semibold'
+                          : 'border-[color:var(--wp-border)] text-[color:var(--wp-text-muted)]'
                       }`}
                     >
                       Market Move Rule
@@ -462,7 +462,7 @@ export const AccountAlertsModal: React.FC<AccountAlertsModalProps> = ({
                 {newRuleType === 'story' ? (
                   <div className="grid grid-cols-1 sm:grid-cols-4 gap-3 items-end font-mono-tabular text-xs">
                     <div>
-                      <label className="block text-[10px] uppercase text-[#8C93A1] mb-1">
+                      <label className="block text-[10px] uppercase text-[color:var(--wp-text-muted)] mb-1">
                         Min Importance ({newMinImp}+)
                       </label>
                       <input
@@ -473,19 +473,19 @@ export const AccountAlertsModal: React.FC<AccountAlertsModalProps> = ({
                         value={newMinImp}
                         onChange={(e) => setNewMinImp(Number(e.target.value))}
                         className={`w-full min-h-[40px] px-3 py-1.5 border ${
-                          isDark ? 'bg-[#101217] border-[#222631]' : 'bg-[#FCFAF5] border-[#DCD5C7]'
+                          isDark ? 'bg-[color:var(--wp-bg-secondary)] border-[color:var(--wp-border)]' : 'bg-[color:var(--wp-bg-primary)] border-[color:var(--wp-border)]'
                         }`}
                       />
                     </div>
                     <div>
-                      <label className="block text-[10px] uppercase text-[#8C93A1] mb-1">
+                      <label className="block text-[10px] uppercase text-[color:var(--wp-text-muted)] mb-1">
                         Topic
                       </label>
                       <select
                         value={newTopic}
                         onChange={(e) => setNewTopic(e.target.value as Topic | 'All')}
                         className={`w-full min-h-[40px] px-3 py-1.5 border ${
-                          isDark ? 'bg-[#101217] border-[#222631]' : 'bg-[#FCFAF5] border-[#DCD5C7]'
+                          isDark ? 'bg-[color:var(--wp-bg-secondary)] border-[color:var(--wp-border)]' : 'bg-[color:var(--wp-bg-primary)] border-[color:var(--wp-border)]'
                         }`}
                       >
                         <option value="All">All Topics</option>
@@ -497,14 +497,14 @@ export const AccountAlertsModal: React.FC<AccountAlertsModalProps> = ({
                       </select>
                     </div>
                     <div>
-                      <label className="block text-[10px] uppercase text-[#8C93A1] mb-1">
+                      <label className="block text-[10px] uppercase text-[color:var(--wp-text-muted)] mb-1">
                         Country
                       </label>
                       <select
                         value={newCountry}
                         onChange={(e) => setNewCountry(e.target.value)}
                         className={`w-full min-h-[40px] px-3 py-1.5 border ${
-                          isDark ? 'bg-[#101217] border-[#222631]' : 'bg-[#FCFAF5] border-[#DCD5C7]'
+                          isDark ? 'bg-[color:var(--wp-bg-secondary)] border-[color:var(--wp-border)]' : 'bg-[color:var(--wp-bg-primary)] border-[color:var(--wp-border)]'
                         }`}
                       >
                         <option value="ALL">All Countries</option>
@@ -519,7 +519,7 @@ export const AccountAlertsModal: React.FC<AccountAlertsModalProps> = ({
                     </div>
                     <button
                       type="submit"
-                      className="min-h-[40px] px-4 py-2 bg-[#E05A2B] text-white uppercase font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer"
+                      className="min-h-[40px] px-4 py-2 bg-[color:var(--wp-accent)] text-white uppercase font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer"
                     >
                       <Plus className="w-3.5 h-3.5" />
                       <span>Add Alert</span>
@@ -528,14 +528,14 @@ export const AccountAlertsModal: React.FC<AccountAlertsModalProps> = ({
                 ) : (
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end font-mono-tabular text-xs">
                     <div>
-                      <label className="block text-[10px] uppercase text-[#8C93A1] mb-1">
+                      <label className="block text-[10px] uppercase text-[color:var(--wp-text-muted)] mb-1">
                         Asset / Ticker
                       </label>
                       <select
                         value={newAssetSymbol}
                         onChange={(e) => setNewAssetSymbol(e.target.value)}
                         className={`w-full min-h-[40px] px-3 py-1.5 border ${
-                          isDark ? 'bg-[#101217] border-[#222631]' : 'bg-[#FCFAF5] border-[#DCD5C7]'
+                          isDark ? 'bg-[color:var(--wp-bg-secondary)] border-[color:var(--wp-border)]' : 'bg-[color:var(--wp-bg-primary)] border-[color:var(--wp-border)]'
                         }`}
                       >
                         <option value="BTC">BTC (Bitcoin)</option>
@@ -549,7 +549,7 @@ export const AccountAlertsModal: React.FC<AccountAlertsModalProps> = ({
                       </select>
                     </div>
                     <div>
-                      <label className="block text-[10px] uppercase text-[#8C93A1] mb-1">
+                      <label className="block text-[10px] uppercase text-[color:var(--wp-text-muted)] mb-1">
                         24h Move Threshold (%)
                       </label>
                       <input
@@ -560,13 +560,13 @@ export const AccountAlertsModal: React.FC<AccountAlertsModalProps> = ({
                         value={newMovePct}
                         onChange={(e) => setNewMovePct(Number(e.target.value))}
                         className={`w-full min-h-[40px] px-3 py-1.5 border ${
-                          isDark ? 'bg-[#101217] border-[#222631]' : 'bg-[#FCFAF5] border-[#DCD5C7]'
+                          isDark ? 'bg-[color:var(--wp-bg-secondary)] border-[color:var(--wp-border)]' : 'bg-[color:var(--wp-bg-primary)] border-[color:var(--wp-border)]'
                         }`}
                       />
                     </div>
                     <button
                       type="submit"
-                      className="min-h-[40px] px-4 py-2 bg-[#E05A2B] text-white uppercase font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer"
+                      className="min-h-[40px] px-4 py-2 bg-[color:var(--wp-accent)] text-white uppercase font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer"
                     >
                       <Plus className="w-3.5 h-3.5" />
                       <span>Add Market Alert</span>
@@ -577,14 +577,14 @@ export const AccountAlertsModal: React.FC<AccountAlertsModalProps> = ({
 
               {/* Active Alert Rules List */}
               <div className="space-y-2">
-                <h4 className="text-xs font-mono-tabular uppercase tracking-wider text-[#8C93A1]">
+                <h4 className="text-xs font-mono-tabular uppercase tracking-wider text-[color:var(--wp-text-muted)]">
                   Configured Alert Rules ({alertRules.length})
                 </h4>
                 {alertRules.map((rule) => (
                   <div
                     key={rule.id}
                     className={`p-3 border flex items-center justify-between gap-3 text-xs font-mono-tabular ${
-                      isDark ? 'bg-[#090A0D] border-[#222631]' : 'bg-[#FCFAF5] border-[#DCD5C7]'
+                      isDark ? 'bg-[color:var(--wp-bg-primary)] border-[color:var(--wp-border)]' : 'bg-[color:var(--wp-bg-primary)] border-[color:var(--wp-border)]'
                     }`}
                   >
                     <div className="flex items-center gap-3">
@@ -592,11 +592,11 @@ export const AccountAlertsModal: React.FC<AccountAlertsModalProps> = ({
                         type="checkbox"
                         checked={rule.enabled}
                         onChange={() => handleToggleRule(rule.id)}
-                        className="accent-[#E05A2B] w-4 h-4 cursor-pointer"
+                        className="accent-[color:var(--wp-accent)] w-4 h-4 cursor-pointer"
                       />
                       <div>
                         <span className="font-semibold">{rule.name}</span>
-                        <span className="ml-2 text-[10px] px-1.5 py-0.5 border border-[#222631] text-[#E05A2B]">
+                        <span className="ml-2 text-[10px] px-1.5 py-0.5 border border-[color:var(--wp-border)] text-[color:var(--wp-accent)]">
                           {rule.ruleType.toUpperCase()}
                         </span>
                       </div>
@@ -605,7 +605,7 @@ export const AccountAlertsModal: React.FC<AccountAlertsModalProps> = ({
                       type="button"
                       onClick={() => handleDeleteRule(rule.id)}
                       aria-label={`Delete alert ${rule.name}`}
-                      className="p-1.5 text-[#8C93A1] hover:text-rose-500 cursor-pointer"
+                      className="p-1.5 text-[color:var(--wp-text-muted)] hover:text-rose-500 cursor-pointer"
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>
@@ -620,7 +620,7 @@ export const AccountAlertsModal: React.FC<AccountAlertsModalProps> = ({
             <div className="space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="space-y-1">
-                  <div className="flex items-center gap-2 text-xs font-mono-tabular text-[#E05A2B] font-semibold">
+                  <div className="flex items-center gap-2 text-xs font-mono-tabular text-[color:var(--wp-accent)] font-semibold">
                     <Database className="w-4 h-4" />
                     <ShieldCheck className="w-4 h-4" />
                     <span>Row Level Security (RLS) Enabled: auth.uid() = user_id</span>
@@ -633,14 +633,14 @@ export const AccountAlertsModal: React.FC<AccountAlertsModalProps> = ({
                 <button
                   type="button"
                   onClick={handleCopySql}
-                  className="min-h-[40px] px-4 py-2 bg-[#E05A2B] text-white text-xs font-mono-tabular uppercase tracking-wider font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+                  className="min-h-[40px] px-4 py-2 bg-[color:var(--wp-accent)] text-white text-xs font-mono-tabular uppercase tracking-wider font-semibold inline-flex items-center gap-1.5 cursor-pointer"
                 >
                   {copiedSql ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
                   <span>{copiedSql ? 'Copied SQL Script!' : 'Copy Full SQL'}</span>
                 </button>
               </div>
 
-              <pre className="p-4 bg-[#090A0D] border border-[#222631] text-xs font-mono-tabular text-[#10B981] overflow-x-auto max-h-[440px]">
+              <pre className="p-4 bg-[color:var(--wp-bg-primary)] border border-[color:var(--wp-border)] text-xs font-mono-tabular text-[#10B981] overflow-x-auto max-h-[440px]">
                 {SUPABASE_RLS_SQL_SCRIPT}
               </pre>
             </div>

@@ -208,25 +208,25 @@ export const TopTenList: React.FC<TopTenListProps> = ({
     >
       <div
         className={`p-4 sm:p-5 border-b flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${
-          isDark ? 'border-cyan-500/25' : 'border-cyan-700/20'
+          isDark ? 'border-[color:var(--wp-border)]' : 'border-[color:var(--wp-border)]'
         }`}
       >
         <div>
-          <div className="flex items-center gap-2 text-[11px] font-mono-tabular uppercase tracking-wider text-[#22D3EE] font-semibold">
+          <div className="flex items-center gap-2 text-[11px] font-mono-tabular uppercase tracking-wider text-[color:var(--wp-accent)] font-semibold">
             <span>Section 03</span>
             <span aria-hidden="true">/</span>
             <span>Priority Ledger</span>
           </div>
           <h2
             id="top-ten-heading"
-            className="font-editorial text-lg font-bold tracking-tight mt-0.5"
+            className="font-editorial text-xl sm:text-2xl font-black tracking-[-0.035em] mt-0.5"
           >
             {activeTab === 'top10' ? 'Top 10 Global Dispatches' : 'Latest Global Dispatches'}
           </h2>
           {/* 7. Keep a small label on the Top 10 saying "Ranked by importance and recency" */}
           {activeTab === 'top10' && (
-            <div className="text-[11px] font-mono-tabular text-[#8FA5C2] mt-0.5 flex items-center gap-1.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#22D3EE]" />
+            <div className="text-[11px] font-mono-tabular text-[color:var(--wp-text-secondary)] mt-0.5 flex items-center gap-1.5">
+              <span className="w-1.5 h-1.5 rounded-full bg-[color:var(--wp-accent)]" />
               <span>Ranked by importance and recency</span>
             </div>
           )}
@@ -238,7 +238,7 @@ export const TopTenList: React.FC<TopTenListProps> = ({
             role="tablist"
             aria-label="Dispatch listing views"
             className={`p-1 rounded-full border flex items-center gap-1 ${
-              isDark ? 'border-cyan-500/30 bg-[#0A1830]' : 'border-cyan-700/20 bg-cyan-500/10'
+              isDark ? 'border-[color:var(--wp-border)] bg-[color:var(--wp-bg-secondary)]' : 'border-[color:var(--wp-border)] bg-cyan-500/10'
             }`}
           >
             <button
@@ -248,8 +248,8 @@ export const TopTenList: React.FC<TopTenListProps> = ({
               onClick={() => setActiveTab('top10')}
               className={`px-3 py-1 rounded-full text-xs font-mono-tabular font-semibold transition-colors cursor-pointer ${
                 activeTab === 'top10'
-                  ? 'bg-cyan-500 text-[#050B16] shadow-sm'
-                  : 'text-[#8FA5C2] hover:text-white'
+                  ? 'bg-cyan-500 text-[color:var(--wp-on-accent)] shadow-sm'
+                  : 'text-[color:var(--wp-text-secondary)] hover:text-white'
               }`}
             >
               Top 10
@@ -261,8 +261,8 @@ export const TopTenList: React.FC<TopTenListProps> = ({
               onClick={() => setActiveTab('latest')}
               className={`px-3 py-1 rounded-full text-xs font-mono-tabular font-semibold transition-colors cursor-pointer ${
                 activeTab === 'latest'
-                  ? 'bg-cyan-500 text-[#050B16] shadow-sm'
-                  : 'text-[#8FA5C2] hover:text-white'
+                  ? 'bg-cyan-500 text-[color:var(--wp-on-accent)] shadow-sm'
+                  : 'text-[color:var(--wp-text-secondary)] hover:text-white'
               }`}
             >
               Latest ({latestStories.length})
@@ -270,11 +270,11 @@ export const TopTenList: React.FC<TopTenListProps> = ({
           </div>
 
           {activeTab === 'top10' ? (
-            <span className="hidden sm:inline-flex px-2.5 py-1 rounded-full bg-cyan-500/15 border border-cyan-500/35 text-[11px] font-mono-tabular font-semibold text-[#22D3EE]">
+            <span className="hidden sm:inline-flex px-2.5 py-1 rounded-full bg-cyan-500/15 border border-[color:var(--wp-border)] text-[11px] font-mono-tabular font-semibold text-[color:var(--wp-accent)]">
               {topTen.length}/10 Ranked
             </span>
           ) : (
-            <span className="hidden sm:inline-flex px-2.5 py-1 rounded-full bg-cyan-500/15 border border-cyan-500/35 text-[11px] font-mono-tabular font-semibold text-[#22D3EE]">
+            <span className="hidden sm:inline-flex px-2.5 py-1 rounded-full bg-cyan-500/15 border border-[color:var(--wp-border)] text-[11px] font-mono-tabular font-semibold text-[color:var(--wp-accent)]">
               {visibleLatest.length} of {latestStories.length}
             </span>
           )}
@@ -293,16 +293,16 @@ export const TopTenList: React.FC<TopTenListProps> = ({
         </div>
       ) : displayStories.length === 0 ? (
         <div className="p-8 text-center">
-          <p className="text-sm font-mono-tabular text-[#8FA5C2]">
+          <p className="text-sm font-mono-tabular text-[color:var(--wp-text-secondary)]">
             {labels.collectingData}
           </p>
         </div>
       ) : (
         <>
-          <ol className={`divide-y ${isDark ? 'divide-[#22D3EE]/20' : 'divide-[#0284C7]/15'}`}>
+          <ol className={`divide-y ${isDark ? 'divide-[color:var(--wp-accent)]/20' : 'divide-[color:var(--wp-accent)]/15'}`}>
             {displayStories.map((story, idx) => {
             const rankStr = String(idx + 1).padStart(2, '0');
-            const topicColor = TOPIC_COLORS[story.topic]?.hex || '#22D3EE';
+            const topicColor = TOPIC_COLORS[story.topic]?.hex || '#FF4D1A';
             const isSelected = selectedStoryId === story.id;
             const importancePct = Math.min(100, Math.max(10, Math.round(story.importance * 10)));
             const isBookmarked = bookmarkedIds?.has(story.id) || false;
@@ -328,18 +328,18 @@ export const TopTenList: React.FC<TopTenListProps> = ({
                 className={`p-4 sm:p-5 transition-colors duration-150 ${
                   isSelected
                     ? isDark
-                      ? 'bg-[#22D3EE]/15'
-                      : 'bg-[#0284C7]/10'
+                      ? 'bg-[color:var(--wp-accent)]/15'
+                      : 'bg-[color:var(--wp-accent)]/10'
                     : isDark
-                    ? 'hover:bg-[#22D3EE]/8'
-                    : 'hover:bg-[#0284C7]/5'
+                    ? 'hover:bg-[color:var(--wp-accent)]/8'
+                    : 'hover:bg-[color:var(--wp-accent)]/5'
                 }`}
               >
                 <div className="flex items-start gap-3.5">
                   {/* Rank index */}
                   <span
                     className={`font-editorial text-lg font-extrabold leading-none pt-1 select-none shrink-0 ${
-                      idx < 3 ? 'text-[#38BDF8]' : 'text-[#8FA5C2]'
+                      idx < 3 ? 'text-[color:var(--wp-accent)]' : 'text-[color:var(--wp-text-secondary)]'
                     }`}
                   >
                     {rankStr}
@@ -352,7 +352,7 @@ export const TopTenList: React.FC<TopTenListProps> = ({
                         <button
                           type="button"
                           onClick={() => onSelectCountry(story.country)}
-                          className="min-h-[44px] px-2.5 py-1 rounded-full border border-[#22D3EE]/30 font-semibold hover:border-[#38BDF8] inline-flex items-center gap-1.5 cursor-pointer"
+                          className="min-h-[44px] px-2.5 py-1 rounded-full border border-[color:var(--wp-accent)]/30 font-semibold hover:border-[color:var(--wp-accent)] inline-flex items-center gap-1.5 cursor-pointer"
                           title={`Open ${story.countryName} Country Dossier`}
                         >
                           <span>{getCountryFlag(story.country)}</span>
@@ -371,15 +371,15 @@ export const TopTenList: React.FC<TopTenListProps> = ({
 
                         {/* 4. Show each story's time (for example "35 min ago") on every Top 10 card */}
                         <span
-                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/25 text-[11px] font-mono-tabular text-[#22D3EE]"
+                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-cyan-500/10 border border-[color:var(--wp-border)] text-[11px] font-mono-tabular text-[color:var(--wp-accent)]"
                           title={new Date((story as any).publishedAt || story.time).toLocaleString()}
                         >
-                          <Clock className="w-3 h-3 text-[#22D3EE]" />
+                          <Clock className="w-3 h-3 text-[color:var(--wp-accent)]" />
                           <span>{formatStoryAge((story as any).publishedAt || story.time)}</span>
                         </span>
 
                         {translated && (
-                          <span className="px-2 py-0.5 rounded-full bg-cyan-500/20 text-[#22D3EE] border border-cyan-500/40 text-[10px]">
+                          <span className="px-2 py-0.5 rounded-full bg-cyan-500/20 text-[color:var(--wp-accent)] border border-[color:var(--wp-border)] text-[10px]">
                             {labels.aiTranslated} (
                             {translated.lang === 'pa' ? 'ਪੰਜਾਬੀ' : 'हिन्दी'})
                           </span>
@@ -394,7 +394,7 @@ export const TopTenList: React.FC<TopTenListProps> = ({
                           onClick={() => handleShareStory(story)}
                           aria-label="Share story"
                           title="Share story (Web Share API or copy link)"
-                          className="min-h-[44px] min-w-[44px] rounded-full border border-cyan-500/30 bg-cyan-500/10 hover:border-cyan-400 hover:bg-cyan-500/20 flex items-center justify-center text-[#22D3EE] hover:text-white transition-colors cursor-pointer"
+                          className="min-h-[44px] min-w-[44px] rounded-full border border-[color:var(--wp-border)] bg-cyan-500/10 hover:border-[color:var(--wp-border-strong)] hover:bg-cyan-500/20 flex items-center justify-center text-[color:var(--wp-accent)] hover:text-white transition-colors cursor-pointer"
                         >
                           {copiedStoryId === story.id ? (
                             <Check className="w-4 h-4 text-emerald-400" />
@@ -423,12 +423,12 @@ export const TopTenList: React.FC<TopTenListProps> = ({
                           onClick={() => handleCopyStoryLink(story)}
                           aria-label="Copy story share link"
                           title="Copy direct share link"
-                          className="min-h-[44px] min-w-[44px] rounded-full border border-transparent hover:border-cyan-500/40 flex items-center justify-center text-[#8FA5C2] hover:text-white transition-colors cursor-pointer"
+                          className="min-h-[44px] min-w-[44px] rounded-full border border-transparent hover:border-[color:var(--wp-border)] flex items-center justify-center text-[color:var(--wp-text-secondary)] hover:text-white transition-colors cursor-pointer"
                         >
                           {copiedStoryId === story.id ? (
                             <Check className="w-4 h-4 text-emerald-400" />
                           ) : (
-                            <Copy className="w-4 h-4 text-[#22D3EE]" />
+                            <Copy className="w-4 h-4 text-[color:var(--wp-accent)]" />
                           )}
                         </button>
 
@@ -443,7 +443,7 @@ export const TopTenList: React.FC<TopTenListProps> = ({
                           rel="noopener noreferrer"
                           aria-label="Share story on X"
                           title="Share on X"
-                          className="min-h-[44px] min-w-[44px] rounded-full border border-transparent hover:border-cyan-500/40 flex items-center justify-center text-cyan-300 hover:text-white transition-colors cursor-pointer text-xs font-bold font-mono-tabular"
+                          className="min-h-[44px] min-w-[44px] rounded-full border border-transparent hover:border-[color:var(--wp-border)] flex items-center justify-center text-cyan-300 hover:text-white transition-colors cursor-pointer text-xs font-bold font-mono-tabular"
                         >
                           X
                         </a>
@@ -456,8 +456,8 @@ export const TopTenList: React.FC<TopTenListProps> = ({
                             title={isBookmarked ? 'Saved in Bookmarks' : 'Bookmark story'}
                             className={`min-h-[44px] min-w-[44px] rounded-full border flex items-center justify-center transition-colors cursor-pointer ${
                               isBookmarked
-                                ? 'border-cyan-400 bg-cyan-500/20 text-[#22D3EE]'
-                                : 'border-transparent hover:border-cyan-500/40 text-[#8FA5C2] hover:text-white'
+                                ? 'border-[color:var(--wp-border-strong)] bg-cyan-500/20 text-[color:var(--wp-accent)]'
+                                : 'border-transparent hover:border-[color:var(--wp-border)] text-[color:var(--wp-text-secondary)] hover:text-white'
                             }`}
                           >
                             <Bookmark
@@ -472,7 +472,7 @@ export const TopTenList: React.FC<TopTenListProps> = ({
                             onClick={() => onOpenTimeline(story)}
                             aria-label="Track story timeline across days"
                             title="Timeline view across days"
-                            className="min-h-[44px] min-w-[44px] rounded-full border border-transparent hover:border-cyan-500/40 flex items-center justify-center text-[#8FA5C2] hover:text-white transition-colors cursor-pointer"
+                            className="min-h-[44px] min-w-[44px] rounded-full border border-transparent hover:border-[color:var(--wp-border)] flex items-center justify-center text-[color:var(--wp-text-secondary)] hover:text-white transition-colors cursor-pointer"
                           >
                             <Clock className="w-4 h-4" />
                           </button>
@@ -483,7 +483,7 @@ export const TopTenList: React.FC<TopTenListProps> = ({
                             onClick={() => onShareStoryCard(story)}
                             aria-label="Share story as image card"
                             title="Share story as an image card with source link"
-                            className="min-h-[44px] min-w-[44px] rounded-full border border-transparent hover:border-cyan-500/40 flex items-center justify-center text-[#8FA5C2] hover:text-white transition-colors cursor-pointer"
+                            className="min-h-[44px] min-w-[44px] rounded-full border border-transparent hover:border-[color:var(--wp-border)] flex items-center justify-center text-[color:var(--wp-text-secondary)] hover:text-white transition-colors cursor-pointer"
                           >
                             <Share2 className="w-4 h-4" />
                           </button>
@@ -498,7 +498,7 @@ export const TopTenList: React.FC<TopTenListProps> = ({
                       className="text-left w-full group cursor-pointer"
                     >
                       <h3
-                        className={`text-sm sm:text-base font-bold leading-snug group-hover:text-[#22D3EE] transition-colors ${
+                        className={`text-sm sm:text-base font-bold leading-snug group-hover:text-[color:var(--wp-accent)] transition-colors ${
                           idx === 0 ? 'text-base sm:text-lg' : ''
                         }`}
                       >
@@ -509,7 +509,7 @@ export const TopTenList: React.FC<TopTenListProps> = ({
                     {/* Summary */}
                     <p
                       className={`text-xs sm:text-[13px] leading-relaxed ${
-                        isDark ? 'text-[#8FA5C2]' : 'text-[#1E3A5F]'
+                        isDark ? 'text-[color:var(--wp-text-secondary)]' : 'text-[color:var(--wp-text-secondary)]'
                       }`}
                     >
                       {translated ? translated.summary : story.summary}
@@ -518,7 +518,7 @@ export const TopTenList: React.FC<TopTenListProps> = ({
                     {/* Importance Bar & On-Demand Hindi/Punjabi Translation */}
                     <div className="pt-1 flex flex-wrap items-center justify-between gap-3">
                       <div className="flex items-center gap-2 min-w-[140px]">
-                        <span className="text-[11px] font-mono-tabular text-[#22D3EE] font-semibold">
+                        <span className="text-[11px] font-mono-tabular text-[color:var(--wp-accent)] font-semibold">
                           Importance {story.importance.toFixed(1)}/10
                         </span>
                         <div
@@ -535,8 +535,8 @@ export const TopTenList: React.FC<TopTenListProps> = ({
                                 story.importance >= 8
                                   ? '#F87171'
                                   : story.importance >= 6.5
-                                  ? '#38BDF8'
-                                  : '#22D3EE',
+                                  ? '#FF4D1A'
+                                  : '#FF4D1A',
                             }}
                           />
                         </div>
@@ -558,10 +558,10 @@ export const TopTenList: React.FC<TopTenListProps> = ({
                               disabled={isBusy}
                               className={`min-h-[44px] px-3 py-1 rounded-full border text-[11px] font-mono-tabular inline-flex items-center gap-1 transition-colors cursor-pointer ${
                                 hasTrans
-                                  ? 'border-cyan-400 bg-cyan-500/20 text-[#22D3EE] font-semibold'
+                                  ? 'border-[color:var(--wp-border-strong)] bg-cyan-500/20 text-[color:var(--wp-accent)] font-semibold'
                                   : isDark
-                                  ? 'border-cyan-500/25 text-[#8FA5C2] hover:text-white'
-                                  : 'border-cyan-700/20 text-[#1E3A5F] hover:text-black'
+                                  ? 'border-[color:var(--wp-border)] text-[color:var(--wp-text-secondary)] hover:text-white'
+                                  : 'border-[color:var(--wp-border)] text-[color:var(--wp-text-secondary)] hover:text-black'
                               }`}
                             >
                               {isBusy ? (
@@ -587,13 +587,13 @@ export const TopTenList: React.FC<TopTenListProps> = ({
 
           {/* 8. Add a "Show more" button under Latest that fetches the next page from Supabase ordered by published_at desc */}
           {activeTab === 'latest' && (visibleLatest.length < latestStories.length || Boolean(onLoadMoreLatest)) && (
-            <div className="p-4 sm:p-5 text-center border-t border-cyan-500/20">
+            <div className="p-4 sm:p-5 text-center border-t border-[color:var(--wp-border)]">
               <button
                 type="button"
                 onClick={handleShowMore}
                 disabled={isLoadingMore}
                 aria-label="Show more dispatches from Supabase"
-                className="min-h-[44px] px-6 py-2.5 rounded-full border border-cyan-500/40 bg-cyan-500/15 hover:bg-cyan-500/25 text-xs font-mono-tabular font-bold text-[#22D3EE] transition-colors cursor-pointer inline-flex items-center justify-center gap-2 disabled:opacity-50"
+                className="min-h-[44px] px-6 py-2.5 rounded-full border border-[color:var(--wp-border)] bg-cyan-500/15 hover:bg-cyan-500/25 text-xs font-mono-tabular font-bold text-[color:var(--wp-accent)] transition-colors cursor-pointer inline-flex items-center justify-center gap-2 disabled:opacity-50"
               >
                 {isLoadingMore ? (
                   <>

@@ -28,8 +28,8 @@ export const WhatChangedPanel: React.FC<WhatChangedPanelProps> = ({
         aria-label="What changed in 24h loading"
         className={`border border-t-2 p-5 ${
           isDark
-            ? 'bg-[#101217] border-[#222631] border-t-[#F3F2EE]'
-            : 'bg-[#FCFAF5] border-[#DCD5C7] border-t-[#181615]'
+            ? 'bg-[color:var(--wp-bg-secondary)] border-[color:var(--wp-border)] border-t-[color:var(--wp-text-primary)]'
+            : 'bg-[color:var(--wp-bg-primary)] border-[color:var(--wp-border)] border-t-[color:var(--wp-text-primary)]'
         }`}
       >
         <div className="h-5 w-48 bg-stone-500/20 animate-pulse mb-4" />
@@ -48,8 +48,8 @@ export const WhatChangedPanel: React.FC<WhatChangedPanelProps> = ({
         id="changes-24h"
         className={`border border-t-2 p-6 ${
           isDark
-            ? 'bg-[#101217] border-[#222631] border-t-[#F3F2EE] text-[#8C93A1]'
-            : 'bg-[#FCFAF5] border-[#DCD5C7] border-t-[#181615] text-[#666159]'
+            ? 'bg-[color:var(--wp-bg-secondary)] border-[color:var(--wp-border)] border-t-[color:var(--wp-text-primary)] text-[color:var(--wp-text-muted)]'
+            : 'bg-[color:var(--wp-bg-primary)] border-[color:var(--wp-border)] border-t-[color:var(--wp-text-primary)] text-[color:var(--wp-text-muted)]'
         }`}
       >
         <p className="text-sm font-mono-tabular">No data available for 24-hour comparison.</p>
@@ -70,25 +70,25 @@ export const WhatChangedPanel: React.FC<WhatChangedPanelProps> = ({
       aria-labelledby="changes-heading"
       className={`border border-t-2 flex flex-col transition-colors duration-200 ${
         isDark
-          ? 'bg-[#101217] border-[#222631] border-t-[#F3F2EE] text-[#F3F2EE]'
-          : 'bg-[#FCFAF5] border-[#DCD5C7] border-t-[#181615] text-[#181615]'
+          ? 'bg-[color:var(--wp-bg-secondary)] border-[color:var(--wp-border)] border-t-[color:var(--wp-text-primary)] text-[color:var(--wp-text-primary)]'
+          : 'bg-[color:var(--wp-bg-primary)] border-[color:var(--wp-border)] border-t-[color:var(--wp-text-primary)] text-[color:var(--wp-text-primary)]'
       }`}
     >
       {/* Header & Three Tabs: New, Escalating, Fading */}
       <div
         className={`p-4 border-b flex flex-wrap items-center justify-between gap-3 ${
-          isDark ? 'border-[#222631]' : 'border-[#DCD5C7]'
+          isDark ? 'border-[color:var(--wp-border)]' : 'border-[color:var(--wp-border)]'
         }`}
       >
         <div>
-          <div className="flex items-center gap-2 text-[11px] font-mono-tabular uppercase tracking-wider text-[#E05A2B]">
+          <div className="flex items-center gap-2 text-[11px] font-mono-tabular uppercase tracking-wider text-[color:var(--wp-accent)]">
             <span>Section 06</span>
             <span aria-hidden="true">/</span>
             <span>Snapshot Comparison</span>
           </div>
           <h2
             id="changes-heading"
-            className="font-editorial text-lg font-semibold tracking-tight mt-0.5"
+            className="font-editorial text-xl sm:text-2xl font-black tracking-[-0.035em] mt-0.5"
           >
             Changed in the Last 24 Hours
           </h2>
@@ -99,7 +99,7 @@ export const WhatChangedPanel: React.FC<WhatChangedPanelProps> = ({
           role="tablist"
           aria-label="24-hour change categories"
           className={`flex items-center border ${
-            isDark ? 'bg-[#090A0D] border-[#222631]' : 'bg-[#EFEAE0] border-[#DCD5C7]'
+            isDark ? 'bg-[color:var(--wp-bg-primary)] border-[color:var(--wp-border)]' : 'bg-[color:var(--wp-bg-secondary)] border-[color:var(--wp-border)]'
           }`}
         >
           {(
@@ -118,11 +118,11 @@ export const WhatChangedPanel: React.FC<WhatChangedPanelProps> = ({
               className={`min-h-[38px] px-3.5 py-1.5 text-xs font-mono-tabular transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 activeTab === tab.key
                   ? isDark
-                    ? 'bg-[#F3F2EE] text-[#090A0D] font-semibold'
-                    : 'bg-[#181615] text-[#FCFAF5] font-semibold'
+                    ? 'bg-[color:var(--wp-text-primary)] text-[color:var(--wp-bg-primary)] font-semibold'
+                    : 'bg-[color:var(--wp-text-primary)] text-[color:var(--wp-bg-primary)] font-semibold'
                   : isDark
-                  ? 'text-[#8C93A1] hover:text-[#F3F2EE]'
-                  : 'text-[#666159] hover:text-[#181615]'
+                  ? 'text-[color:var(--wp-text-muted)] hover:text-[color:var(--wp-text-primary)]'
+                  : 'text-[color:var(--wp-text-muted)] hover:text-[color:var(--wp-text-primary)]'
               }`}
             >
               {tab.label}
@@ -132,17 +132,17 @@ export const WhatChangedPanel: React.FC<WhatChangedPanelProps> = ({
       </div>
 
       {/* Tab Items */}
-      <div className="divide-y divide-[#222631]">
+      <div className="divide-y divide-[color:var(--wp-border)]">
         {activeItems.length === 0 ? (
-          <p className={`text-sm p-6 text-center ${isDark ? 'text-[#8C93A1]' : 'text-[#666159]'}`}>
+          <p className={`text-sm p-6 text-center ${isDark ? 'text-[color:var(--wp-text-muted)]' : 'text-[color:var(--wp-text-muted)]'}`}>
             No data recorded in this category for the current window.
           </p>
         ) : (
-          <ul className={`divide-y ${isDark ? 'divide-[#222631]' : 'divide-[#DCD5C7]'}`}>
+          <ul className={`divide-y ${isDark ? 'divide-[color:var(--wp-border)]' : 'divide-[color:var(--wp-border)]'}`}>
             {activeItems.map((item, idx) => {
               const isDown = activeTab === 'fading' || item.deltaPct < 0;
               const absPct = Math.abs(Math.round(item.deltaPct || 18));
-              const topicHex = TOPIC_COLORS[item.topic]?.hex || '#E05A2B';
+              const topicHex = TOPIC_COLORS[item.topic]?.hex || '#FF4D1A';
 
               return (
                 <li
@@ -152,13 +152,13 @@ export const WhatChangedPanel: React.FC<WhatChangedPanelProps> = ({
                   <div className="space-y-1 min-w-0 flex-1">
                     <div
                       className={`flex flex-wrap items-center gap-2 text-[11px] font-mono-tabular ${
-                        isDark ? 'text-[#8C93A1]' : 'text-[#666159]'
+                        isDark ? 'text-[color:var(--wp-text-muted)]' : 'text-[color:var(--wp-text-muted)]'
                       }`}
                     >
                       <button
                         type="button"
                         onClick={() => onSelectCountry(item.country)}
-                        className="hover:text-[#E05A2B] hover:underline cursor-pointer"
+                        className="hover:text-[color:var(--wp-accent)] hover:underline cursor-pointer"
                       >
                         {getCountryFlag(item.country)} {item.country}
                       </button>
@@ -168,7 +168,7 @@ export const WhatChangedPanel: React.FC<WhatChangedPanelProps> = ({
                       </span>
                     </div>
                     <h3 className="text-sm font-semibold leading-snug">{item.title}</h3>
-                    <p className={`text-xs ${isDark ? 'text-[#8C93A1]' : 'text-[#666159]'}`}>
+                    <p className={`text-xs ${isDark ? 'text-[color:var(--wp-text-muted)]' : 'text-[color:var(--wp-text-muted)]'}`}>
                       {item.detail}
                     </p>
                   </div>
@@ -197,13 +197,13 @@ export const WhatChangedPanel: React.FC<WhatChangedPanelProps> = ({
         {/* Unusual Country Activity & Big Market Moves */}
         <div
           className={`p-4 grid grid-cols-1 sm:grid-cols-2 gap-4 ${
-            isDark ? 'bg-[#090A0D]/50' : 'bg-[#EFEAE0]/40'
+            isDark ? 'bg-[color:var(--wp-bg-primary)]/50' : 'bg-[color:var(--wp-bg-secondary)]/40'
           }`}
         >
           <div>
             <h3
               className={`text-[11px] font-mono-tabular uppercase tracking-wider font-semibold mb-2 ${
-                isDark ? 'text-[#8C93A1]' : 'text-[#666159]'
+                isDark ? 'text-[color:var(--wp-text-muted)]' : 'text-[color:var(--wp-text-muted)]'
               }`}
             >
               Unusual Country Activity (24h)
@@ -216,12 +216,12 @@ export const WhatChangedPanel: React.FC<WhatChangedPanelProps> = ({
                 >
                   <div className="truncate">
                     <span className="font-semibold">{u.country}</span>
-                    <span className={isDark ? 'text-[#8C93A1]' : 'text-[#666159]'}>
+                    <span className={isDark ? 'text-[color:var(--wp-text-muted)]' : 'text-[color:var(--wp-text-muted)]'}>
                       {' '}
                       — {u.reason}
                     </span>
                   </div>
-                  <span className="font-mono-tabular font-semibold text-[#E05A2B] shrink-0 flex items-center">
+                  <span className="font-mono-tabular font-semibold text-[color:var(--wp-accent)] shrink-0 flex items-center">
                     <ArrowUpRight className="w-3.5 h-3.5" />+{Math.abs(Math.round(u.deltaPct))}%
                   </span>
                 </li>
@@ -232,7 +232,7 @@ export const WhatChangedPanel: React.FC<WhatChangedPanelProps> = ({
           <div>
             <h3
               className={`text-[11px] font-mono-tabular uppercase tracking-wider font-semibold mb-2 ${
-                isDark ? 'text-[#8C93A1]' : 'text-[#666159]'
+                isDark ? 'text-[color:var(--wp-text-muted)]' : 'text-[color:var(--wp-text-muted)]'
               }`}
             >
               Largest 24h Market Moves

@@ -368,7 +368,7 @@ export const LivePulseSection: React.FC<LivePulseSectionProps> = ({
         count,
         pct: Math.round((count / total) * 100),
         share: count / total,
-        color: TOPIC_COLORS[topic as Topic]?.hex || '#64748B',
+        color: TOPIC_COLORS[topic as Topic]?.hex || '#A3A3A3',
       }))
       .sort((a, b) => b.count - a.count);
 
@@ -651,10 +651,10 @@ export const LivePulseSection: React.FC<LivePulseSectionProps> = ({
   };
 
   const cardSurfaceClass = isDark
-    ? 'bg-[#090A0D] border-[#222631] text-[#F3F2EE]'
-    : 'bg-[#EFEAE0]/55 border-[#DCD5C7] text-[#181615]';
+    ? 'bg-[color:var(--wp-bg-primary)] border-[color:var(--wp-border)] text-[color:var(--wp-text-primary)]'
+    : 'bg-[color:var(--wp-bg-secondary)]/55 border-[color:var(--wp-border)] text-[color:var(--wp-text-primary)]';
 
-  const mutedTextClass = isDark ? 'text-[#8C93A1]' : 'text-[#666159]';
+  const mutedTextClass = isDark ? 'text-[color:var(--wp-text-muted)]' : 'text-[color:var(--wp-text-muted)]';
 
   return (
     <section
@@ -662,8 +662,8 @@ export const LivePulseSection: React.FC<LivePulseSectionProps> = ({
       aria-labelledby="live-pulse-heading"
       className={`border border-t-2 transition-colors duration-200 ${
         isDark
-          ? 'bg-[#101217] border-[#222631] border-t-[#E05A2B] text-[#F3F2EE]'
-          : 'bg-[#FCFAF5] border-[#DCD5C7] border-t-[#E05A2B] text-[#181615]'
+          ? 'bg-[color:var(--wp-bg-secondary)] border-[color:var(--wp-border)] border-t-[color:var(--wp-accent)] text-[color:var(--wp-text-primary)]'
+          : 'bg-[color:var(--wp-bg-primary)] border-[color:var(--wp-border)] border-t-[color:var(--wp-accent)] text-[color:var(--wp-text-primary)]'
       }`}
     >
       {/* 10. Breaking Banner: Red strip when a Supabase story with importance 9+ is under 3 hours old */}
@@ -705,12 +705,12 @@ export const LivePulseSection: React.FC<LivePulseSectionProps> = ({
       {/* Header Row: Masthead + 14. "Since you last visited" chip + 16. Map style switch */}
       <div
         className={`p-3.5 sm:p-4 border-b flex flex-col gap-3 ${
-          isDark ? 'border-[#222631]' : 'border-[#DCD5C7]'
+          isDark ? 'border-[color:var(--wp-border)]' : 'border-[color:var(--wp-border)]'
         }`}
       >
         <div className="flex flex-wrap items-center justify-between gap-2.5">
           <div>
-            <div className="flex items-center gap-2 text-[11px] font-mono-tabular uppercase tracking-wider text-[#E05A2B]">
+            <div className="flex items-center gap-2 text-[11px] font-mono-tabular uppercase tracking-wider text-[color:var(--wp-accent)]">
               <Radio className="w-3.5 h-3.5" />
               <span>Section 02B</span>
               <span aria-hidden="true">·</span>
@@ -718,7 +718,7 @@ export const LivePulseSection: React.FC<LivePulseSectionProps> = ({
             </div>
             <h2
               id="live-pulse-heading"
-              className="font-editorial text-lg font-semibold tracking-tight mt-0.5"
+              className="font-editorial text-xl sm:text-2xl font-black tracking-[-0.035em] mt-0.5"
             >
               Live Pulse
             </h2>
@@ -732,10 +732,10 @@ export const LivePulseSection: React.FC<LivePulseSectionProps> = ({
               title="Tap to mark current Supabase stories as seen"
               className={`min-h-[44px] px-3 py-1.5 border text-xs font-mono-tabular inline-flex items-center gap-2 transition-colors cursor-pointer ${
                 newStoriesSinceLastVisit > 0
-                  ? 'border-[#E05A2B] bg-[#E05A2B]/15 text-[#E05A2B] font-semibold'
+                  ? 'border-[color:var(--wp-accent)] bg-[color:var(--wp-accent)]/15 text-[color:var(--wp-accent)] font-semibold'
                   : isDark
-                  ? 'bg-[#090A0D] border-[#222631] text-[#8C93A1] hover:text-[#F3F2EE]'
-                  : 'bg-[#EFEAE0]/60 border-[#DCD5C7] text-[#666159] hover:text-[#181615]'
+                  ? 'bg-[color:var(--wp-bg-primary)] border-[color:var(--wp-border)] text-[color:var(--wp-text-muted)] hover:text-[color:var(--wp-text-primary)]'
+                  : 'bg-[color:var(--wp-bg-secondary)]/60 border-[color:var(--wp-border)] text-[color:var(--wp-text-muted)] hover:text-[color:var(--wp-text-primary)]'
               }`}
             >
               <Clock className="w-3.5 h-3.5 shrink-0" />
@@ -756,7 +756,7 @@ export const LivePulseSection: React.FC<LivePulseSectionProps> = ({
               role="group"
               aria-label="Map style switch"
               className={`flex items-center border ${
-                isDark ? 'bg-[#090A0D] border-[#222631]' : 'bg-[#EFEAE0] border-[#DCD5C7]'
+                isDark ? 'bg-[color:var(--wp-bg-primary)] border-[color:var(--wp-border)]' : 'bg-[color:var(--wp-bg-secondary)] border-[color:var(--wp-border)]'
               }`}
             >
               {(
@@ -776,10 +776,10 @@ export const LivePulseSection: React.FC<LivePulseSectionProps> = ({
                     onClick={() => onChangeMapStyle(mode.id)}
                     className={`min-h-[44px] px-3 py-1.5 text-xs font-mono-tabular inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap ${
                       active
-                        ? 'bg-[#E05A2B] text-white font-semibold'
+                        ? 'bg-[color:var(--wp-accent)] text-white font-semibold'
                         : isDark
-                        ? 'text-[#8C93A1] hover:text-[#F3F2EE]'
-                        : 'text-[#666159] hover:text-[#181615]'
+                        ? 'text-[color:var(--wp-text-muted)] hover:text-[color:var(--wp-text-primary)]'
+                        : 'text-[color:var(--wp-text-muted)] hover:text-[color:var(--wp-text-primary)]'
                     }`}
                   >
                     <Icon className="w-3.5 h-3.5 shrink-0" />
@@ -796,7 +796,7 @@ export const LivePulseSection: React.FC<LivePulseSectionProps> = ({
           <span
             className={`text-[11px] font-mono-tabular uppercase tracking-wider shrink-0 mr-1 inline-flex items-center gap-1 ${mutedTextClass}`}
           >
-            <Compass className="w-3.5 h-3.5 text-[#E05A2B]" />
+            <Compass className="w-3.5 h-3.5 text-[color:var(--wp-accent)]" />
             <span>Regions:</span>
           </span>
           {(
@@ -811,11 +811,11 @@ export const LivePulseSection: React.FC<LivePulseSectionProps> = ({
                 className={`min-h-[44px] px-3 py-1.5 border text-xs font-mono-tabular transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   isActive
                     ? isDark
-                      ? 'bg-[#F3F2EE] text-[#090A0D] border-[#F3F2EE] font-semibold'
-                      : 'bg-[#181615] text-[#FCFAF5] border-[#181615] font-semibold'
+                      ? 'bg-[color:var(--wp-text-primary)] text-[color:var(--wp-bg-primary)] border-[color:var(--wp-text-primary)] font-semibold'
+                      : 'bg-[color:var(--wp-text-primary)] text-[color:var(--wp-bg-primary)] border-[color:var(--wp-text-primary)] font-semibold'
                     : isDark
-                    ? 'bg-[#090A0D] border-[#222631] text-[#8C93A1] hover:text-[#F3F2EE]'
-                    : 'bg-[#EFEAE0]/50 border-[#DCD5C7] text-[#666159] hover:text-[#181615]'
+                    ? 'bg-[color:var(--wp-bg-primary)] border-[color:var(--wp-border)] text-[color:var(--wp-text-muted)] hover:text-[color:var(--wp-text-primary)]'
+                    : 'bg-[color:var(--wp-bg-secondary)]/50 border-[color:var(--wp-border)] text-[color:var(--wp-text-muted)] hover:text-[color:var(--wp-text-primary)]'
                 }`}
               >
                 {region}
@@ -829,7 +829,7 @@ export const LivePulseSection: React.FC<LivePulseSectionProps> = ({
           <span
             className={`text-[11px] font-mono-tabular uppercase tracking-wider shrink-0 mr-1 inline-flex items-center gap-1 ${mutedTextClass}`}
           >
-            <Filter className="w-3.5 h-3.5 text-[#E05A2B]" />
+            <Filter className="w-3.5 h-3.5 text-[color:var(--wp-accent)]" />
             <span>Quick Filter:</span>
           </span>
           {QUICK_FILTER_CHIPS.map((chip) => {
@@ -840,7 +840,7 @@ export const LivePulseSection: React.FC<LivePulseSectionProps> = ({
             const dotColor =
               chip.type === 'topic' && chip.topic
                 ? TOPIC_COLORS[chip.topic]?.hex
-                : '#E05A2B';
+                : '#FF4D1A';
 
             return (
               <button
@@ -850,10 +850,10 @@ export const LivePulseSection: React.FC<LivePulseSectionProps> = ({
                 onClick={() => handleTapQuickFilter(chip)}
                 className={`min-h-[44px] px-3 py-1.5 border text-xs font-mono-tabular inline-flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   isActive
-                    ? 'bg-[#E05A2B] border-[#E05A2B] text-white font-semibold'
+                    ? 'bg-[color:var(--wp-accent)] border-[color:var(--wp-accent)] text-white font-semibold'
                     : isDark
-                    ? 'bg-[#090A0D] border-[#222631] text-[#8C93A1] hover:text-[#F3F2EE]'
-                    : 'bg-[#EFEAE0]/50 border-[#DCD5C7] text-[#666159] hover:text-[#181615]'
+                    ? 'bg-[color:var(--wp-bg-primary)] border-[color:var(--wp-border)] text-[color:var(--wp-text-muted)] hover:text-[color:var(--wp-text-primary)]'
+                    : 'bg-[color:var(--wp-bg-secondary)]/50 border-[color:var(--wp-border)] text-[color:var(--wp-text-muted)] hover:text-[color:var(--wp-text-primary)]'
                 }`}
               >
                 {chip.type === 'country' ? (
@@ -879,8 +879,8 @@ export const LivePulseSection: React.FC<LivePulseSectionProps> = ({
               }}
               className={`min-h-[44px] px-3 py-1.5 border text-xs font-mono-tabular inline-flex items-center gap-1 whitespace-nowrap shrink-0 cursor-pointer ${
                 isDark
-                  ? 'border-[#222631] text-[#E05A2B] hover:border-[#E05A2B]'
-                  : 'border-[#DCD5C7] text-[#E05A2B] hover:border-[#E05A2B]'
+                  ? 'border-[color:var(--wp-border)] text-[color:var(--wp-accent)] hover:border-[color:var(--wp-accent)]'
+                  : 'border-[color:var(--wp-border)] text-[color:var(--wp-accent)] hover:border-[color:var(--wp-accent)]'
               }`}
             >
               <X className="w-3.5 h-3.5" />
@@ -893,11 +893,11 @@ export const LivePulseSection: React.FC<LivePulseSectionProps> = ({
       {/* 4. Slow-scrolling ticker of the newest 15 headlines (Pause on touch, tap opens story sheet) */}
       <div
         className={`border-b px-3 py-1.5 flex items-center gap-2 ${
-          isDark ? 'bg-[#090A0D] border-[#222631]' : 'bg-[#EFEAE0]/70 border-[#DCD5C7]'
+          isDark ? 'bg-[color:var(--wp-bg-primary)] border-[color:var(--wp-border)]' : 'bg-[color:var(--wp-bg-secondary)]/70 border-[color:var(--wp-border)]'
         }`}
       >
         <div className="flex items-center gap-1.5 shrink-0">
-          <span className="text-[11px] font-mono-tabular uppercase tracking-wider font-semibold text-[#E05A2B]">
+          <span className="text-[11px] font-mono-tabular uppercase tracking-wider font-semibold text-[color:var(--wp-accent)]">
             Newest 15
           </span>
           {!reducedMotion && newest15Headlines.length > 0 && (
@@ -907,8 +907,8 @@ export const LivePulseSection: React.FC<LivePulseSectionProps> = ({
               aria-label={tickerPaused ? 'Resume headline ticker' : 'Pause headline ticker'}
               className={`min-h-[44px] min-w-[44px] border inline-flex items-center justify-center cursor-pointer ${
                 isDark
-                  ? 'border-[#222631] text-[#8C93A1] hover:text-[#F3F2EE]'
-                  : 'border-[#DCD5C7] text-[#666159] hover:text-[#181615]'
+                  ? 'border-[color:var(--wp-border)] text-[color:var(--wp-text-muted)] hover:text-[color:var(--wp-text-primary)]'
+                  : 'border-[color:var(--wp-border)] text-[color:var(--wp-text-muted)] hover:text-[color:var(--wp-text-primary)]'
               }`}
             >
               {tickerPaused ? <Play className="w-3.5 h-3.5" /> : <Pause className="w-3.5 h-3.5" />}
@@ -930,11 +930,11 @@ export const LivePulseSection: React.FC<LivePulseSectionProps> = ({
                 key={story.id}
                 type="button"
                 onClick={() => onSelectStory(story)}
-                className="min-h-[44px] px-2.5 py-1 text-xs font-mono-tabular inline-flex items-center gap-2 whitespace-nowrap shrink-0 hover:text-[#E05A2B] cursor-pointer"
+                className="min-h-[44px] px-2.5 py-1 text-xs font-mono-tabular inline-flex items-center gap-2 whitespace-nowrap shrink-0 hover:text-[color:var(--wp-accent)] cursor-pointer"
               >
                 <span
                   className="w-2 h-2 rounded-full shrink-0"
-                  style={{ backgroundColor: TOPIC_COLORS[story.topic]?.hex || '#E05A2B' }}
+                  style={{ backgroundColor: TOPIC_COLORS[story.topic]?.hex || '#FF4D1A' }}
                 />
                 <span>{getCountryFlag(story.country)}</span>
                 <span className="font-sans font-medium">{sanitizeText(story.headline, 120)}</span>
@@ -956,11 +956,11 @@ export const LivePulseSection: React.FC<LivePulseSectionProps> = ({
                   key={`${story.id}-${idx}`}
                   type="button"
                   onClick={() => onSelectStory(story)}
-                  className="min-h-[44px] px-3 py-1 text-xs font-mono-tabular inline-flex items-center gap-2 whitespace-nowrap shrink-0 hover:text-[#E05A2B] cursor-pointer"
+                  className="min-h-[44px] px-3 py-1 text-xs font-mono-tabular inline-flex items-center gap-2 whitespace-nowrap shrink-0 hover:text-[color:var(--wp-accent)] cursor-pointer"
                 >
                   <span
                     className="w-2 h-2 rounded-full shrink-0"
-                    style={{ backgroundColor: TOPIC_COLORS[story.topic]?.hex || '#E05A2B' }}
+                    style={{ backgroundColor: TOPIC_COLORS[story.topic]?.hex || '#FF4D1A' }}
                   />
                   <span>{getCountryFlag(story.country)}</span>
                   <span className="font-sans font-medium">{sanitizeText(story.headline, 120)}</span>
@@ -980,10 +980,10 @@ export const LivePulseSection: React.FC<LivePulseSectionProps> = ({
             className={`min-w-[285px] sm:min-w-[320px] md:min-w-0 snap-start border p-3.5 flex flex-col justify-between ${cardSurfaceClass}`}
           >
             <div className="flex items-center justify-between gap-2 mb-2.5">
-              <span className="text-[11px] font-mono-tabular uppercase tracking-wider text-[#E05A2B] font-semibold">
+              <span className="text-[11px] font-mono-tabular uppercase tracking-wider text-[color:var(--wp-accent)] font-semibold">
                 24h Supabase Counters
               </span>
-              <Activity className="w-3.5 h-3.5 text-[#E05A2B]" />
+              <Activity className="w-3.5 h-3.5 text-[color:var(--wp-accent)]" />
             </div>
 
             {isLoading ? (
@@ -993,8 +993,8 @@ export const LivePulseSection: React.FC<LivePulseSectionProps> = ({
                 ))}
               </div>
             ) : supabaseStories.length === 0 ? (
-              <div className={`py-5 text-center border border-dashed ${isDark ? 'border-[#222631]' : 'border-[#DCD5C7]'}`}>
-                <Database className="w-5 h-5 text-[#E05A2B] mx-auto mb-1.5" />
+              <div className={`py-5 text-center border border-dashed ${isDark ? 'border-[color:var(--wp-border)]' : 'border-[color:var(--wp-border)]'}`}>
+                <Database className="w-5 h-5 text-[color:var(--wp-accent)] mx-auto mb-1.5" />
                 <p className="text-xs font-mono-tabular font-semibold">Collecting data</p>
                 <p className={`text-[11px] mt-0.5 ${mutedTextClass}`}>
                   Supabase stories table is currently empty.
@@ -1002,19 +1002,19 @@ export const LivePulseSection: React.FC<LivePulseSectionProps> = ({
               </div>
             ) : (
               <div className="grid grid-cols-2 gap-2.5 font-mono-tabular">
-                <div className={`p-2.5 border ${isDark ? 'border-[#222631]' : 'border-[#DCD5C7]'}`}>
+                <div className={`p-2.5 border ${isDark ? 'border-[color:var(--wp-border)]' : 'border-[color:var(--wp-border)]'}`}>
                   <div className={`text-[11px] ${mutedTextClass}`}>Total Stories (24h)</div>
                   <div className="text-xl font-bold mt-0.5">{animTotalStories}</div>
                 </div>
-                <div className={`p-2.5 border ${isDark ? 'border-[#222631]' : 'border-[#DCD5C7]'}`}>
+                <div className={`p-2.5 border ${isDark ? 'border-[color:var(--wp-border)]' : 'border-[color:var(--wp-border)]'}`}>
                   <div className={`text-[11px] ${mutedTextClass}`}>Countries Active</div>
                   <div className="text-xl font-bold mt-0.5">{animCountriesCount}</div>
                 </div>
-                <div className={`p-2.5 border ${isDark ? 'border-[#222631]' : 'border-[#DCD5C7]'}`}>
+                <div className={`p-2.5 border ${isDark ? 'border-[color:var(--wp-border)]' : 'border-[color:var(--wp-border)]'}`}>
                   <div className={`text-[11px] ${mutedTextClass}`}>Importance 8+</div>
-                  <div className="text-xl font-bold text-[#E05A2B] mt-0.5">{animHighImpCount}</div>
+                  <div className="text-xl font-bold text-[color:var(--wp-accent)] mt-0.5">{animHighImpCount}</div>
                 </div>
-                <div className={`p-2.5 border ${isDark ? 'border-[#222631]' : 'border-[#DCD5C7]'}`}>
+                <div className={`p-2.5 border ${isDark ? 'border-[color:var(--wp-border)]' : 'border-[color:var(--wp-border)]'}`}>
                   <div className={`text-[11px] ${mutedTextClass}`}>Newest Update</div>
                   <div className="text-sm font-bold mt-1 truncate">
                     {newestSupabaseTimestamp
@@ -1031,10 +1031,10 @@ export const LivePulseSection: React.FC<LivePulseSectionProps> = ({
             className={`min-w-[285px] sm:min-w-[320px] md:min-w-0 snap-start border p-3.5 flex flex-col justify-between ${cardSurfaceClass}`}
           >
             <div className="flex items-center justify-between gap-2 mb-2">
-              <span className="text-[11px] font-mono-tabular uppercase tracking-wider text-[#E05A2B] font-semibold">
+              <span className="text-[11px] font-mono-tabular uppercase tracking-wider text-[color:var(--wp-accent)] font-semibold">
                 Map Legend · Topic &amp; Severity Scale
               </span>
-              <Layers className="w-3.5 h-3.5 text-[#E05A2B]" />
+              <Layers className="w-3.5 h-3.5 text-[color:var(--wp-accent)]" />
             </div>
 
             <div className="grid grid-cols-3 gap-x-2 gap-y-1.5 text-xs font-mono-tabular">
@@ -1043,7 +1043,7 @@ export const LivePulseSection: React.FC<LivePulseSectionProps> = ({
                   <span
                     aria-hidden="true"
                     className="w-2.5 h-2.5 rounded-full shrink-0"
-                    style={{ backgroundColor: TOPIC_COLORS[topic]?.hex || '#64748B' }}
+                    style={{ backgroundColor: TOPIC_COLORS[topic]?.hex || '#A3A3A3' }}
                   />
                   <span className="truncate">{topic}</span>
                 </div>
@@ -1052,21 +1052,21 @@ export const LivePulseSection: React.FC<LivePulseSectionProps> = ({
 
             <div
               className={`mt-3 pt-2.5 border-t flex items-center justify-between gap-2 text-[11px] font-mono-tabular ${
-                isDark ? 'border-[#222631]' : 'border-[#DCD5C7]'
+                isDark ? 'border-[color:var(--wp-border)]' : 'border-[color:var(--wp-border)]'
               }`}
             >
               <span className={mutedTextClass}>Dot Size = Importance:</span>
               <div className="flex items-center gap-3">
                 <span className="inline-flex items-center gap-1">
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#E05A2B] inline-block" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-[color:var(--wp-accent)] inline-block" />
                   <span>Sev 3</span>
                 </span>
                 <span className="inline-flex items-center gap-1">
-                  <span className="w-3.5 h-3.5 rounded-full bg-[#E05A2B] inline-block" />
+                  <span className="w-3.5 h-3.5 rounded-full bg-[color:var(--wp-accent)] inline-block" />
                   <span>Sev 6</span>
                 </span>
                 <span className="inline-flex items-center gap-1">
-                  <span className="w-5 h-5 rounded-full bg-[#E05A2B] inline-block" />
+                  <span className="w-5 h-5 rounded-full bg-[color:var(--wp-accent)] inline-block" />
                   <span>Sev 9+</span>
                 </span>
               </div>
@@ -1078,10 +1078,10 @@ export const LivePulseSection: React.FC<LivePulseSectionProps> = ({
             className={`min-w-[285px] sm:min-w-[320px] md:min-w-0 snap-start border p-3.5 flex flex-col justify-between ${cardSurfaceClass}`}
           >
             <div className="flex items-center justify-between gap-2 mb-2">
-              <span className="text-[11px] font-mono-tabular uppercase tracking-wider text-[#E05A2B] font-semibold">
+              <span className="text-[11px] font-mono-tabular uppercase tracking-wider text-[color:var(--wp-accent)] font-semibold">
                 Top 5 Hotspots (Tap to Zoom &amp; Filter)
               </span>
-              <Globe className="w-3.5 h-3.5 text-[#E05A2B]" />
+              <Globe className="w-3.5 h-3.5 text-[color:var(--wp-accent)]" />
             </div>
 
             {isLoading ? (
@@ -1091,7 +1091,7 @@ export const LivePulseSection: React.FC<LivePulseSectionProps> = ({
                 ))}
               </div>
             ) : top5Hotspots.length === 0 ? (
-              <div className={`py-4 text-center border border-dashed ${isDark ? 'border-[#222631]' : 'border-[#DCD5C7]'}`}>
+              <div className={`py-4 text-center border border-dashed ${isDark ? 'border-[color:var(--wp-border)]' : 'border-[color:var(--wp-border)]'}`}>
                 <p className="text-xs font-mono-tabular font-semibold">Collecting data</p>
                 <p className={`text-[11px] mt-0.5 ${mutedTextClass}`}>
                   Top country hotspots appear when Supabase stories arrive.
@@ -1111,17 +1111,17 @@ export const LivePulseSection: React.FC<LivePulseSectionProps> = ({
                       }
                       className={`min-h-[44px] px-3 py-1.5 border text-xs font-mono-tabular inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
                         isActive
-                          ? 'bg-[#E05A2B] border-[#E05A2B] text-white font-semibold'
+                          ? 'bg-[color:var(--wp-accent)] border-[color:var(--wp-accent)] text-white font-semibold'
                           : isDark
-                          ? 'bg-[#101217] border-[#222631] hover:border-[#F3F2EE]'
-                          : 'bg-[#FCFAF5] border-[#DCD5C7] hover:border-[#181615]'
+                          ? 'bg-[color:var(--wp-bg-secondary)] border-[color:var(--wp-border)] hover:border-[color:var(--wp-text-primary)]'
+                          : 'bg-[color:var(--wp-bg-primary)] border-[color:var(--wp-border)] hover:border-[color:var(--wp-text-primary)]'
                       }`}
                     >
                       <span>{getCountryFlag(item.code)}</span>
                       <span>{item.name}</span>
                       <span
                         className={`font-bold ${
-                          isActive ? 'text-white' : 'text-[#E05A2B]'
+                          isActive ? 'text-white' : 'text-[color:var(--wp-accent)]'
                         }`}
                       >
                         {item.count}
@@ -1139,7 +1139,7 @@ export const LivePulseSection: React.FC<LivePulseSectionProps> = ({
               className={`min-w-[285px] sm:min-w-[320px] md:min-w-0 snap-start border p-3.5 flex flex-col justify-between ${cardSurfaceClass}`}
             >
               <div className="flex items-center justify-between gap-2 mb-2">
-                <span className="text-[11px] font-mono-tabular uppercase tracking-wider text-[#E05A2B] font-semibold">
+                <span className="text-[11px] font-mono-tabular uppercase tracking-wider text-[color:var(--wp-accent)] font-semibold">
                   Sentiment Distribution (24h)
                 </span>
                 <span className={`text-[11px] font-mono-tabular ${mutedTextClass}`}>
@@ -1209,11 +1209,11 @@ export const LivePulseSection: React.FC<LivePulseSectionProps> = ({
               className={`min-w-[285px] sm:min-w-[320px] md:min-w-0 snap-start border p-3.5 flex flex-col justify-between ${cardSurfaceClass}`}
             >
               <div className="flex items-center justify-between gap-2 mb-2">
-                <span className="text-[11px] font-mono-tabular uppercase tracking-wider text-[#E05A2B] font-semibold">
+                <span className="text-[11px] font-mono-tabular uppercase tracking-wider text-[color:var(--wp-accent)] font-semibold">
                   24h Activity Wave (Stories / Hr)
                 </span>
                 {activityWaveData && (
-                  <span className="text-[11px] font-mono-tabular font-semibold text-[#E05A2B]">
+                  <span className="text-[11px] font-mono-tabular font-semibold text-[color:var(--wp-accent)]">
                     Peak: {activityWaveData.busiestHour.label} ({activityWaveData.busiestHour.count})
                   </span>
                 )}
@@ -1255,15 +1255,15 @@ export const LivePulseSection: React.FC<LivePulseSectionProps> = ({
                       >
                         <defs>
                           <linearGradient id="wpPulseWaveGrad" x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="0%" stopColor="#E05A2B" stopOpacity="0.45" />
-                            <stop offset="100%" stopColor="#E05A2B" stopOpacity="0.02" />
+                            <stop offset="0%" stopColor="#FF4D1A" stopOpacity="0.45" />
+                            <stop offset="100%" stopColor="#FF4D1A" stopOpacity="0.02" />
                           </linearGradient>
                         </defs>
                         <path d={areaPath} fill="url(#wpPulseWaveGrad)" />
                         <path
                           d={linePath}
                           fill="none"
-                          stroke="#E05A2B"
+                          stroke="#FF4D1A"
                           strokeWidth="2"
                           strokeLinecap="round"
                           strokeLinejoin="round"
@@ -1274,8 +1274,8 @@ export const LivePulseSection: React.FC<LivePulseSectionProps> = ({
                               cx={peakPt.x}
                               cy={peakPt.y}
                               r="4"
-                              fill="#E05A2B"
-                              stroke={isDark ? '#090A0D' : '#FCFAF5'}
+                              fill="#FF4D1A"
+                              stroke={isDark ? '#000000' : '#000000'}
                               strokeWidth="1.5"
                             />
                           </g>
@@ -1301,10 +1301,10 @@ export const LivePulseSection: React.FC<LivePulseSectionProps> = ({
               className={`min-w-[285px] sm:min-w-[320px] md:min-w-0 snap-start border p-3.5 flex flex-col justify-between ${cardSurfaceClass}`}
             >
               <div className="flex items-center justify-between gap-2 mb-2">
-                <span className="text-[11px] font-mono-tabular uppercase tracking-wider text-[#E05A2B] font-semibold">
+                <span className="text-[11px] font-mono-tabular uppercase tracking-wider text-[color:var(--wp-accent)] font-semibold">
                   Topic Mix
                 </span>
-                <PieChart className="w-3.5 h-3.5 text-[#E05A2B]" />
+                <PieChart className="w-3.5 h-3.5 text-[color:var(--wp-accent)]" />
               </div>
 
               {isLoading ? (
@@ -1376,10 +1376,10 @@ export const LivePulseSection: React.FC<LivePulseSectionProps> = ({
               className={`min-w-[285px] sm:min-w-[320px] md:min-w-0 snap-start border p-3.5 flex flex-col justify-between ${cardSurfaceClass}`}
             >
               <div className="flex items-center justify-between gap-2 mb-2">
-                <span className="text-[11px] font-mono-tabular uppercase tracking-wider text-[#E05A2B] font-semibold">
+                <span className="text-[11px] font-mono-tabular uppercase tracking-wider text-[color:var(--wp-accent)] font-semibold">
                   Rising Topics vs 7d Snapshot Avg
                 </span>
-                <TrendingUp className="w-3.5 h-3.5 text-[#E05A2B]" />
+                <TrendingUp className="w-3.5 h-3.5 text-[color:var(--wp-accent)]" />
               </div>
 
               {isLoading ? (
@@ -1403,10 +1403,10 @@ export const LivePulseSection: React.FC<LivePulseSectionProps> = ({
                           }
                           className={`min-h-[44px] px-2.5 py-1.5 border text-xs font-mono-tabular inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
                             isSelected
-                              ? 'bg-[#E05A2B] border-[#E05A2B] text-white font-semibold'
+                              ? 'bg-[color:var(--wp-accent)] border-[color:var(--wp-accent)] text-white font-semibold'
                               : isDark
-                              ? 'bg-[#101217] border-[#222631] hover:border-[#F3F2EE]'
-                              : 'bg-[#FCFAF5] border-[#DCD5C7] hover:border-[#181615]'
+                              ? 'bg-[color:var(--wp-bg-secondary)] border-[color:var(--wp-border)] hover:border-[color:var(--wp-text-primary)]'
+                              : 'bg-[color:var(--wp-bg-primary)] border-[color:var(--wp-border)] hover:border-[color:var(--wp-text-primary)]'
                           }`}
                         >
                           <span
@@ -1424,7 +1424,7 @@ export const LivePulseSection: React.FC<LivePulseSectionProps> = ({
                                 ? 'text-white'
                                 : isPositive
                                 ? 'text-emerald-500'
-                                : 'text-[#8C93A1]'
+                                : 'text-[color:var(--wp-text-muted)]'
                             }`}
                           >
                             {isPositive ? `+${item.spikePct}%` : `${item.spikePct}%`}
@@ -1444,7 +1444,7 @@ export const LivePulseSection: React.FC<LivePulseSectionProps> = ({
               className={`min-w-[285px] sm:min-w-[320px] md:min-w-0 snap-start border p-3.5 flex flex-col justify-between ${cardSurfaceClass}`}
             >
               <div className="flex items-center justify-between gap-2 mb-2">
-                <span className="text-[11px] font-mono-tabular uppercase tracking-wider text-[#E05A2B] font-semibold">
+                <span className="text-[11px] font-mono-tabular uppercase tracking-wider text-[color:var(--wp-accent)] font-semibold">
                   Snapshot Mini Markets (BTC · ETH · Gold)
                 </span>
                 <span className={`text-[10px] font-mono-tabular ${mutedTextClass}`}>
@@ -1469,7 +1469,7 @@ export const LivePulseSection: React.FC<LivePulseSectionProps> = ({
                         <div
                           key={m.symbol}
                           className={`p-2 border ${
-                            isDark ? 'border-[#222631]' : 'border-[#DCD5C7]'
+                            isDark ? 'border-[color:var(--wp-border)]' : 'border-[color:var(--wp-border)]'
                           }`}
                         >
                           <div className="flex items-center justify-between text-[11px]">
@@ -1507,10 +1507,10 @@ export const LivePulseSection: React.FC<LivePulseSectionProps> = ({
               className={`min-w-[285px] sm:min-w-[320px] md:min-w-0 snap-start border p-3.5 flex flex-col justify-between md:col-span-2 ${cardSurfaceClass}`}
             >
               <div className="flex items-center justify-between gap-2 mb-2">
-                <span className="text-[11px] font-mono-tabular uppercase tracking-wider text-[#E05A2B] font-semibold">
+                <span className="text-[11px] font-mono-tabular uppercase tracking-wider text-[color:var(--wp-accent)] font-semibold">
                   Most Mentioned Countries (Top 8 in Supabase)
                 </span>
-                <BarChart3 className="w-3.5 h-3.5 text-[#E05A2B]" />
+                <BarChart3 className="w-3.5 h-3.5 text-[color:var(--wp-accent)]" />
               </div>
 
               {isLoading ? (
@@ -1537,10 +1537,10 @@ export const LivePulseSection: React.FC<LivePulseSectionProps> = ({
                           }
                           className={`min-h-[44px] px-2.5 py-1.5 border text-left flex flex-col justify-center gap-1 transition-colors cursor-pointer ${
                             isSelected
-                              ? 'border-[#E05A2B] bg-[#E05A2B]/15'
+                              ? 'border-[color:var(--wp-accent)] bg-[color:var(--wp-accent)]/15'
                               : isDark
-                              ? 'border-[#222631] hover:border-[#F3F2EE]'
-                              : 'border-[#DCD5C7] hover:border-[#181615]'
+                              ? 'border-[color:var(--wp-border)] hover:border-[color:var(--wp-text-primary)]'
+                              : 'border-[color:var(--wp-border)] hover:border-[color:var(--wp-text-primary)]'
                           }`}
                         >
                           <div className="flex items-center justify-between text-xs font-mono-tabular">
@@ -1548,16 +1548,16 @@ export const LivePulseSection: React.FC<LivePulseSectionProps> = ({
                               <span>{getCountryFlag(c.code)}</span>
                               <span className="truncate">{c.name}</span>
                             </span>
-                            <span className="font-bold text-[#E05A2B]">{c.count}</span>
+                            <span className="font-bold text-[color:var(--wp-accent)]">{c.count}</span>
                           </div>
                           <div
                             className={`w-full h-1.5 overflow-hidden ${
-                              isDark ? 'bg-[#222631]' : 'bg-[#DCD5C7]'
+                              isDark ? 'bg-[color:var(--wp-border)]' : 'bg-[color:var(--wp-border)]'
                             }`}
                           >
                             <div
                               style={{ width: `${widthPct}%` }}
-                              className="h-full bg-[#E05A2B]"
+                              className="h-full bg-[color:var(--wp-accent)]"
                             />
                           </div>
                         </button>
@@ -1574,7 +1574,7 @@ export const LivePulseSection: React.FC<LivePulseSectionProps> = ({
             className={`min-w-[285px] sm:min-w-[320px] md:min-w-0 snap-start border p-3.5 flex flex-col justify-between md:col-span-2 ${cardSurfaceClass}`}
           >
             <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-              <span className="text-[11px] font-mono-tabular uppercase tracking-wider text-[#E05A2B] font-semibold">
+              <span className="text-[11px] font-mono-tabular uppercase tracking-wider text-[color:var(--wp-accent)] font-semibold">
                 Source Health Dots (Tap Source for Last Success Time)
               </span>
               {activeSourceHealth && (
@@ -1606,11 +1606,11 @@ export const LivePulseSection: React.FC<LivePulseSectionProps> = ({
                     className={`min-h-[44px] px-2.5 py-1.5 border text-xs font-mono-tabular inline-flex items-center gap-2 transition-colors cursor-pointer ${
                       isSelected
                         ? isDark
-                          ? 'border-[#F3F2EE] bg-[#101217] font-semibold'
-                          : 'border-[#181615] bg-[#FCFAF5] font-semibold'
+                          ? 'border-[color:var(--wp-text-primary)] bg-[color:var(--wp-bg-secondary)] font-semibold'
+                          : 'border-[color:var(--wp-text-primary)] bg-[color:var(--wp-bg-primary)] font-semibold'
                         : isDark
-                        ? 'border-[#222631] bg-[#101217]/60 text-[#8C93A1] hover:text-[#F3F2EE]'
-                        : 'border-[#DCD5C7] bg-[#FCFAF5]/70 text-[#666159] hover:text-[#181615]'
+                        ? 'border-[color:var(--wp-border)] bg-[color:var(--wp-bg-secondary)]/60 text-[color:var(--wp-text-muted)] hover:text-[color:var(--wp-text-primary)]'
+                        : 'border-[color:var(--wp-border)] bg-[color:var(--wp-bg-primary)]/70 text-[color:var(--wp-text-muted)] hover:text-[color:var(--wp-text-primary)]'
                     }`}
                   >
                     <span

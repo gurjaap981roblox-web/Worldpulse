@@ -92,21 +92,21 @@ export const StoryTimelineModal: React.FC<StoryTimelineModalProps> = ({
       <div
         className={`w-full max-w-3xl max-h-[88vh] flex flex-col border border-t-2 ${
           isDark
-            ? 'bg-[#101217] border-[#222631] border-t-[#E05A2B] text-[#F3F2EE]'
-            : 'bg-[#FCFAF5] border-[#DCD5C7] border-t-[#E05A2B] text-[#181615]'
+            ? 'bg-[color:var(--wp-bg-secondary)] border-[color:var(--wp-border)] border-t-[color:var(--wp-accent)] text-[color:var(--wp-text-primary)]'
+            : 'bg-[color:var(--wp-bg-primary)] border-[color:var(--wp-border)] border-t-[color:var(--wp-accent)] text-[color:var(--wp-text-primary)]'
         }`}
       >
         <div
           className={`px-5 py-4 border-b flex items-center justify-between gap-3 ${
-            isDark ? 'border-[#222631]' : 'border-[#DCD5C7]'
+            isDark ? 'border-[color:var(--wp-border)]' : 'border-[color:var(--wp-border)]'
           }`}
         >
           <div>
-            <div className="flex items-center gap-2 text-[11px] font-mono-tabular uppercase tracking-wider text-[#E05A2B] font-semibold">
+            <div className="flex items-center gap-2 text-[11px] font-mono-tabular uppercase tracking-wider text-[color:var(--wp-accent)] font-semibold">
               <Clock className="w-3.5 h-3.5" />
               <span>Multi-Day Event &amp; Cluster Timeline</span>
             </div>
-            <h2 id="timeline-modal-title" className="font-editorial text-lg sm:text-xl font-semibold mt-0.5">
+            <h2 id="timeline-modal-title" className="font-editorial text-xl sm:text-2xl font-black tracking-[-0.035em] mt-0.5">
               {story.headline}
             </h2>
           </div>
@@ -114,7 +114,7 @@ export const StoryTimelineModal: React.FC<StoryTimelineModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Close timeline modal"
-            className="p-2 border border-transparent hover:border-[#E05A2B] cursor-pointer"
+            className="p-2 border border-transparent hover:border-[color:var(--wp-accent)] cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -124,10 +124,10 @@ export const StoryTimelineModal: React.FC<StoryTimelineModalProps> = ({
           {/* 7-Day Snapshot Trajectory */}
           <div
             className={`p-4 border ${
-              isDark ? 'bg-[#090A0D] border-[#222631]' : 'bg-[#EFEAE0]/50 border-[#DCD5C7]'
+              isDark ? 'bg-[color:var(--wp-bg-primary)] border-[color:var(--wp-border)]' : 'bg-[color:var(--wp-bg-secondary)]/50 border-[color:var(--wp-border)]'
             }`}
           >
-            <p className="text-xs font-mono-tabular uppercase tracking-wider text-[#E05A2B] font-semibold mb-3">
+            <p className="text-xs font-mono-tabular uppercase tracking-wider text-[color:var(--wp-accent)] font-semibold mb-3">
               7-Day Historical Snapshot Volume ({getCountryFlag(story.country)} {story.countryName} · {story.topic})
             </p>
             <div className="grid grid-cols-7 gap-2 text-center font-mono-tabular text-xs">
@@ -135,11 +135,11 @@ export const StoryTimelineModal: React.FC<StoryTimelineModalProps> = ({
                 <div
                   key={`${d.dayKey}-${idx}`}
                   className={`p-2 border ${
-                    isDark ? 'border-[#222631] bg-[#101217]' : 'border-[#DCD5C7] bg-[#FCFAF5]'
+                    isDark ? 'border-[color:var(--wp-border)] bg-[color:var(--wp-bg-secondary)]' : 'border-[color:var(--wp-border)] bg-[color:var(--wp-bg-primary)]'
                   }`}
                 >
                   <div className="text-[10px] opacity-70">{d.dayKey.slice(5)}</div>
-                  <div className="text-sm font-bold text-[#E05A2B] mt-1">{d.topicCount}</div>
+                  <div className="text-sm font-bold text-[color:var(--wp-accent)] mt-1">{d.topicCount}</div>
                   <div className="text-[10px] opacity-70">{story.topic}</div>
                 </div>
               ))}
@@ -148,11 +148,11 @@ export const StoryTimelineModal: React.FC<StoryTimelineModalProps> = ({
 
           {/* Chronological Dispatches */}
           <div className="space-y-3">
-            <h3 className="text-xs font-mono-tabular uppercase tracking-wider font-semibold text-[#8C93A1]">
+            <h3 className="text-xs font-mono-tabular uppercase tracking-wider font-semibold text-[color:var(--wp-text-muted)]">
               Chronological Dispatches in Cluster ({relatedTimeline.length})
             </h3>
             <ol
-              className={`relative border-l-2 border-[#E05A2B]/60 ml-3 pl-5 space-y-4`}
+              className={`relative border-l-2 border-[color:var(--wp-accent)]/60 ml-3 pl-5 space-y-4`}
             >
               {relatedTimeline.map((item) => {
                 const isAnchor = item.id === story.id;
@@ -161,18 +161,18 @@ export const StoryTimelineModal: React.FC<StoryTimelineModalProps> = ({
                     key={item.id}
                     className={`p-3.5 border relative ${
                       isAnchor
-                        ? 'border-[#E05A2B] bg-[#E05A2B]/10'
+                        ? 'border-[color:var(--wp-accent)] bg-[color:var(--wp-accent)]/10'
                         : isDark
-                        ? 'border-[#222631] bg-[#090A0D]'
-                        : 'border-[#DCD5C7] bg-[#EFEAE0]/30'
+                        ? 'border-[color:var(--wp-border)] bg-[color:var(--wp-bg-primary)]'
+                        : 'border-[color:var(--wp-border)] bg-[color:var(--wp-bg-secondary)]/30'
                     }`}
                   >
-                    <span className="w-3 h-3 rounded-full bg-[#E05A2B] absolute -left-[27px] top-4" />
-                    <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono-tabular text-[#8C93A1]">
+                    <span className="w-3 h-3 rounded-full bg-[color:var(--wp-accent)] absolute -left-[27px] top-4" />
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono-tabular text-[color:var(--wp-text-muted)]">
                       <span>
                         {new Date(item.time).toISOString().slice(0, 10)} · {formatTimeInTz(item.time, settings.timezone)} ({formatRelativeTime(item.time)})
                       </span>
-                      <span className="text-[#E05A2B] font-semibold">
+                      <span className="text-[color:var(--wp-accent)] font-semibold">
                         Severity {item.importance.toFixed(1)}/10 · {Math.round(item.confidence * 100)}% conf
                       </span>
                     </div>
@@ -182,7 +182,7 @@ export const StoryTimelineModal: React.FC<StoryTimelineModalProps> = ({
                         onSelectStory(item);
                         onClose();
                       }}
-                      className="text-left font-editorial text-base font-semibold mt-1 hover:text-[#E05A2B] cursor-pointer block"
+                      className="text-left font-editorial text-base font-semibold mt-1 hover:text-[color:var(--wp-accent)] cursor-pointer block"
                     >
                       {item.headline}
                     </button>
@@ -196,7 +196,7 @@ export const StoryTimelineModal: React.FC<StoryTimelineModalProps> = ({
                           href={src.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 text-[#E05A2B] hover:underline"
+                          className="inline-flex items-center gap-1 text-[color:var(--wp-accent)] hover:underline"
                         >
                           <span>{src.name}</span>
                           <ExternalLink className="w-3 h-3" />
@@ -300,21 +300,21 @@ export const CompareCountriesModal: React.FC<CompareCountriesModalProps> = ({
       <div
         className={`w-full max-w-5xl max-h-[90vh] flex flex-col border border-t-2 ${
           isDark
-            ? 'bg-[#101217] border-[#222631] border-t-[#E05A2B] text-[#F3F2EE]'
-            : 'bg-[#FCFAF5] border-[#DCD5C7] border-t-[#E05A2B] text-[#181615]'
+            ? 'bg-[color:var(--wp-bg-secondary)] border-[color:var(--wp-border)] border-t-[color:var(--wp-accent)] text-[color:var(--wp-text-primary)]'
+            : 'bg-[color:var(--wp-bg-primary)] border-[color:var(--wp-border)] border-t-[color:var(--wp-accent)] text-[color:var(--wp-text-primary)]'
         }`}
       >
         <div
           className={`px-5 py-4 border-b flex items-center justify-between gap-3 ${
-            isDark ? 'border-[#222631]' : 'border-[#DCD5C7]'
+            isDark ? 'border-[color:var(--wp-border)]' : 'border-[color:var(--wp-border)]'
           }`}
         >
           <div>
-            <div className="flex items-center gap-2 text-[11px] font-mono-tabular uppercase tracking-wider text-[#E05A2B] font-semibold">
+            <div className="flex items-center gap-2 text-[11px] font-mono-tabular uppercase tracking-wider text-[color:var(--wp-accent)] font-semibold">
               <Scale className="w-3.5 h-3.5" />
               <span>Bilateral Sovereign Intelligence Comparison</span>
             </div>
-            <h2 id="compare-countries-title" className="font-editorial text-xl font-semibold mt-0.5">
+            <h2 id="compare-countries-title" className="font-editorial text-xl sm:text-2xl font-black tracking-[-0.035em] mt-0.5">
               Compare Two Countries Side by Side
             </h2>
           </div>
@@ -322,7 +322,7 @@ export const CompareCountriesModal: React.FC<CompareCountriesModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Close country comparison"
-            className="p-2 border border-transparent hover:border-[#E05A2B] cursor-pointer"
+            className="p-2 border border-transparent hover:border-[color:var(--wp-accent)] cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -332,7 +332,7 @@ export const CompareCountriesModal: React.FC<CompareCountriesModalProps> = ({
           {/* Selectors */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-mono-tabular uppercase tracking-wider text-[#E05A2B] mb-1">
+              <label className="block text-xs font-mono-tabular uppercase tracking-wider text-[color:var(--wp-accent)] mb-1">
                 Country A
               </label>
               <select
@@ -340,8 +340,8 @@ export const CompareCountriesModal: React.FC<CompareCountriesModalProps> = ({
                 onChange={(e) => setCountryA(e.target.value)}
                 className={`w-full min-h-[42px] px-3 py-2 border text-sm font-mono-tabular ${
                   isDark
-                    ? 'bg-[#090A0D] border-[#222631] text-[#F3F2EE]'
-                    : 'bg-[#FCFAF5] border-[#DCD5C7] text-[#181615]'
+                    ? 'bg-[color:var(--wp-bg-primary)] border-[color:var(--wp-border)] text-[color:var(--wp-text-primary)]'
+                    : 'bg-[color:var(--wp-bg-primary)] border-[color:var(--wp-border)] text-[color:var(--wp-text-primary)]'
                 }`}
               >
                 {countryOptions.map((c) => (
@@ -353,7 +353,7 @@ export const CompareCountriesModal: React.FC<CompareCountriesModalProps> = ({
             </div>
 
             <div>
-              <label className="block text-xs font-mono-tabular uppercase tracking-wider text-[#E05A2B] mb-1">
+              <label className="block text-xs font-mono-tabular uppercase tracking-wider text-[color:var(--wp-accent)] mb-1">
                 Country B
               </label>
               <select
@@ -361,8 +361,8 @@ export const CompareCountriesModal: React.FC<CompareCountriesModalProps> = ({
                 onChange={(e) => setCountryB(e.target.value)}
                 className={`w-full min-h-[42px] px-3 py-2 border text-sm font-mono-tabular ${
                   isDark
-                    ? 'bg-[#090A0D] border-[#222631] text-[#F3F2EE]'
-                    : 'bg-[#FCFAF5] border-[#DCD5C7] text-[#181615]'
+                    ? 'bg-[color:var(--wp-bg-primary)] border-[color:var(--wp-border)] text-[color:var(--wp-text-primary)]'
+                    : 'bg-[color:var(--wp-bg-primary)] border-[color:var(--wp-border)] text-[color:var(--wp-text-primary)]'
                 }`}
               >
                 {countryOptions.map((c) => (
@@ -380,42 +380,42 @@ export const CompareCountriesModal: React.FC<CompareCountriesModalProps> = ({
               <div
                 key={`${st.meta.code}-${idx}`}
                 className={`p-4 border space-y-4 ${
-                  isDark ? 'bg-[#090A0D] border-[#222631]' : 'bg-[#EFEAE0]/40 border-[#DCD5C7]'
+                  isDark ? 'bg-[color:var(--wp-bg-primary)] border-[color:var(--wp-border)]' : 'bg-[color:var(--wp-bg-secondary)]/40 border-[color:var(--wp-border)]'
                 }`}
               >
-                <div className="flex items-center justify-between border-b pb-3 border-[#222631]/60">
+                <div className="flex items-center justify-between border-b pb-3 border-[color:var(--wp-border)]/60">
                   <div className="flex items-center gap-2.5">
                     <span className="text-2xl">{getCountryFlag(st.meta.code)}</span>
                     <div>
                       <h3 className="font-editorial text-lg font-bold">
                         {st.meta.name} ({st.meta.code})
                       </h3>
-                      <span className="text-xs font-mono-tabular text-[#8C93A1]">
+                      <span className="text-xs font-mono-tabular text-[color:var(--wp-text-muted)]">
                         Region: {st.meta.region}
                       </span>
                     </div>
                   </div>
-                  <span className="px-2.5 py-1 bg-[#E05A2B]/15 text-[#E05A2B] border border-[#E05A2B]/40 text-xs font-mono-tabular font-semibold">
+                  <span className="px-2.5 py-1 bg-[color:var(--wp-accent)]/15 text-[color:var(--wp-accent)] border border-[color:var(--wp-accent)]/40 text-xs font-mono-tabular font-semibold">
                     {st.cStories.length} Dispatches
                   </span>
                 </div>
 
                 {/* Key Metrics Grid */}
                 <div className="grid grid-cols-3 gap-2 font-mono-tabular text-xs">
-                  <div className={`p-2.5 border ${isDark ? 'border-[#222631]' : 'border-[#DCD5C7]'}`}>
-                    <div className="text-[10px] text-[#8C93A1] uppercase">Peak Severity</div>
-                    <div className="text-base font-bold text-[#E05A2B] mt-0.5">
+                  <div className={`p-2.5 border ${isDark ? 'border-[color:var(--wp-border)]' : 'border-[color:var(--wp-border)]'}`}>
+                    <div className="text-[10px] text-[color:var(--wp-text-muted)] uppercase">Peak Severity</div>
+                    <div className="text-base font-bold text-[color:var(--wp-accent)] mt-0.5">
                       {st.maxSev > 0 ? `${st.maxSev.toFixed(1)}/10` : 'No data'}
                     </div>
                   </div>
-                  <div className={`p-2.5 border ${isDark ? 'border-[#222631]' : 'border-[#DCD5C7]'}`}>
-                    <div className="text-[10px] text-[#8C93A1] uppercase">Avg Severity</div>
+                  <div className={`p-2.5 border ${isDark ? 'border-[color:var(--wp-border)]' : 'border-[color:var(--wp-border)]'}`}>
+                    <div className="text-[10px] text-[color:var(--wp-text-muted)] uppercase">Avg Severity</div>
                     <div className="text-base font-bold mt-0.5">
                       {st.avgSev > 0 ? st.avgSev.toFixed(1) : 'No data'}
                     </div>
                   </div>
-                  <div className={`p-2.5 border ${isDark ? 'border-[#222631]' : 'border-[#DCD5C7]'}`}>
-                    <div className="text-[10px] text-[#8C93A1] uppercase">Sentiment</div>
+                  <div className={`p-2.5 border ${isDark ? 'border-[color:var(--wp-border)]' : 'border-[color:var(--wp-border)]'}`}>
+                    <div className="text-[10px] text-[color:var(--wp-text-muted)] uppercase">Sentiment</div>
                     <div
                       className={`text-base font-bold mt-0.5 ${
                         st.avgSent < -0.2
@@ -432,24 +432,24 @@ export const CompareCountriesModal: React.FC<CompareCountriesModalProps> = ({
 
                 {/* Macro & FX Row */}
                 <div className="grid grid-cols-3 gap-2 font-mono-tabular text-xs">
-                  <div className={`p-2.5 border ${isDark ? 'border-[#222631]' : 'border-[#DCD5C7]'}`}>
-                    <div className="text-[10px] text-[#8C93A1] uppercase">GDP Growth</div>
+                  <div className={`p-2.5 border ${isDark ? 'border-[color:var(--wp-border)]' : 'border-[color:var(--wp-border)]'}`}>
+                    <div className="text-[10px] text-[color:var(--wp-text-muted)] uppercase">GDP Growth</div>
                     <div className="text-sm font-semibold mt-0.5">
                       {st.macro?.gdpGrowthPct !== null && st.macro?.gdpGrowthPct !== undefined
                         ? `${st.macro.gdpGrowthPct.toFixed(1)}%`
                         : 'No data'}
                     </div>
                   </div>
-                  <div className={`p-2.5 border ${isDark ? 'border-[#222631]' : 'border-[#DCD5C7]'}`}>
-                    <div className="text-[10px] text-[#8C93A1] uppercase">CPI Inflation</div>
+                  <div className={`p-2.5 border ${isDark ? 'border-[color:var(--wp-border)]' : 'border-[color:var(--wp-border)]'}`}>
+                    <div className="text-[10px] text-[color:var(--wp-text-muted)] uppercase">CPI Inflation</div>
                     <div className="text-sm font-semibold mt-0.5">
                       {st.macro?.cpiInflationPct !== null && st.macro?.cpiInflationPct !== undefined
                         ? `${st.macro.cpiInflationPct.toFixed(1)}%`
                         : 'No data'}
                     </div>
                   </div>
-                  <div className={`p-2.5 border ${isDark ? 'border-[#222631]' : 'border-[#DCD5C7]'}`}>
-                    <div className="text-[10px] text-[#8C93A1] uppercase">FX vs USD</div>
+                  <div className={`p-2.5 border ${isDark ? 'border-[color:var(--wp-border)]' : 'border-[color:var(--wp-border)]'}`}>
+                    <div className="text-[10px] text-[color:var(--wp-text-muted)] uppercase">FX vs USD</div>
                     <div className="text-sm font-semibold mt-0.5">
                       {st.fx ? `${st.fx.rate.toFixed(2)} (${st.fx.change1dPct >= 0 ? '+' : ''}${st.fx.change1dPct.toFixed(2)}%)` : st.meta.code === 'US' ? '1.00 (Base)' : 'No data'}
                     </div>
@@ -458,7 +458,7 @@ export const CompareCountriesModal: React.FC<CompareCountriesModalProps> = ({
 
                 {/* Active Topics */}
                 <div>
-                  <div className="text-[11px] font-mono-tabular uppercase text-[#8C93A1] mb-1.5">
+                  <div className="text-[11px] font-mono-tabular uppercase text-[color:var(--wp-text-muted)] mb-1.5">
                     Active Topics
                   </div>
                   {st.topics.length > 0 ? (
@@ -466,25 +466,25 @@ export const CompareCountriesModal: React.FC<CompareCountriesModalProps> = ({
                       {st.topics.map((t) => (
                         <span
                           key={t}
-                          className="px-2 py-0.5 text-xs font-mono-tabular border border-[#222631]"
-                          style={{ color: TOPIC_COLORS[t]?.hex || '#E05A2B' }}
+                          className="px-2 py-0.5 text-xs font-mono-tabular border border-[color:var(--wp-border)]"
+                          style={{ color: TOPIC_COLORS[t]?.hex || '#FF4D1A' }}
                         >
                           {t}
                         </span>
                       ))}
                     </div>
                   ) : (
-                    <span className="text-xs font-mono-tabular text-[#8C93A1]">No data</span>
+                    <span className="text-xs font-mono-tabular text-[color:var(--wp-text-muted)]">No data</span>
                   )}
                 </div>
 
                 {/* Top Dispatches for this Country */}
                 <div className="space-y-2">
-                  <div className="text-[11px] font-mono-tabular uppercase text-[#8C93A1]">
+                  <div className="text-[11px] font-mono-tabular uppercase text-[color:var(--wp-text-muted)]">
                     Top Monitored Dispatches
                   </div>
                   {st.cStories.length === 0 ? (
-                    <p className="text-xs font-mono-tabular text-[#8C93A1]">
+                    <p className="text-xs font-mono-tabular text-[color:var(--wp-text-muted)]">
                       No active stories in current window.
                     </p>
                   ) : (
@@ -492,11 +492,11 @@ export const CompareCountriesModal: React.FC<CompareCountriesModalProps> = ({
                       <div
                         key={s.id}
                         className={`p-2.5 border text-xs space-y-1 ${
-                          isDark ? 'border-[#222631] bg-[#101217]' : 'border-[#DCD5C7] bg-[#FCFAF5]'
+                          isDark ? 'border-[color:var(--wp-border)] bg-[color:var(--wp-bg-secondary)]' : 'border-[color:var(--wp-border)] bg-[color:var(--wp-bg-primary)]'
                         }`}
                       >
-                        <div className="flex items-center justify-between font-mono-tabular text-[10px] text-[#8C93A1]">
-                          <span className="text-[#E05A2B] font-semibold">
+                        <div className="flex items-center justify-between font-mono-tabular text-[10px] text-[color:var(--wp-text-muted)]">
+                          <span className="text-[color:var(--wp-accent)] font-semibold">
                             {s.topic} · Sev {s.importance.toFixed(1)}
                           </span>
                           <span>{formatRelativeTime(s.time)}</span>
@@ -507,7 +507,7 @@ export const CompareCountriesModal: React.FC<CompareCountriesModalProps> = ({
                             onSelectStory(s);
                             onClose();
                           }}
-                          className="text-left font-semibold hover:text-[#E05A2B] block cursor-pointer"
+                          className="text-left font-semibold hover:text-[color:var(--wp-accent)] block cursor-pointer"
                         >
                           {s.headline}
                         </button>
@@ -516,7 +516,7 @@ export const CompareCountriesModal: React.FC<CompareCountriesModalProps> = ({
                             href={s.sources[0].url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 text-[10px] font-mono-tabular text-[#E05A2B] hover:underline"
+                            className="inline-flex items-center gap-1 text-[10px] font-mono-tabular text-[color:var(--wp-accent)] hover:underline"
                           >
                             <span>{s.sources[0].name}</span>
                             <ExternalLink className="w-2.5 h-2.5" />
@@ -564,36 +564,36 @@ export const ShareImageCardModal: React.FC<ShareImageCardModalProps> = ({
     canvas.height = height;
 
     // Background
-    ctx.fillStyle = '#090A0D';
+    ctx.fillStyle = '#000000';
     ctx.fillRect(0, 0, width, height);
 
     // Top Vermilion Editorial Rule
-    ctx.fillStyle = '#E05A2B';
+    ctx.fillStyle = '#FF4D1A';
     ctx.fillRect(0, 0, width, 10);
 
     // Inner Border Frame
-    ctx.strokeStyle = '#222631';
+    ctx.strokeStyle = '#262626';
     ctx.lineWidth = 2;
     ctx.strokeRect(36, 36, width - 72, height - 72);
 
     // Masthead
-    ctx.fillStyle = '#E05A2B';
+    ctx.fillStyle = '#FF4D1A';
     ctx.font = 'bold 22px monospace';
     ctx.fillText('WORLDPULSE · GLOBAL SITUATION DISPATCH', 72, 92);
 
-    ctx.fillStyle = '#8C93A1';
+    ctx.fillStyle = '#A3A3A3';
     ctx.font = '20px monospace';
     const dateStr = new Date(story.time).toUTCString();
     ctx.fillText(dateStr, width - 72 - ctx.measureText(dateStr).width, 92);
 
     // Country + Topic + Severity Badge Row
-    ctx.fillStyle = '#F3F2EE';
+    ctx.fillStyle = '#FFFFFF';
     ctx.font = 'bold 26px monospace';
     const metaLine = `${story.countryName.toUpperCase()} (${story.country})  |  TOPIC: ${story.topic.toUpperCase()}  |  SEVERITY: ${story.importance.toFixed(1)}/10  |  CONFIDENCE: ${Math.round(story.confidence * 100)}%`;
     ctx.fillText(metaLine, 72, 152);
 
     // Divider line
-    ctx.fillStyle = '#222631';
+    ctx.fillStyle = '#262626';
     ctx.fillRect(72, 174, width - 144, 2);
 
     // Wrap Headline
@@ -629,24 +629,24 @@ export const ShareImageCardModal: React.FC<ShareImageCardModalProps> = ({
       return currentY + lineHeight;
     };
 
-    ctx.fillStyle = '#F3F2EE';
+    ctx.fillStyle = '#FFFFFF';
     ctx.font = 'bold 42px Georgia, serif';
     const nextY = wrapText(story.headline, 72, 238, width - 144, 52, 3);
 
     // Wrap Summary
-    ctx.fillStyle = '#B8BFC9';
+    ctx.fillStyle = '#D4D4D4';
     ctx.font = '26px sans-serif';
     wrapText(story.summary, 72, nextY + 20, width - 144, 38, 3);
 
     // Bottom Source Attribution Box
-    ctx.fillStyle = '#101217';
+    ctx.fillStyle = '#0D0D0D';
     ctx.fillRect(72, height - 135, width - 144, 72);
-    ctx.strokeStyle = '#E05A2B';
+    ctx.strokeStyle = '#FF4D1A';
     ctx.lineWidth = 2;
     ctx.strokeRect(72, height - 135, width - 144, 72);
 
     const primarySource = story.sources[0];
-    ctx.fillStyle = '#E05A2B';
+    ctx.fillStyle = '#FF4D1A';
     ctx.font = 'bold 20px monospace';
     ctx.fillText(
       `VERIFIED SOURCE: ${primarySource?.name || 'WorldPulse Wire'}`,
@@ -654,7 +654,7 @@ export const ShareImageCardModal: React.FC<ShareImageCardModalProps> = ({
       height - 103
     );
 
-    ctx.fillStyle = '#F3F2EE';
+    ctx.fillStyle = '#FFFFFF';
     ctx.font = '18px monospace';
     const srcUrl = primarySource?.url || window.location.origin;
     ctx.fillText(
@@ -718,17 +718,17 @@ export const ShareImageCardModal: React.FC<ShareImageCardModalProps> = ({
       <div
         className={`w-full max-w-3xl border border-t-2 ${
           isDark
-            ? 'bg-[#101217] border-[#222631] border-t-[#E05A2B] text-[#F3F2EE]'
-            : 'bg-[#FCFAF5] border-[#DCD5C7] border-t-[#E05A2B] text-[#181615]'
+            ? 'bg-[color:var(--wp-bg-secondary)] border-[color:var(--wp-border)] border-t-[color:var(--wp-accent)] text-[color:var(--wp-text-primary)]'
+            : 'bg-[color:var(--wp-bg-primary)] border-[color:var(--wp-border)] border-t-[color:var(--wp-accent)] text-[color:var(--wp-text-primary)]'
         }`}
       >
         <div
           className={`px-5 py-4 border-b flex items-center justify-between gap-3 ${
-            isDark ? 'border-[#222631]' : 'border-[#DCD5C7]'
+            isDark ? 'border-[color:var(--wp-border)]' : 'border-[color:var(--wp-border)]'
           }`}
         >
           <div>
-            <span className="text-[11px] font-mono-tabular uppercase tracking-wider text-[#E05A2B] font-semibold">
+            <span className="text-[11px] font-mono-tabular uppercase tracking-wider text-[color:var(--wp-accent)] font-semibold">
               Verified Social &amp; Press Dispatch Card
             </span>
             <h2 id="share-card-title" className="font-editorial text-lg font-semibold">
@@ -739,14 +739,14 @@ export const ShareImageCardModal: React.FC<ShareImageCardModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Close share card modal"
-            className="p-2 border border-transparent hover:border-[#E05A2B] cursor-pointer"
+            className="p-2 border border-transparent hover:border-[color:var(--wp-accent)] cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         <div className="p-5 space-y-4">
-          <div className="border border-[#222631] overflow-hidden bg-[#090A0D]">
+          <div className="border border-[color:var(--wp-border)] overflow-hidden bg-[color:var(--wp-bg-primary)]">
             <canvas
               ref={canvasRef}
               className="w-full h-auto block"
@@ -759,7 +759,7 @@ export const ShareImageCardModal: React.FC<ShareImageCardModalProps> = ({
               <button
                 type="button"
                 onClick={handleDownloadCard}
-                className="min-h-[42px] px-4 py-2 bg-[#E05A2B] hover:bg-[#c94b20] text-white text-xs font-mono-tabular uppercase tracking-wider font-semibold inline-flex items-center gap-2 cursor-pointer"
+                className="min-h-[42px] px-4 py-2 bg-[color:var(--wp-accent)] hover:bg-[color:var(--wp-accent-deep)] text-white text-xs font-mono-tabular uppercase tracking-wider font-semibold inline-flex items-center gap-2 cursor-pointer"
               >
                 <Download className="w-4 h-4" />
                 <span>Download PNG Card</span>
@@ -770,11 +770,11 @@ export const ShareImageCardModal: React.FC<ShareImageCardModalProps> = ({
                 onClick={handleNativeShare}
                 className={`min-h-[42px] px-4 py-2 border text-xs font-mono-tabular uppercase tracking-wider font-semibold inline-flex items-center gap-2 cursor-pointer ${
                   isDark
-                    ? 'border-[#222631] bg-[#090A0D] hover:border-[#F3F2EE]'
-                    : 'border-[#DCD5C7] bg-[#EFEAE0] hover:border-[#181615]'
+                    ? 'border-[color:var(--wp-border)] bg-[color:var(--wp-bg-primary)] hover:border-[color:var(--wp-text-primary)]'
+                    : 'border-[color:var(--wp-border)] bg-[color:var(--wp-bg-secondary)] hover:border-[color:var(--wp-text-primary)]'
                 }`}
               >
-                <Share2 className="w-4 h-4 text-[#E05A2B]" />
+                <Share2 className="w-4 h-4 text-[color:var(--wp-accent)]" />
                 <span>Share Image &amp; Source</span>
               </button>
 
@@ -783,8 +783,8 @@ export const ShareImageCardModal: React.FC<ShareImageCardModalProps> = ({
                 onClick={handleCopyDeepLink}
                 className={`min-h-[42px] px-4 py-2 border text-xs font-mono-tabular inline-flex items-center gap-2 cursor-pointer ${
                   isDark
-                    ? 'border-[#222631] bg-[#090A0D] hover:border-[#F3F2EE]'
-                    : 'border-[#DCD5C7] bg-[#EFEAE0] hover:border-[#181615]'
+                    ? 'border-[color:var(--wp-border)] bg-[color:var(--wp-bg-primary)] hover:border-[color:var(--wp-text-primary)]'
+                    : 'border-[color:var(--wp-border)] bg-[color:var(--wp-bg-secondary)] hover:border-[color:var(--wp-text-primary)]'
                 }`}
               >
                 {copiedLink ? <Check className="w-4 h-4 text-emerald-500" /> : <Copy className="w-4 h-4" />}
@@ -796,7 +796,7 @@ export const ShareImageCardModal: React.FC<ShareImageCardModalProps> = ({
               href={primarySourceUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-xs font-mono-tabular text-[#E05A2B] hover:underline inline-flex items-center gap-1"
+              className="text-xs font-mono-tabular text-[color:var(--wp-accent)] hover:underline inline-flex items-center gap-1"
             >
               <span>Open Source Link</span>
               <ExternalLink className="w-3.5 h-3.5" />
@@ -887,21 +887,21 @@ export const AskTheWorldModal: React.FC<AskTheWorldModalProps> = ({
       <div
         className={`w-full max-w-2xl h-[80vh] flex flex-col border border-t-2 ${
           isDark
-            ? 'bg-[#101217] border-[#222631] border-t-[#E05A2B] text-[#F3F2EE]'
-            : 'bg-[#FCFAF5] border-[#DCD5C7] border-t-[#E05A2B] text-[#181615]'
+            ? 'bg-[color:var(--wp-bg-secondary)] border-[color:var(--wp-border)] border-t-[color:var(--wp-accent)] text-[color:var(--wp-text-primary)]'
+            : 'bg-[color:var(--wp-bg-primary)] border-[color:var(--wp-border)] border-t-[color:var(--wp-accent)] text-[color:var(--wp-text-primary)]'
         }`}
       >
         <div
           className={`px-5 py-4 border-b flex items-center justify-between gap-3 ${
-            isDark ? 'border-[#222631]' : 'border-[#DCD5C7]'
+            isDark ? 'border-[color:var(--wp-border)]' : 'border-[color:var(--wp-border)]'
           }`}
         >
           <div>
-            <div className="flex items-center gap-2 text-[11px] font-mono-tabular uppercase tracking-wider text-[#E05A2B] font-semibold">
+            <div className="flex items-center gap-2 text-[11px] font-mono-tabular uppercase tracking-wider text-[color:var(--wp-accent)] font-semibold">
               <MessageSquare className="w-3.5 h-3.5" />
               <span>Strict Source-Grounded Intelligence Query ({stories.length} Stories Indexed)</span>
             </div>
-            <h2 id="ask-world-title" className="font-editorial text-xl font-semibold mt-0.5">
+            <h2 id="ask-world-title" className="font-editorial text-xl sm:text-2xl font-black tracking-[-0.035em] mt-0.5">
               Ask the World
             </h2>
           </div>
@@ -909,7 +909,7 @@ export const AskTheWorldModal: React.FC<AskTheWorldModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Close Ask the World modal"
-            className="p-2 border border-transparent hover:border-[#E05A2B] cursor-pointer"
+            className="p-2 border border-transparent hover:border-[color:var(--wp-accent)] cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -922,13 +922,13 @@ export const AskTheWorldModal: React.FC<AskTheWorldModalProps> = ({
               key={msg.id}
               className={`p-4 border ${
                 msg.role === 'user'
-                  ? 'ml-8 border-[#E05A2B]/60 bg-[#E05A2B]/10'
+                  ? 'ml-8 border-[color:var(--wp-accent)]/60 bg-[color:var(--wp-accent)]/10'
                   : isDark
-                  ? 'mr-4 border-[#222631] bg-[#090A0D]'
-                  : 'mr-4 border-[#DCD5C7] bg-[#EFEAE0]/50'
+                  ? 'mr-4 border-[color:var(--wp-border)] bg-[color:var(--wp-bg-primary)]'
+                  : 'mr-4 border-[color:var(--wp-border)] bg-[color:var(--wp-bg-secondary)]/50'
               }`}
             >
-              <div className="flex items-center justify-between text-[10px] font-mono-tabular uppercase tracking-wider text-[#8C93A1] mb-1.5">
+              <div className="flex items-center justify-between text-[10px] font-mono-tabular uppercase tracking-wider text-[color:var(--wp-text-muted)] mb-1.5">
                 <span>{msg.role === 'user' ? 'Your Query' : 'WorldPulse Grounded Analyst'}</span>
                 {msg.notEnoughData && (
                   <span className="text-amber-500 font-semibold">NOT ENOUGH DATA</span>
@@ -938,8 +938,8 @@ export const AskTheWorldModal: React.FC<AskTheWorldModalProps> = ({
 
               {/* Citations */}
               {msg.citations && msg.citations.length > 0 && (
-                <div className="mt-3 pt-2.5 border-t border-[#222631] space-y-1.5">
-                  <div className="text-[10px] font-mono-tabular uppercase text-[#E05A2B] font-semibold">
+                <div className="mt-3 pt-2.5 border-t border-[color:var(--wp-border)] space-y-1.5">
+                  <div className="text-[10px] font-mono-tabular uppercase text-[color:var(--wp-accent)] font-semibold">
                     Verified Source Citations:
                   </div>
                   {msg.citations.map((cit, idx) => (
@@ -956,7 +956,7 @@ export const AskTheWorldModal: React.FC<AskTheWorldModalProps> = ({
                             onClose();
                           }
                         }}
-                        className="text-left truncate hover:text-[#E05A2B] cursor-pointer"
+                        className="text-left truncate hover:text-[color:var(--wp-accent)] cursor-pointer"
                       >
                         • [{cit.country}] {cit.headline}
                       </button>
@@ -964,7 +964,7 @@ export const AskTheWorldModal: React.FC<AskTheWorldModalProps> = ({
                         href={cit.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-[#E05A2B] hover:underline shrink-0"
+                        className="inline-flex items-center gap-1 text-[color:var(--wp-accent)] hover:underline shrink-0"
                       >
                         <span>{cit.sourceName}</span>
                         <ExternalLink className="w-3 h-3" />
@@ -986,7 +986,7 @@ export const AskTheWorldModal: React.FC<AskTheWorldModalProps> = ({
 
           {/* 6 Example Questions as Clickable Chips */}
           <div className="pt-2 space-y-2">
-            <div className="text-[11px] font-mono-tabular uppercase tracking-wider text-[#38BDF8] font-semibold">
+            <div className="text-[11px] font-mono-tabular uppercase tracking-wider text-[color:var(--wp-accent)] font-semibold">
               Example Questions (Tap to Ask):
             </div>
             <div className="flex flex-wrap gap-2">
@@ -996,7 +996,7 @@ export const AskTheWorldModal: React.FC<AskTheWorldModalProps> = ({
                   type="button"
                   disabled={isLoading}
                   onClick={() => runQuestion(exQ)}
-                  className="min-h-[44px] px-3.5 py-1.5 rounded-full border border-[#22D3EE]/35 bg-[#22D3EE]/10 hover:bg-[#22D3EE]/20 text-xs font-mono-tabular text-left transition-colors cursor-pointer disabled:opacity-50"
+                  className="min-h-[44px] px-3.5 py-1.5 rounded-full border border-[color:var(--wp-accent)]/35 bg-[color:var(--wp-accent)]/10 hover:bg-[color:var(--wp-accent)]/20 text-xs font-mono-tabular text-left transition-colors cursor-pointer disabled:opacity-50"
                 >
                   {exQ}
                 </button>
@@ -1005,7 +1005,7 @@ export const AskTheWorldModal: React.FC<AskTheWorldModalProps> = ({
           </div>
 
           {isLoading && (
-            <div className="p-4 border border-[#222631] flex items-center gap-2 text-xs font-mono-tabular text-[#E05A2B]">
+            <div className="p-4 border border-[color:var(--wp-border)] flex items-center gap-2 text-xs font-mono-tabular text-[color:var(--wp-accent)]">
               <Loader2 className="w-4 h-4 animate-spin" />
               <span>Checking monitored stories &amp; verifying source links...</span>
             </div>
@@ -1016,7 +1016,7 @@ export const AskTheWorldModal: React.FC<AskTheWorldModalProps> = ({
         <form
           onSubmit={handleAsk}
           className={`p-4 border-t flex items-center gap-2 ${
-            isDark ? 'border-[#222631] bg-[#090A0D]' : 'border-[#DCD5C7] bg-[#EFEAE0]/50'
+            isDark ? 'border-[color:var(--wp-border)] bg-[color:var(--wp-bg-primary)]' : 'border-[color:var(--wp-border)] bg-[color:var(--wp-bg-secondary)]/50'
           }`}
         >
           <input
@@ -1024,16 +1024,16 @@ export const AskTheWorldModal: React.FC<AskTheWorldModalProps> = ({
             value={question}
             onChange={(e) => setQuestion(e.target.value)}
             placeholder="Ask about active earthquakes, conflicts, economy, India/Punjab, cyber..."
-            className={`flex-1 min-h-[44px] px-3.5 py-2 border text-xs sm:text-sm font-mono-tabular focus:outline-none focus:border-[#E05A2B] ${
+            className={`flex-1 min-h-[44px] px-3.5 py-2 border text-xs sm:text-sm font-mono-tabular focus:outline-none focus:border-[color:var(--wp-accent)] ${
               isDark
-                ? 'bg-[#101217] border-[#222631] text-[#F3F2EE]'
-                : 'bg-[#FCFAF5] border-[#DCD5C7] text-[#181615]'
+                ? 'bg-[color:var(--wp-bg-secondary)] border-[color:var(--wp-border)] text-[color:var(--wp-text-primary)]'
+                : 'bg-[color:var(--wp-bg-primary)] border-[color:var(--wp-border)] text-[color:var(--wp-text-primary)]'
             }`}
           />
           <button
             type="submit"
             disabled={isLoading}
-            className="min-h-[44px] px-4 py-2 bg-[#E05A2B] hover:bg-[#c94b20] text-white text-xs font-mono-tabular uppercase tracking-wider font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+            className="min-h-[44px] px-4 py-2 bg-[color:var(--wp-accent)] hover:bg-[color:var(--wp-accent-deep)] text-white text-xs font-mono-tabular uppercase tracking-wider font-semibold inline-flex items-center gap-1.5 cursor-pointer"
           >
             <Send className="w-3.5 h-3.5" />
             <span>Ask</span>
@@ -1075,7 +1075,7 @@ export const DeveloperApiEmbedModal: React.FC<DeveloperApiEmbedModalProps> = ({
   src="${origin}/?embed=1&theme=${settings.theme}"
   width="100%"
   height="420"
-  style="border: 1px solid #222631; border-radius: 12px;"
+  style="border: 1px solid #262626; border-radius: 12px;"
   title="WorldPulse Live Top 5 Dispatches"
   loading="lazy"
 ></iframe>`;
@@ -1159,21 +1159,21 @@ export const DeveloperApiEmbedModal: React.FC<DeveloperApiEmbedModalProps> = ({
       <div
         className={`w-full max-w-4xl max-h-[90vh] flex flex-col border border-t-2 ${
           isDark
-            ? 'bg-[#101217] border-[#222631] border-t-[#E05A2B] text-[#F3F2EE]'
-            : 'bg-[#FCFAF5] border-[#DCD5C7] border-t-[#E05A2B] text-[#181615]'
+            ? 'bg-[color:var(--wp-bg-secondary)] border-[color:var(--wp-border)] border-t-[color:var(--wp-accent)] text-[color:var(--wp-text-primary)]'
+            : 'bg-[color:var(--wp-bg-primary)] border-[color:var(--wp-border)] border-t-[color:var(--wp-accent)] text-[color:var(--wp-text-primary)]'
         }`}
       >
         <div
           className={`px-5 py-4 border-b flex items-center justify-between gap-3 ${
-            isDark ? 'border-[#222631]' : 'border-[#DCD5C7]'
+            isDark ? 'border-[color:var(--wp-border)]' : 'border-[color:var(--wp-border)]'
           }`}
         >
           <div>
-            <div className="flex items-center gap-2 text-[11px] font-mono-tabular uppercase tracking-wider text-[#E05A2B] font-semibold">
+            <div className="flex items-center gap-2 text-[11px] font-mono-tabular uppercase tracking-wider text-[color:var(--wp-accent)] font-semibold">
               <Code2 className="w-3.5 h-3.5" />
               <span>Section 06 · Open Telemetry &amp; Syndication</span>
             </div>
-            <h2 id="dev-api-title" className="font-editorial text-xl font-semibold mt-0.5">
+            <h2 id="dev-api-title" className="font-editorial text-xl sm:text-2xl font-black tracking-[-0.035em] mt-0.5">
               Public Read-Only Developer API &amp; Embeddable Top 5 Widget
             </h2>
           </div>
@@ -1181,7 +1181,7 @@ export const DeveloperApiEmbedModal: React.FC<DeveloperApiEmbedModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Close Developer API modal"
-            className="p-2 border border-transparent hover:border-[#E05A2B] cursor-pointer"
+            className="p-2 border border-transparent hover:border-[color:var(--wp-accent)] cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -1190,7 +1190,7 @@ export const DeveloperApiEmbedModal: React.FC<DeveloperApiEmbedModalProps> = ({
         <div className="p-5 overflow-y-auto space-y-6">
           {/* Part 1: Public Read-Only REST API */}
           <div className="space-y-3">
-            <h3 className="text-xs font-mono-tabular uppercase tracking-wider font-semibold text-[#E05A2B]">
+            <h3 className="text-xs font-mono-tabular uppercase tracking-wider font-semibold text-[color:var(--wp-accent)]">
               1. Public Read-Only JSON Endpoints (CORS Enabled)
             </h3>
             <p className="text-xs sm:text-sm opacity-85">
@@ -1200,7 +1200,7 @@ export const DeveloperApiEmbedModal: React.FC<DeveloperApiEmbedModalProps> = ({
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3 font-mono-tabular text-xs">
               <div
                 className={`p-3.5 border space-y-2 ${
-                  isDark ? 'bg-[#090A0D] border-[#222631]' : 'bg-[#EFEAE0]/50 border-[#DCD5C7]'
+                  isDark ? 'bg-[color:var(--wp-bg-primary)] border-[color:var(--wp-border)]' : 'bg-[color:var(--wp-bg-secondary)]/50 border-[color:var(--wp-border)]'
                 }`}
               >
                 <div className="flex items-center justify-between">
@@ -1208,22 +1208,22 @@ export const DeveloperApiEmbedModal: React.FC<DeveloperApiEmbedModalProps> = ({
                   <button
                     type="button"
                     onClick={() => handleTestEndpoint('/api/v1/stories?limit=5')}
-                    className="px-2 py-1 bg-[#E05A2B] text-white text-[11px] cursor-pointer"
+                    className="px-2 py-1 bg-[color:var(--wp-accent)] text-white text-[11px] cursor-pointer"
                   >
                     {testingEndpoint ? 'Testing...' : 'Test Live'}
                   </button>
                 </div>
-                <p className="text-[11px] text-[#8C93A1]">
+                <p className="text-[11px] text-[color:var(--wp-text-muted)]">
                   Query params: <code>?country=IN&amp;topic=Cyber&amp;min_importance=7&amp;limit=25</code>
                 </p>
-                <pre className="text-[11px] overflow-x-auto p-2 bg-black/40 text-[#F3F2EE]">
+                <pre className="text-[11px] overflow-x-auto p-2 bg-black/40 text-[color:var(--wp-text-primary)]">
                   curl &quot;{origin}/api/v1/stories?country=IN&amp;min_importance=7&quot;
                 </pre>
               </div>
 
               <div
                 className={`p-3.5 border space-y-2 ${
-                  isDark ? 'bg-[#090A0D] border-[#222631]' : 'bg-[#EFEAE0]/50 border-[#DCD5C7]'
+                  isDark ? 'bg-[color:var(--wp-bg-primary)] border-[color:var(--wp-border)]' : 'bg-[color:var(--wp-bg-secondary)]/50 border-[color:var(--wp-border)]'
                 }`}
               >
                 <div className="flex items-center justify-between">
@@ -1231,15 +1231,15 @@ export const DeveloperApiEmbedModal: React.FC<DeveloperApiEmbedModalProps> = ({
                   <button
                     type="button"
                     onClick={() => handleTestEndpoint('/api/v1/top5')}
-                    className="px-2 py-1 bg-[#E05A2B] text-white text-[11px] cursor-pointer"
+                    className="px-2 py-1 bg-[color:var(--wp-accent)] text-white text-[11px] cursor-pointer"
                   >
                     {testingEndpoint ? 'Testing...' : 'Test Live'}
                   </button>
                 </div>
-                <p className="text-[11px] text-[#8C93A1]">
+                <p className="text-[11px] text-[color:var(--wp-text-muted)]">
                   Returns the top 5 highest-severity stories with source links.
                 </p>
-                <pre className="text-[11px] overflow-x-auto p-2 bg-black/40 text-[#F3F2EE]">
+                <pre className="text-[11px] overflow-x-auto p-2 bg-black/40 text-[color:var(--wp-text-primary)]">
                   curl &quot;{origin}/api/v1/top5&quot;
                 </pre>
               </div>
@@ -1247,10 +1247,10 @@ export const DeveloperApiEmbedModal: React.FC<DeveloperApiEmbedModalProps> = ({
 
             {liveApiPreview && (
               <div className="space-y-1">
-                <span className="text-[11px] font-mono-tabular uppercase text-[#8C93A1]">
+                <span className="text-[11px] font-mono-tabular uppercase text-[color:var(--wp-text-muted)]">
                   Live Endpoint Response:
                 </span>
-                <pre className="p-3 bg-[#090A0D] border border-[#222631] text-[#10B981] font-mono-tabular text-xs max-h-44 overflow-auto">
+                <pre className="p-3 bg-[color:var(--wp-bg-primary)] border border-[color:var(--wp-border)] text-[#10B981] font-mono-tabular text-xs max-h-44 overflow-auto">
                   {liveApiPreview}
                 </pre>
               </div>
@@ -1258,51 +1258,51 @@ export const DeveloperApiEmbedModal: React.FC<DeveloperApiEmbedModalProps> = ({
           </div>
 
           {/* Part 2: Embeddable Top 5 Widget (iframe snippet) */}
-          <div className="space-y-3 pt-4 border-t border-[#222631]">
+          <div className="space-y-3 pt-4 border-t border-[color:var(--wp-border)]">
             <div className="flex items-center justify-between">
-              <h3 className="text-xs font-mono-tabular uppercase tracking-wider font-semibold text-[#E05A2B]">
+              <h3 className="text-xs font-mono-tabular uppercase tracking-wider font-semibold text-[color:var(--wp-accent)]">
                 2. Embeddable Top 5 Widget (iframe Snippet)
               </h3>
               <button
                 type="button"
                 onClick={handleCopyIframe}
-                className="px-3 py-1.5 bg-[#E05A2B] text-white text-xs font-mono-tabular inline-flex items-center gap-1.5 cursor-pointer"
+                className="px-3 py-1.5 bg-[color:var(--wp-accent)] text-white text-xs font-mono-tabular inline-flex items-center gap-1.5 cursor-pointer"
               >
                 {copiedIframe ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
                 <span>{copiedIframe ? 'Copied Snippet!' : 'Copy iframe Code'}</span>
               </button>
             </div>
 
-            <pre className="p-3.5 bg-[#090A0D] border border-[#222631] text-xs font-mono-tabular text-[#F3F2EE] overflow-x-auto">
+            <pre className="p-3.5 bg-[color:var(--wp-bg-primary)] border border-[color:var(--wp-border)] text-xs font-mono-tabular text-[color:var(--wp-text-primary)] overflow-x-auto">
               {iframeSnippet}
             </pre>
 
             {/* Live Widget Preview */}
-            <div className="p-4 border border-[#222631] bg-[#090A0D] space-y-2.5">
-              <div className="flex items-center justify-between border-b border-[#222631] pb-2">
-                <span className="text-xs font-mono-tabular font-bold text-[#E05A2B]">
+            <div className="p-4 border border-[color:var(--wp-border)] bg-[color:var(--wp-bg-primary)] space-y-2.5">
+              <div className="flex items-center justify-between border-b border-[color:var(--wp-border)] pb-2">
+                <span className="text-xs font-mono-tabular font-bold text-[color:var(--wp-accent)]">
                   WORLDPULSE · LIVE TOP 5 WIDGET PREVIEW
                 </span>
-                  <span className="text-[11px] font-mono-tabular text-[#8C93A1]">
+                  <span className="text-[11px] font-mono-tabular text-[color:var(--wp-text-muted)]">
                   ?embed=1
                 </span>
               </div>
               {stories.slice(0, 5).map((s, i) => (
                 <div
                   key={s.id}
-                  className="flex items-center justify-between gap-3 text-xs py-1 border-b border-[#222631]/50 last:border-0"
+                  className="flex items-center justify-between gap-3 text-xs py-1 border-b border-[color:var(--wp-border)]/50 last:border-0"
                 >
                   <div className="flex items-center gap-2 min-w-0">
-                    <span className="font-mono-tabular text-[#E05A2B] font-bold">0{i + 1}</span>
+                    <span className="font-mono-tabular text-[color:var(--wp-accent)] font-bold">0{i + 1}</span>
                     <span>{getCountryFlag(s.country)}</span>
-                    <span className="truncate font-medium text-[#F3F2EE]">{s.headline}</span>
+                    <span className="truncate font-medium text-[color:var(--wp-text-primary)]">{s.headline}</span>
                   </div>
                   {s.sources[0] && (
                     <a
                       href={s.sources[0].url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-[11px] font-mono-tabular text-[#E05A2B] hover:underline shrink-0"
+                      className="text-[11px] font-mono-tabular text-[color:var(--wp-accent)] hover:underline shrink-0"
                     >
                       {s.sources[0].name} ↗
                     </a>
@@ -1313,19 +1313,19 @@ export const DeveloperApiEmbedModal: React.FC<DeveloperApiEmbedModalProps> = ({
           </div>
 
           {/* Part 3: Custom RSS / JSON Feed Generator by Country or Topic */}
-          <div className="space-y-3 pt-4 border-t border-[#222631]">
-            <h3 className="text-xs font-mono-tabular uppercase tracking-wider font-semibold text-[#E05A2B]">
+          <div className="space-y-3 pt-4 border-t border-[color:var(--wp-border)]">
+            <h3 className="text-xs font-mono-tabular uppercase tracking-wider font-semibold text-[color:var(--wp-accent)]">
               3. Custom RSS 2.0 &amp; JSON Feed Builder (By Country or Topic)
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs font-mono-tabular">
               <div>
-                <label className="block text-[10px] uppercase text-[#8C93A1] mb-1">
+                <label className="block text-[10px] uppercase text-[color:var(--wp-text-muted)] mb-1">
                   Filter Country
                 </label>
                 <select
                   value={feedCountry}
                   onChange={(e) => setFeedCountry(e.target.value)}
-                  className="w-full min-h-[44px] px-3 py-2 border border-[#222631] bg-[#090A0D] text-[#F3F2EE]"
+                  className="w-full min-h-[44px] px-3 py-2 border border-[color:var(--wp-border)] bg-[color:var(--wp-bg-primary)] text-[color:var(--wp-text-primary)]"
                 >
                   <option value="ALL">All Countries (Global)</option>
                   {Object.values(COUNTRY_GAZETTEER)
@@ -1339,13 +1339,13 @@ export const DeveloperApiEmbedModal: React.FC<DeveloperApiEmbedModalProps> = ({
                 </select>
               </div>
               <div>
-                <label className="block text-[10px] uppercase text-[#8C93A1] mb-1">
+                <label className="block text-[10px] uppercase text-[color:var(--wp-text-muted)] mb-1">
                   Filter Topic
                 </label>
                 <select
                   value={feedTopic}
                   onChange={(e) => setFeedTopic(e.target.value)}
-                  className="w-full min-h-[44px] px-3 py-2 border border-[#222631] bg-[#090A0D] text-[#F3F2EE]"
+                  className="w-full min-h-[44px] px-3 py-2 border border-[color:var(--wp-border)] bg-[color:var(--wp-bg-primary)] text-[color:var(--wp-text-primary)]"
                 >
                   <option value="ALL">All Topics</option>
                   {Object.keys(TOPIC_COLORS).map((t) => (
@@ -1357,14 +1357,14 @@ export const DeveloperApiEmbedModal: React.FC<DeveloperApiEmbedModalProps> = ({
               </div>
             </div>
 
-            <div className="p-3.5 border border-[#222631] bg-[#090A0D] space-y-2 text-xs font-mono-tabular">
+            <div className="p-3.5 border border-[color:var(--wp-border)] bg-[color:var(--wp-bg-primary)] space-y-2 text-xs font-mono-tabular">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="truncate text-[#10B981]">JSON Feed: {customJsonFeedUrl}</span>
                 <div className="flex items-center gap-2">
                   <button
                     type="button"
                     onClick={() => handleCopyFeedUrl(customJsonFeedUrl)}
-                    className="min-h-[44px] px-3 py-1.5 bg-[#E05A2B] text-white text-xs inline-flex items-center gap-1 cursor-pointer"
+                    className="min-h-[44px] px-3 py-1.5 bg-[color:var(--wp-accent)] text-white text-xs inline-flex items-center gap-1 cursor-pointer"
                   >
                     <Copy className="w-3.5 h-3.5" />
                     <span>{copiedFeedUrl ? 'Copied!' : 'Copy JSON URL'}</span>
@@ -1372,7 +1372,7 @@ export const DeveloperApiEmbedModal: React.FC<DeveloperApiEmbedModalProps> = ({
                   <button
                     type="button"
                     onClick={() => handleCopyFeedUrl(customRssFeedUrl)}
-                    className="min-h-[44px] px-3 py-1.5 border border-[#E05A2B] text-[#E05A2B] text-xs inline-flex items-center gap-1 cursor-pointer"
+                    className="min-h-[44px] px-3 py-1.5 border border-[color:var(--wp-accent)] text-[color:var(--wp-accent)] text-xs inline-flex items-center gap-1 cursor-pointer"
                   >
                     <Copy className="w-3.5 h-3.5" />
                     <span>Copy RSS XML URL</span>
@@ -1380,7 +1380,7 @@ export const DeveloperApiEmbedModal: React.FC<DeveloperApiEmbedModalProps> = ({
                   <button
                     type="button"
                     onClick={handleDownloadCustomJsonFeed}
-                    className="min-h-[44px] px-3 py-1.5 border border-[#222631] text-[#F3F2EE] hover:border-[#E05A2B] text-xs inline-flex items-center gap-1 cursor-pointer"
+                    className="min-h-[44px] px-3 py-1.5 border border-[color:var(--wp-border)] text-[color:var(--wp-text-primary)] hover:border-[color:var(--wp-accent)] text-xs inline-flex items-center gap-1 cursor-pointer"
                   >
                     <Download className="w-3.5 h-3.5" />
                     <span>Download .json</span>

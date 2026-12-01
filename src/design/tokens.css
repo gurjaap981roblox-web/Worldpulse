@@ -1,101 +1,117 @@
+/*
+ * WorldPulse "Bold Black" design system
+ * Pure black canvas, white type, one signal accent.
+ * Every component reads colour from these roles — change them here, not in JSX.
+ */
 :root {
-  /* Cyber Infographic Core Palette (Deep Navy & Glowing Cyan) */
-  --wp-bg-primary: #050B16;
-  --wp-bg-secondary: #0A1830;
-  --wp-bg-elevated: rgba(10, 24, 48, 0.85);
-  --wp-bg-glass: rgba(10, 24, 48, 0.76);
-  --wp-bg-glass-strong: rgba(5, 11, 22, 0.94);
-  --wp-text-primary: #E6F1FF;
-  --wp-text-secondary: #8FA5C2;
-  --wp-text-muted: #64748B;
+  /* Surfaces */
+  --wp-bg-primary: #000000;
+  --wp-bg-secondary: #0D0D0D;
+  --wp-bg-elevated: #171717;
+  --wp-bg-glass: rgba(13, 13, 13, 0.92);
+  --wp-bg-glass-strong: rgba(0, 0, 0, 0.94);
 
-  /* Cyan Accents */
-  --wp-accent: #22D3EE;
-  --wp-accent-light: #38BDF8;
-  --wp-accent-deep: #0891B2;
-  --wp-accent-glow: rgba(34, 211, 238, 0.35);
-  --wp-accent-glow-soft: rgba(34, 211, 238, 0.16);
+  /* Type */
+  --wp-text-primary: #FFFFFF;
+  --wp-text-secondary: #D4D4D4;
+  --wp-text-muted: #A3A3A3;
+  --wp-text-inverse: #000000;
 
-  /* Borders & Dividers */
-  --wp-border: rgba(34, 211, 238, 0.22);
-  --wp-border-strong: rgba(34, 211, 238, 0.48);
-  --wp-border-subtle: rgba(230, 241, 255, 0.09);
+  /* Signal accent (breaking-news orange-red) */
+  --wp-accent: #FF4D1A;
+  --wp-accent-light: #FF7A50;
+  --wp-accent-deep: #E03A0A;
+  --wp-on-accent: #000000;
+  --wp-accent-glow: rgba(255, 77, 26, 0.35);
+  --wp-accent-glow-soft: rgba(255, 77, 26, 0.14);
 
-  /* Semantic Status & Severity Colors */
-  --wp-severity-critical: #F87171;
-  --wp-severity-warning: #FBBF24;
-  --wp-severity-positive: #34D399;
-  --wp-highlight-amber: #FBBF24;
-  --wp-confirmed-green: #34D399;
+  /* Lines */
+  --wp-border: #262626;
+  --wp-border-strong: #525252;
+  --wp-border-subtle: #1A1A1A;
 
-  /* Geometry, Blur & Glow Strength */
-  --wp-radius-card: 16px;
-  --wp-radius-lg: 20px;
+  /* Semantic status */
+  --wp-severity-critical: #FF3B3B;
+  --wp-severity-warning: #FFC400;
+  --wp-severity-positive: #22E07A;
+  --wp-highlight-amber: #FFC400;
+  --wp-confirmed-green: #22E07A;
+
+  /* Geometry — tighter, harder edges */
+  --wp-radius-card: 10px;
+  --wp-radius-lg: 14px;
   --wp-radius-pill: 9999px;
-  --wp-blur-glass: 16px;
-  --wp-shadow-glow: 0 0 28px -4px rgba(34, 211, 238, 0.35);
-  --wp-shadow-card: 0 12px 32px -8px rgba(0, 0, 0, 0.75), 0 0 20px -6px rgba(34, 211, 238, 0.18);
+  --wp-blur-glass: 0px;
+  --wp-shadow-glow: 0 0 0 1px var(--wp-text-primary);
+  --wp-shadow-card: none;
 
-  /* Typography Scale */
-  --wp-font-sans: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  --wp-font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  /* Typography */
+  --wp-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --wp-font-display: 'Inter Tight', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   --wp-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
   --wp-base-font-size: 16px;
+
+  color-scheme: dark;
 }
 
-/* Crisp Clean Light Theme Variant */
+/* Light variant: stark white paper, black ink */
 html.light,
 [data-theme='light'] {
-  --wp-bg-primary: #F0F6FC;
-  --wp-bg-secondary: #E2ECF7;
-  --wp-bg-elevated: rgba(255, 255, 255, 0.92);
-  --wp-bg-glass: rgba(255, 255, 255, 0.86);
-  --wp-bg-glass-strong: rgba(245, 250, 255, 0.96);
-  --wp-text-primary: #050B16;
-  --wp-text-secondary: #1E3A5F;
-  --wp-text-muted: #475569;
-  --wp-accent: #0284C7;
-  --wp-accent-light: #0EA5E9;
-  --wp-accent-deep: #0369A1;
-  --wp-accent-glow: rgba(2, 132, 199, 0.22);
-  --wp-accent-glow-soft: rgba(2, 132, 199, 0.1);
-  --wp-border: rgba(2, 132, 199, 0.24);
-  --wp-border-strong: rgba(2, 132, 199, 0.45);
-  --wp-border-subtle: rgba(5, 11, 22, 0.1);
-  --wp-shadow-glow: 0 4px 24px -4px rgba(2, 132, 199, 0.22);
-  --wp-shadow-card: 0 10px 28px -8px rgba(2, 132, 199, 0.12);
+  --wp-bg-primary: #FFFFFF;
+  --wp-bg-secondary: #F5F5F5;
+  --wp-bg-elevated: #EBEBEB;
+  --wp-bg-glass: rgba(255, 255, 255, 0.94);
+  --wp-bg-glass-strong: rgba(255, 255, 255, 0.96);
+  --wp-text-primary: #000000;
+  --wp-text-secondary: #262626;
+  --wp-text-muted: #525252;
+  --wp-text-inverse: #FFFFFF;
+  --wp-accent: #E03A0A;
+  --wp-accent-light: #FF4D1A;
+  --wp-accent-deep: #B82E05;
+  --wp-on-accent: #FFFFFF;
+  --wp-accent-glow: rgba(224, 58, 10, 0.25);
+  --wp-accent-glow-soft: rgba(224, 58, 10, 0.1);
+  --wp-border: #D4D4D4;
+  --wp-border-strong: #737373;
+  --wp-border-subtle: #E5E5E5;
+  --wp-severity-critical: #D11A1A;
+  --wp-severity-warning: #B37A00;
+  --wp-severity-positive: #0E8A45;
+  color-scheme: light;
 }
 
 /* High-Contrast Accessibility Override (WCAG AAA) */
 html.wp-high-contrast {
   --wp-bg-primary: #000000;
-  --wp-bg-secondary: #030812;
-  --wp-bg-elevated: #050F22;
-  --wp-bg-glass: #050F22;
+  --wp-bg-secondary: #000000;
+  --wp-bg-elevated: #0A0A0A;
+  --wp-bg-glass: #000000;
   --wp-bg-glass-strong: #000000;
   --wp-text-primary: #FFFFFF;
-  --wp-text-secondary: #E6F1FF;
-  --wp-text-muted: #BAE6FD;
-  --wp-border: #38BDF8;
+  --wp-text-secondary: #FFFFFF;
+  --wp-text-muted: #E5E5E5;
+  --wp-border: #FFFFFF;
   --wp-border-strong: #FFFFFF;
-  --wp-accent: #22D3EE;
-  --wp-accent-light: #7DD3FC;
-  --wp-severity-warning: #FDE047;
-  --wp-severity-positive: #4ADE80;
-  --wp-severity-critical: #FCA5A5;
+  --wp-accent: #FF7A50;
+  --wp-accent-light: #FFA080;
+  --wp-severity-warning: #FFE14D;
+  --wp-severity-positive: #4DFF9A;
+  --wp-severity-critical: #FF8080;
 }
 
 html.light.wp-high-contrast {
   --wp-bg-primary: #FFFFFF;
-  --wp-bg-secondary: #F0F9FF;
+  --wp-bg-secondary: #FFFFFF;
   --wp-bg-elevated: #FFFFFF;
   --wp-bg-glass: #FFFFFF;
   --wp-bg-glass-strong: #FFFFFF;
   --wp-text-primary: #000000;
-  --wp-text-secondary: #082F49;
-  --wp-text-muted: #0369A1;
-  --wp-border: #0284C7;
+  --wp-text-secondary: #000000;
+  --wp-text-muted: #1A1A1A;
+  --wp-border: #000000;
   --wp-border-strong: #000000;
+  --wp-accent: #A32800;
 }
 
 /* Font Size Scaling */

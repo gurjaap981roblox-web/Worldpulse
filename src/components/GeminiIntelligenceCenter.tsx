@@ -348,18 +348,18 @@ export const GeminiIntelligenceCenter: React.FC<GeminiIntelligenceCenterProps> =
       <div
         className={`w-full max-w-4xl h-[92vh] max-h-[850px] flex flex-col rounded-2xl border shadow-2xl overflow-hidden ${
           isDark
-            ? 'bg-[#050B16] border-cyan-500/30 text-[#E6F1FF]'
-            : 'bg-white border-cyan-700/25 text-[#0F172A]'
+            ? 'bg-[color:var(--wp-bg-primary)] border-[color:var(--wp-border)] text-[color:var(--wp-text-primary)]'
+            : 'bg-white border-[color:var(--wp-border)] text-[color:var(--wp-bg-secondary)]'
         }`}
       >
         {/* Header with Title & Feature Tabs */}
         <div
           className={`px-4 sm:px-6 py-3.5 border-b flex flex-wrap items-center justify-between gap-3 ${
-            isDark ? 'border-cyan-500/20 bg-[#0A1830]' : 'border-cyan-700/15 bg-cyan-50/50'
+            isDark ? 'border-[color:var(--wp-border)] bg-[color:var(--wp-bg-secondary)]' : 'border-[color:var(--wp-border)] bg-cyan-50/50'
           }`}
         >
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-cyan-500/15 border border-cyan-400/40 flex items-center justify-center text-cyan-400">
+            <div className="w-8 h-8 rounded-lg bg-cyan-500/15 border border-[color:var(--wp-border-strong)] flex items-center justify-center text-cyan-400">
               <Sparkles className="w-4 h-4 animate-pulse" />
             </div>
             <div>
@@ -367,11 +367,11 @@ export const GeminiIntelligenceCenter: React.FC<GeminiIntelligenceCenterProps> =
                 <h2 id="gemini-center-title" className="text-base sm:text-lg font-bold font-editorial">
                   Gemini Intelligence &amp; Studio Suite
                 </h2>
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-mono-tabular uppercase tracking-wider bg-cyan-500/20 border border-cyan-400/40 text-cyan-300 font-semibold">
+                <span className="px-2 py-0.5 rounded-full text-[10px] font-mono-tabular uppercase tracking-wider bg-cyan-500/20 border border-[color:var(--wp-border-strong)] text-cyan-300 font-semibold">
                   Multi-Modal
                 </span>
               </div>
-              <p className="text-xs text-[#8FA5C2]">
+              <p className="text-xs text-[color:var(--wp-text-secondary)]">
                 Chatbot, Audio Transcription, Veo 3 Video Generation &amp; Live Voice
               </p>
             </div>
@@ -384,7 +384,7 @@ export const GeminiIntelligenceCenter: React.FC<GeminiIntelligenceCenterProps> =
               aria-label="Close Gemini Intelligence Center"
               className={`p-2 rounded-lg border transition-colors cursor-pointer ${
                 isDark
-                  ? 'border-cyan-500/25 text-[#8FA5C2] hover:text-white hover:bg-white/5'
+                  ? 'border-[color:var(--wp-border)] text-[color:var(--wp-text-secondary)] hover:text-white hover:bg-white/5'
                   : 'border-slate-300 text-slate-600 hover:text-slate-900 hover:bg-slate-100'
               }`}
             >
@@ -396,7 +396,7 @@ export const GeminiIntelligenceCenter: React.FC<GeminiIntelligenceCenterProps> =
         {/* Feature Navigation Tabs */}
         <div
           className={`px-4 sm:px-6 py-2 border-b flex items-center gap-1 sm:gap-2 overflow-x-auto ${
-            isDark ? 'border-cyan-500/20 bg-[#071120]' : 'border-cyan-700/15 bg-white'
+            isDark ? 'border-[color:var(--wp-border)] bg-[color:var(--wp-bg-primary)]' : 'border-[color:var(--wp-border)] bg-white'
           }`}
         >
           <button
@@ -404,9 +404,9 @@ export const GeminiIntelligenceCenter: React.FC<GeminiIntelligenceCenterProps> =
             onClick={() => setActiveTab('chat')}
             className={`px-3 py-1.5 rounded-lg text-xs font-mono-tabular font-semibold flex items-center gap-1.5 transition-colors cursor-pointer ${
               activeTab === 'chat'
-                ? 'bg-cyan-500 text-[#050B16] shadow-[0_0_12px_rgba(34,211,238,0.4)]'
+                ? 'bg-cyan-500 text-[color:var(--wp-on-accent)] shadow-[0_0_12px_rgba(255,77,26,0.4)]'
                 : isDark
-                ? 'text-[#8FA5C2] hover:text-cyan-300 hover:bg-white/5'
+                ? 'text-[color:var(--wp-text-secondary)] hover:text-cyan-300 hover:bg-white/5'
                 : 'text-slate-600 hover:text-cyan-700 hover:bg-cyan-50'
             }`}
           >
@@ -419,9 +419,9 @@ export const GeminiIntelligenceCenter: React.FC<GeminiIntelligenceCenterProps> =
             onClick={() => setActiveTab('transcribe')}
             className={`px-3 py-1.5 rounded-lg text-xs font-mono-tabular font-semibold flex items-center gap-1.5 transition-colors cursor-pointer ${
               activeTab === 'transcribe'
-                ? 'bg-cyan-500 text-[#050B16] shadow-[0_0_12px_rgba(34,211,238,0.4)]'
+                ? 'bg-cyan-500 text-[color:var(--wp-on-accent)] shadow-[0_0_12px_rgba(255,77,26,0.4)]'
                 : isDark
-                ? 'text-[#8FA5C2] hover:text-cyan-300 hover:bg-white/5'
+                ? 'text-[color:var(--wp-text-secondary)] hover:text-cyan-300 hover:bg-white/5'
                 : 'text-slate-600 hover:text-cyan-700 hover:bg-cyan-50'
             }`}
           >
@@ -434,9 +434,9 @@ export const GeminiIntelligenceCenter: React.FC<GeminiIntelligenceCenterProps> =
             onClick={() => setActiveTab('video')}
             className={`px-3 py-1.5 rounded-lg text-xs font-mono-tabular font-semibold flex items-center gap-1.5 transition-colors cursor-pointer ${
               activeTab === 'video'
-                ? 'bg-cyan-500 text-[#050B16] shadow-[0_0_12px_rgba(34,211,238,0.4)]'
+                ? 'bg-cyan-500 text-[color:var(--wp-on-accent)] shadow-[0_0_12px_rgba(255,77,26,0.4)]'
                 : isDark
-                ? 'text-[#8FA5C2] hover:text-cyan-300 hover:bg-white/5'
+                ? 'text-[color:var(--wp-text-secondary)] hover:text-cyan-300 hover:bg-white/5'
                 : 'text-slate-600 hover:text-cyan-700 hover:bg-cyan-50'
             }`}
           >
@@ -449,9 +449,9 @@ export const GeminiIntelligenceCenter: React.FC<GeminiIntelligenceCenterProps> =
             onClick={() => setActiveTab('voice')}
             className={`px-3 py-1.5 rounded-lg text-xs font-mono-tabular font-semibold flex items-center gap-1.5 transition-colors cursor-pointer ${
               activeTab === 'voice'
-                ? 'bg-cyan-500 text-[#050B16] shadow-[0_0_12px_rgba(34,211,238,0.4)]'
+                ? 'bg-cyan-500 text-[color:var(--wp-on-accent)] shadow-[0_0_12px_rgba(255,77,26,0.4)]'
                 : isDark
-                ? 'text-[#8FA5C2] hover:text-cyan-300 hover:bg-white/5'
+                ? 'text-[color:var(--wp-text-secondary)] hover:text-cyan-300 hover:bg-white/5'
                 : 'text-slate-600 hover:text-cyan-700 hover:bg-cyan-50'
             }`}
           >
@@ -468,12 +468,12 @@ export const GeminiIntelligenceCenter: React.FC<GeminiIntelligenceCenterProps> =
             {/* Control Bar: Role, Model, Search Toggle */}
             <div
               className={`p-3 border-b flex flex-wrap items-center justify-between gap-3 text-xs font-mono-tabular ${
-                isDark ? 'border-cyan-500/15 bg-[#091526]' : 'border-slate-200 bg-slate-50'
+                isDark ? 'border-[color:var(--wp-border)] bg-[color:var(--wp-bg-secondary)]' : 'border-slate-200 bg-slate-50'
               }`}
             >
               {/* Persona selection */}
               <div className="flex items-center gap-1.5">
-                <span className="text-[#8FA5C2] uppercase tracking-wider text-[11px] font-semibold">
+                <span className="text-[color:var(--wp-text-secondary)] uppercase tracking-wider text-[11px] font-semibold">
                   Role:
                 </span>
                 <select
@@ -481,7 +481,7 @@ export const GeminiIntelligenceCenter: React.FC<GeminiIntelligenceCenterProps> =
                   onChange={(e) => setChatRole(e.target.value as ChatRole)}
                   className={`px-2.5 py-1.5 rounded-lg border text-xs font-medium cursor-pointer ${
                     isDark
-                      ? 'bg-[#050B16] border-cyan-500/30 text-cyan-300'
+                      ? 'bg-[color:var(--wp-bg-primary)] border-[color:var(--wp-border)] text-cyan-300'
                       : 'bg-white border-slate-300 text-slate-800'
                   }`}
                 >
@@ -494,7 +494,7 @@ export const GeminiIntelligenceCenter: React.FC<GeminiIntelligenceCenterProps> =
 
               {/* Model selection */}
               <div className="flex items-center gap-1.5">
-                <span className="text-[#8FA5C2] uppercase tracking-wider text-[11px] font-semibold">
+                <span className="text-[color:var(--wp-text-secondary)] uppercase tracking-wider text-[11px] font-semibold">
                   Model:
                 </span>
                 <select
@@ -502,7 +502,7 @@ export const GeminiIntelligenceCenter: React.FC<GeminiIntelligenceCenterProps> =
                   onChange={(e) => setChatModel(e.target.value as ChatModel)}
                   className={`px-2.5 py-1.5 rounded-lg border text-xs font-medium cursor-pointer ${
                     isDark
-                      ? 'bg-[#050B16] border-cyan-500/30 text-cyan-300'
+                      ? 'bg-[color:var(--wp-bg-primary)] border-[color:var(--wp-border)] text-cyan-300'
                       : 'bg-white border-slate-300 text-slate-800'
                   }`}
                 >
@@ -520,7 +520,7 @@ export const GeminiIntelligenceCenter: React.FC<GeminiIntelligenceCenterProps> =
                   useSearchGrounding
                     ? 'bg-emerald-500/20 border-emerald-400/50 text-emerald-300'
                     : isDark
-                    ? 'border-cyan-500/20 text-[#8FA5C2] hover:text-white'
+                    ? 'border-[color:var(--wp-border)] text-[color:var(--wp-text-secondary)] hover:text-white'
                     : 'border-slate-300 text-slate-600 hover:text-slate-900'
                 }`}
                 title="Enable Google Search Grounding to anchor responses in live web sources"
@@ -540,21 +540,21 @@ export const GeminiIntelligenceCenter: React.FC<GeminiIntelligenceCenterProps> =
                   <div
                     className={`max-w-[85%] rounded-2xl p-4 text-sm leading-relaxed ${
                       msg.role === 'user'
-                        ? 'bg-cyan-600 text-white rounded-br-none shadow-[0_0_15px_rgba(8,145,178,0.3)]'
+                        ? 'bg-cyan-600 text-white rounded-br-none shadow-[0_0_15px_rgba(255,77,26,0.3)]'
                         : isDark
-                        ? 'bg-[#0A1830] border border-cyan-500/25 text-[#E6F1FF] rounded-bl-none shadow-sm'
+                        ? 'bg-[color:var(--wp-bg-secondary)] border border-[color:var(--wp-border)] text-[color:var(--wp-text-primary)] rounded-bl-none shadow-sm'
                         : 'bg-slate-100 border border-slate-200 text-slate-900 rounded-bl-none shadow-sm'
                     }`}
                   >
                     {/* Role / Model header for assistant */}
                     {msg.role === 'model' && (
-                      <div className="flex items-center justify-between gap-3 pb-2 mb-2 border-b border-cyan-500/15 text-[11px] font-mono-tabular">
+                      <div className="flex items-center justify-between gap-3 pb-2 mb-2 border-b border-[color:var(--wp-border)] text-[11px] font-mono-tabular">
                         <span className="text-cyan-400 font-bold flex items-center gap-1">
                           <Bot className="w-3.5 h-3.5" />
                           <span>WorldPulse Situation Room</span>
                         </span>
                         {msg.modelUsed && (
-                          <span className="text-[#8FA5C2] bg-cyan-500/10 px-2 py-0.5 rounded text-[10px]">
+                          <span className="text-[color:var(--wp-text-secondary)] bg-cyan-500/10 px-2 py-0.5 rounded text-[10px]">
                             {msg.modelUsed}
                           </span>
                         )}
@@ -565,7 +565,7 @@ export const GeminiIntelligenceCenter: React.FC<GeminiIntelligenceCenterProps> =
 
                     {/* Grounded Web Sources Citations */}
                     {msg.sources && msg.sources.length > 0 && (
-                      <div className="mt-3 pt-3 border-t border-cyan-500/15">
+                      <div className="mt-3 pt-3 border-t border-[color:var(--wp-border)]">
                         <div className="flex items-center gap-1 text-[11px] font-mono-tabular text-emerald-400 font-semibold mb-1.5">
                           <Globe className="w-3 h-3" />
                           <span>Google Search Grounding Sources ({msg.sources.length}):</span>
@@ -577,10 +577,10 @@ export const GeminiIntelligenceCenter: React.FC<GeminiIntelligenceCenterProps> =
                               href={src.url}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="px-2 py-1 rounded bg-black/30 border border-emerald-400/30 text-[11px] text-cyan-300 hover:text-white hover:border-cyan-400 flex items-center gap-1 transition-colors"
+                              className="px-2 py-1 rounded bg-black/30 border border-emerald-400/30 text-[11px] text-cyan-300 hover:text-white hover:border-[color:var(--wp-border-strong)] flex items-center gap-1 transition-colors"
                             >
                               <span className="truncate max-w-[200px]">{src.title}</span>
-                              <span className="text-[9px] text-[#8FA5C2]">↗</span>
+                              <span className="text-[9px] text-[color:var(--wp-text-secondary)]">↗</span>
                             </a>
                           ))}
                         </div>
@@ -588,7 +588,7 @@ export const GeminiIntelligenceCenter: React.FC<GeminiIntelligenceCenterProps> =
                     )}
 
                     {/* Copy and Timestamp Action */}
-                    <div className="mt-2 flex items-center justify-between text-[10px] text-[#8FA5C2] pt-1">
+                    <div className="mt-2 flex items-center justify-between text-[10px] text-[color:var(--wp-text-secondary)] pt-1">
                       <span>{new Date(msg.timestamp).toLocaleTimeString()}</span>
                       <button
                         type="button"
@@ -625,7 +625,7 @@ export const GeminiIntelligenceCenter: React.FC<GeminiIntelligenceCenterProps> =
             <form
               onSubmit={handleSendChat}
               className={`p-3 border-t flex items-center gap-2 ${
-                isDark ? 'border-cyan-500/20 bg-[#071120]' : 'border-slate-200 bg-slate-50'
+                isDark ? 'border-[color:var(--wp-border)] bg-[color:var(--wp-bg-primary)]' : 'border-slate-200 bg-slate-50'
               }`}
             >
               {/* Quick Microphone Button to dictate into chat */}
@@ -635,7 +635,7 @@ export const GeminiIntelligenceCenter: React.FC<GeminiIntelligenceCenterProps> =
                   setActiveTab('transcribe');
                 }}
                 title="Dictate with microphone (gemini-3.5-transcribe)"
-                className="p-2.5 rounded-xl border border-cyan-500/30 text-cyan-400 hover:bg-cyan-500/15 cursor-pointer transition-colors shrink-0"
+                className="p-2.5 rounded-xl border border-[color:var(--wp-border)] text-cyan-400 hover:bg-cyan-500/15 cursor-pointer transition-colors shrink-0"
               >
                 <Mic className="w-4 h-4" />
               </button>
@@ -647,8 +647,8 @@ export const GeminiIntelligenceCenter: React.FC<GeminiIntelligenceCenterProps> =
                 placeholder="Ask about geopolitical shifts, strategic corridors, disaster triage, or macroeconomic data..."
                 className={`flex-1 px-4 py-2.5 rounded-xl border text-sm outline-none transition-colors ${
                   isDark
-                    ? 'bg-[#050B16] border-cyan-500/30 text-white focus:border-cyan-400'
-                    : 'bg-white border-slate-300 text-slate-900 focus:border-cyan-600'
+                    ? 'bg-[color:var(--wp-bg-primary)] border-[color:var(--wp-border)] text-white focus:border-[color:var(--wp-border-strong)]'
+                    : 'bg-white border-slate-300 text-slate-900 focus:border-[color:var(--wp-border-strong)]'
                 }`}
               />
 
@@ -674,13 +674,13 @@ export const GeminiIntelligenceCenter: React.FC<GeminiIntelligenceCenterProps> =
         {/* ========================================================================= */}
         {activeTab === 'transcribe' && (
           <div className="flex-1 p-6 overflow-y-auto flex flex-col items-center justify-center text-center max-w-2xl mx-auto space-y-6">
-            <div className="w-16 h-16 rounded-2xl bg-cyan-500/15 border border-cyan-400/40 flex items-center justify-center text-cyan-400 shadow-[0_0_25px_rgba(34,211,238,0.25)]">
+            <div className="w-16 h-16 rounded-2xl bg-cyan-500/15 border border-[color:var(--wp-border-strong)] flex items-center justify-center text-cyan-400 shadow-[0_0_25px_rgba(255,77,26,0.25)]">
               <Mic className="w-8 h-8" />
             </div>
 
             <div>
               <h3 className="text-xl font-bold font-editorial">Audio Speech Transcription Studio</h3>
-              <p className="text-sm text-[#8FA5C2] mt-1">
+              <p className="text-sm text-[color:var(--wp-text-secondary)] mt-1">
                 Powered by model <span className="font-mono text-cyan-300">gemini-3.5-transcribe</span>.
                 Record from your microphone to generate accurate, verbatim transcripts for situation reports.
               </p>
@@ -693,7 +693,7 @@ export const GeminiIntelligenceCenter: React.FC<GeminiIntelligenceCenterProps> =
                   type="button"
                   onClick={startRecording}
                   disabled={isTranscribing}
-                  className="px-6 py-3 rounded-full bg-cyan-500 hover:bg-cyan-400 text-[#050B16] font-bold text-sm font-mono-tabular flex items-center gap-2 shadow-[0_0_20px_rgba(34,211,238,0.5)] transition-all cursor-pointer disabled:opacity-50"
+                  className="px-6 py-3 rounded-full bg-cyan-500 hover:bg-cyan-400 text-[color:var(--wp-on-accent)] font-bold text-sm font-mono-tabular flex items-center gap-2 shadow-[0_0_20px_rgba(255,77,26,0.5)] transition-all cursor-pointer disabled:opacity-50"
                 >
                   <Mic className="w-5 h-5" />
                   <span>Start Microphone Recording</span>
@@ -735,7 +735,7 @@ export const GeminiIntelligenceCenter: React.FC<GeminiIntelligenceCenterProps> =
             {audioTranscript && (
               <div
                 className={`w-full text-left p-4 rounded-xl border space-y-3 ${
-                  isDark ? 'bg-[#0A1830] border-cyan-500/25' : 'bg-slate-100 border-slate-200'
+                  isDark ? 'bg-[color:var(--wp-bg-secondary)] border-[color:var(--wp-border)]' : 'bg-slate-100 border-slate-200'
                 }`}
               >
                 <div className="flex items-center justify-between text-xs font-mono-tabular">
@@ -756,7 +756,7 @@ export const GeminiIntelligenceCenter: React.FC<GeminiIntelligenceCenterProps> =
                 </div>
                 <p className="text-sm leading-relaxed whitespace-pre-wrap">{audioTranscript}</p>
 
-                <div className="pt-2 border-t border-cyan-500/15 flex justify-end">
+                <div className="pt-2 border-t border-[color:var(--wp-border)] flex justify-end">
                   <button
                     type="button"
                     onClick={sendTranscriptToChat}
@@ -784,14 +784,14 @@ export const GeminiIntelligenceCenter: React.FC<GeminiIntelligenceCenterProps> =
               <h3 className="text-xl font-bold font-editorial">
                 Situation Room Visual Broadcast Studio
               </h3>
-              <p className="text-xs text-[#8FA5C2] mt-1">
+              <p className="text-xs text-[color:var(--wp-text-secondary)] mt-1">
                 Generate high-fidelity situational videos from text prompts with aspect ratio options (16:9 landscape or 9:16 portrait).
               </p>
             </div>
 
             {/* Prompt Input */}
             <div className="space-y-2">
-              <label className="text-xs font-mono-tabular uppercase tracking-wider text-[#8FA5C2] font-semibold">
+              <label className="text-xs font-mono-tabular uppercase tracking-wider text-[color:var(--wp-text-secondary)] font-semibold">
                 Video Prompt
               </label>
               <textarea
@@ -801,14 +801,14 @@ export const GeminiIntelligenceCenter: React.FC<GeminiIntelligenceCenterProps> =
                 placeholder="Describe the geopolitical visual scene, satellite map sweep, or disaster fly-through..."
                 className={`w-full p-3 rounded-xl border text-sm outline-none transition-colors ${
                   isDark
-                    ? 'bg-[#050B16] border-cyan-500/30 text-white focus:border-cyan-400'
-                    : 'bg-white border-slate-300 text-slate-900 focus:border-cyan-600'
+                    ? 'bg-[color:var(--wp-bg-primary)] border-[color:var(--wp-border)] text-white focus:border-[color:var(--wp-border-strong)]'
+                    : 'bg-white border-slate-300 text-slate-900 focus:border-[color:var(--wp-border-strong)]'
                 }`}
               />
 
               {/* Sample Prompts */}
               <div className="flex flex-wrap gap-1.5 text-xs">
-                <span className="text-[#8FA5C2] text-[11px] self-center">Presets:</span>
+                <span className="text-[color:var(--wp-text-secondary)] text-[11px] self-center">Presets:</span>
                 {[
                   'Satellite radar sweep over Indo-Pacific shipping lanes with glowing naval telemetry',
                   'Seismic epicenter tremor visualization across tectonic plates with altitude heatmap',
@@ -818,7 +818,7 @@ export const GeminiIntelligenceCenter: React.FC<GeminiIntelligenceCenterProps> =
                     key={idx}
                     type="button"
                     onClick={() => setVideoPrompt(sample)}
-                    className="px-2 py-1 rounded border border-cyan-500/20 text-[11px] text-[#8FA5C2] hover:text-cyan-300 hover:border-cyan-400 transition-colors cursor-pointer text-left truncate max-w-[280px]"
+                    className="px-2 py-1 rounded border border-[color:var(--wp-border)] text-[11px] text-[color:var(--wp-text-secondary)] hover:text-cyan-300 hover:border-[color:var(--wp-border-strong)] transition-colors cursor-pointer text-left truncate max-w-[280px]"
                   >
                     {sample}
                   </button>
@@ -828,7 +828,7 @@ export const GeminiIntelligenceCenter: React.FC<GeminiIntelligenceCenterProps> =
 
             {/* Aspect Ratio Selector */}
             <div className="flex items-center gap-4 text-xs font-mono-tabular">
-              <span className="text-[#8FA5C2] uppercase tracking-wider font-semibold">
+              <span className="text-[color:var(--wp-text-secondary)] uppercase tracking-wider font-semibold">
                 Aspect Ratio:
               </span>
               <div className="flex items-center gap-2">
@@ -837,9 +837,9 @@ export const GeminiIntelligenceCenter: React.FC<GeminiIntelligenceCenterProps> =
                   onClick={() => setVideoAspectRatio('16:9')}
                   className={`px-3 py-1.5 rounded-lg border font-semibold transition-colors cursor-pointer ${
                     videoAspectRatio === '16:9'
-                      ? 'bg-cyan-500 text-[#050B16] border-cyan-400 font-bold'
+                      ? 'bg-cyan-500 text-[color:var(--wp-on-accent)] border-[color:var(--wp-border-strong)] font-bold'
                       : isDark
-                      ? 'border-cyan-500/20 text-[#8FA5C2]'
+                      ? 'border-[color:var(--wp-border)] text-[color:var(--wp-text-secondary)]'
                       : 'border-slate-300 text-slate-600'
                   }`}
                 >
@@ -850,9 +850,9 @@ export const GeminiIntelligenceCenter: React.FC<GeminiIntelligenceCenterProps> =
                   onClick={() => setVideoAspectRatio('9:16')}
                   className={`px-3 py-1.5 rounded-lg border font-semibold transition-colors cursor-pointer ${
                     videoAspectRatio === '9:16'
-                      ? 'bg-cyan-500 text-[#050B16] border-cyan-400 font-bold'
+                      ? 'bg-cyan-500 text-[color:var(--wp-on-accent)] border-[color:var(--wp-border-strong)] font-bold'
                       : isDark
-                      ? 'border-cyan-500/20 text-[#8FA5C2]'
+                      ? 'border-[color:var(--wp-border)] text-[color:var(--wp-text-secondary)]'
                       : 'border-slate-300 text-slate-600'
                   }`}
                 >
@@ -867,7 +867,7 @@ export const GeminiIntelligenceCenter: React.FC<GeminiIntelligenceCenterProps> =
                 type="button"
                 onClick={handleGenerateVideo}
                 disabled={!videoPrompt.trim() || isVideoGenerating}
-                className="wp-btn-primary px-6 py-3 text-sm font-mono-tabular font-bold flex items-center gap-2 disabled:opacity-40 cursor-pointer shadow-[0_0_15px_rgba(34,211,238,0.3)]"
+                className="wp-btn-primary px-6 py-3 text-sm font-mono-tabular font-bold flex items-center gap-2 disabled:opacity-40 cursor-pointer shadow-[0_0_15px_rgba(255,77,26,0.3)]"
               >
                 {isVideoGenerating ? (
                   <Loader2 className="w-4 h-4 animate-spin" />
@@ -883,9 +883,9 @@ export const GeminiIntelligenceCenter: React.FC<GeminiIntelligenceCenterProps> =
               <div
                 className={`p-4 rounded-xl border text-xs font-mono flex items-center gap-3 ${
                   isVideoGenerating
-                    ? 'bg-cyan-500/10 border-cyan-500/30 text-cyan-300'
+                    ? 'bg-cyan-500/10 border-[color:var(--wp-border)] text-cyan-300'
                     : isDark
-                    ? 'bg-[#0A1830] border-cyan-500/20 text-[#8FA5C2]'
+                    ? 'bg-[color:var(--wp-bg-secondary)] border-[color:var(--wp-border)] text-[color:var(--wp-text-secondary)]'
                     : 'bg-slate-100 border-slate-200 text-slate-700'
                 }`}
               >
@@ -898,7 +898,7 @@ export const GeminiIntelligenceCenter: React.FC<GeminiIntelligenceCenterProps> =
             {generatedVideoUrl && (
               <div
                 className={`p-4 rounded-2xl border space-y-3 ${
-                  isDark ? 'bg-[#0A1830] border-cyan-500/30' : 'bg-slate-100 border-slate-200'
+                  isDark ? 'bg-[color:var(--wp-bg-secondary)] border-[color:var(--wp-border)]' : 'bg-slate-100 border-slate-200'
                 }`}
               >
                 <div className="flex items-center justify-between">
@@ -936,13 +936,13 @@ export const GeminiIntelligenceCenter: React.FC<GeminiIntelligenceCenterProps> =
             <audio ref={audioElementRef} className="hidden" onEnded={() => setIsPlayingAudio(false)} />
 
             <div>
-              <div className="w-16 h-16 rounded-2xl bg-cyan-500/15 border border-cyan-400/40 flex items-center justify-center text-cyan-400 mx-auto mb-3 shadow-[0_0_25px_rgba(34,211,238,0.25)]">
+              <div className="w-16 h-16 rounded-2xl bg-cyan-500/15 border border-[color:var(--wp-border-strong)] flex items-center justify-center text-cyan-400 mx-auto mb-3 shadow-[0_0_25px_rgba(255,77,26,0.25)]">
                 <Headphones className="w-8 h-8" />
               </div>
               <h3 className="text-xl font-bold font-editorial">
                 Real-Time Voice Dispatch (Live API)
               </h3>
-              <p className="text-sm text-[#8FA5C2] mt-1">
+              <p className="text-sm text-[color:var(--wp-text-secondary)] mt-1">
                 Powered by model <span className="font-mono text-cyan-300">gemini-3.8-live</span>.
                 Speak your query; receive low-latency spoken situation room briefings directly from the intelligence engine.
               </p>
@@ -958,10 +958,10 @@ export const GeminiIntelligenceCenter: React.FC<GeminiIntelligenceCenterProps> =
                   isVoiceListening
                     ? 'bg-rose-500/20 border-rose-400 text-rose-300 shadow-[0_0_35px_rgba(244,63,94,0.6)] animate-pulse'
                     : isVoiceProcessing
-                    ? 'bg-cyan-500/20 border-cyan-400 text-cyan-300 animate-pulse'
+                    ? 'bg-cyan-500/20 border-[color:var(--wp-border-strong)] text-cyan-300 animate-pulse'
                     : isDark
-                    ? 'bg-[#0A1830] border-cyan-500/40 text-cyan-400 hover:border-cyan-300 hover:shadow-[0_0_25px_rgba(34,211,238,0.4)]'
-                    : 'bg-white border-cyan-600/40 text-cyan-700 hover:border-cyan-600 shadow-md'
+                    ? 'bg-[color:var(--wp-bg-secondary)] border-[color:var(--wp-border)] text-cyan-400 hover:border-[color:var(--wp-border-strong)] hover:shadow-[0_0_25px_rgba(255,77,26,0.4)]'
+                    : 'bg-white border-cyan-600/40 text-cyan-700 hover:border-[color:var(--wp-border-strong)] shadow-md'
                 }`}
               >
                 {isVoiceListening ? (
@@ -982,7 +982,7 @@ export const GeminiIntelligenceCenter: React.FC<GeminiIntelligenceCenterProps> =
                 )}
               </button>
 
-              <div className="text-xs text-[#8FA5C2] font-mono">
+              <div className="text-xs text-[color:var(--wp-text-secondary)] font-mono">
                 {isVoiceListening
                   ? 'Listening to microphone... Speak clearly.'
                   : isVoiceProcessing
@@ -996,7 +996,7 @@ export const GeminiIntelligenceCenter: React.FC<GeminiIntelligenceCenterProps> =
             {/* Conversation Log */}
             <div
               className={`w-full text-left p-4 rounded-xl border max-h-[220px] overflow-y-auto space-y-2.5 ${
-                isDark ? 'bg-[#0A1830] border-cyan-500/25' : 'bg-slate-100 border-slate-200'
+                isDark ? 'bg-[color:var(--wp-bg-secondary)] border-[color:var(--wp-border)]' : 'bg-slate-100 border-slate-200'
               }`}
             >
               <div className="text-xs font-mono-tabular uppercase tracking-wider text-cyan-400 font-bold mb-1">
@@ -1011,7 +1011,7 @@ export const GeminiIntelligenceCenter: React.FC<GeminiIntelligenceCenterProps> =
                   >
                     {log.sender === 'user' ? 'You: ' : 'Live Dispatch: '}
                   </span>
-                  <span className={isDark ? 'text-[#E6F1FF]' : 'text-slate-900'}>{log.text}</span>
+                  <span className={isDark ? 'text-[color:var(--wp-text-primary)]' : 'text-slate-900'}>{log.text}</span>
                 </div>
               ))}
             </div>

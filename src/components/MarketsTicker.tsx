@@ -49,27 +49,27 @@ export const MarketsTicker: React.FC<MarketsTickerProps> = ({
       aria-label="Live sovereign FX, stock indices, commodities, digital assets, and global attention index"
       className={`border transition-colors duration-200 ${
         isDark
-          ? 'bg-[#101217] border-[#222631] text-[#F3F2EE]'
-          : 'bg-[#FCFAF5] border-[#DCD5C7] text-[#181615]'
+          ? 'bg-[color:var(--wp-bg-secondary)] border-[color:var(--wp-border)] text-[color:var(--wp-text-primary)]'
+          : 'bg-[color:var(--wp-bg-primary)] border-[color:var(--wp-border)] text-[color:var(--wp-text-primary)]'
       }`}
     >
       {/* Row 1: Stock Indices, Gold, Oil, USD/INR, Sovereign FX + Benchmark Digital Assets Ledger Ribbon */}
       <div
         className={`flex items-stretch overflow-x-auto no-scrollbar divide-x ${
-          isDark ? 'divide-[#222631]' : 'divide-[#DCD5C7]'
+          isDark ? 'divide-[color:var(--wp-border)]' : 'divide-[color:var(--wp-border)]'
         }`}
       >
         <div
           className={`px-4 py-2 shrink-0 flex flex-col justify-center ${
-            isDark ? 'bg-[#090A0D]' : 'bg-[#EFEAE0]/60'
+            isDark ? 'bg-[color:var(--wp-bg-primary)]' : 'bg-[color:var(--wp-bg-secondary)]/60'
           }`}
         >
           <div className="flex items-center gap-1.5">
-            <span className="text-[10px] font-mono-tabular uppercase tracking-wider text-[#E05A2B] font-semibold">
+            <span className="text-[10px] font-mono-tabular uppercase tracking-wider text-[color:var(--wp-accent)] font-semibold">
               Live Tape
             </span>
             {asOfTime && (
-              <span className={`text-[10px] font-mono-tabular font-medium ${isDark ? 'text-[#8C93A1]' : 'text-[#666159]'}`}>
+              <span className={`text-[10px] font-mono-tabular font-medium ${isDark ? 'text-[color:var(--wp-text-muted)]' : 'text-[color:var(--wp-text-muted)]'}`}>
                 as of {asOfTime}
               </span>
             )}
@@ -87,12 +87,12 @@ export const MarketsTicker: React.FC<MarketsTickerProps> = ({
               target="_blank"
               rel="noopener noreferrer"
               className={`px-3.5 py-2 flex flex-col justify-center whitespace-nowrap shrink-0 transition-colors ${
-                isDark ? 'hover:bg-[#151820]' : 'hover:bg-[#EFEAE0]/50'
+                isDark ? 'hover:bg-[color:var(--wp-bg-elevated)]' : 'hover:bg-[color:var(--wp-bg-secondary)]/50'
               }`}
             >
               <div className="flex items-center gap-1.5 text-[11px] font-mono-tabular">
-                <span className="font-bold text-[#E05A2B]">{asset.symbol}</span>
-                <span className={isDark ? 'text-[#8C93A1]' : 'text-[#666159]'}>{asset.category}</span>
+                <span className="font-bold text-[color:var(--wp-accent)]">{asset.symbol}</span>
+                <span className={isDark ? 'text-[color:var(--wp-text-muted)]' : 'text-[color:var(--wp-text-muted)]'}>{asset.category}</span>
               </div>
               <div className="flex items-center gap-2 font-mono-tabular text-xs mt-0.5">
                 {asset.price !== null ? (
@@ -118,7 +118,7 @@ export const MarketsTicker: React.FC<MarketsTickerProps> = ({
                     )}
                   </>
                 ) : (
-                  <span className={isDark ? 'text-[#8C93A1]' : 'text-[#666159]'}>No data</span>
+                  <span className={isDark ? 'text-[color:var(--wp-text-muted)]' : 'text-[color:var(--wp-text-muted)]'}>No data</span>
                 )}
               </div>
             </a>
@@ -135,12 +135,12 @@ export const MarketsTicker: React.FC<MarketsTickerProps> = ({
               target="_blank"
               rel="noopener noreferrer"
               className={`px-3.5 py-2 flex flex-col justify-center whitespace-nowrap shrink-0 transition-colors ${
-                isDark ? 'hover:bg-[#151820]' : 'hover:bg-[#EFEAE0]/50'
+                isDark ? 'hover:bg-[color:var(--wp-bg-elevated)]' : 'hover:bg-[color:var(--wp-bg-secondary)]/50'
               }`}
             >
               <div className="flex items-center gap-1.5 text-[11px] font-mono-tabular">
                 <span className="font-bold">{fx.pair}</span>
-                <span className={isDark ? 'text-[#8C93A1]' : 'text-[#666159]'}>ECB</span>
+                <span className={isDark ? 'text-[color:var(--wp-text-muted)]' : 'text-[color:var(--wp-text-muted)]'}>ECB</span>
               </div>
               <div className="flex items-center gap-2 font-mono-tabular text-xs mt-0.5">
                 <span className="font-semibold">
@@ -183,12 +183,12 @@ export const MarketsTicker: React.FC<MarketsTickerProps> = ({
                 rel="noopener noreferrer"
                 title={asOfTime ? `${c.name} price as of ${asOfTime}` : undefined}
                 className={`px-3.5 py-2 flex flex-col justify-center whitespace-nowrap shrink-0 transition-colors ${
-                  isDark ? 'hover:bg-[#151820]' : 'hover:bg-[#EFEAE0]/50'
+                  isDark ? 'hover:bg-[color:var(--wp-bg-elevated)]' : 'hover:bg-[color:var(--wp-bg-secondary)]/50'
                 }`}
               >
                 <div className="flex items-center gap-1.5 text-[11px] font-mono-tabular">
                   <span className="font-bold">{c.symbol}/USD</span>
-                  <span className={isDark ? 'text-[#8C93A1]' : 'text-[#666159]'}>{c.name}</span>
+                  <span className={isDark ? 'text-[color:var(--wp-text-muted)]' : 'text-[color:var(--wp-text-muted)]'}>{c.name}</span>
                 </div>
                 <div className="flex items-center gap-2 font-mono-tabular text-xs mt-0.5">
                   <span className="font-semibold">
@@ -222,11 +222,11 @@ export const MarketsTicker: React.FC<MarketsTickerProps> = ({
         <div
           className={`px-4 py-2 border-t flex items-center gap-4 overflow-x-auto no-scrollbar text-xs ${
             isDark
-              ? 'border-[#222631] bg-[#090A0D]/50 text-[#8C93A1]'
-              : 'border-[#DCD5C7] bg-[#EFEAE0]/40 text-[#666159]'
+              ? 'border-[color:var(--wp-border)] bg-[color:var(--wp-bg-primary)]/50 text-[color:var(--wp-text-muted)]'
+              : 'border-[color:var(--wp-border)] bg-[color:var(--wp-bg-secondary)]/40 text-[color:var(--wp-text-muted)]'
           }`}
         >
-          <span className="font-mono-tabular text-[11px] uppercase tracking-wider font-semibold text-[#E05A2B] shrink-0">
+          <span className="font-mono-tabular text-[11px] uppercase tracking-wider font-semibold text-[color:var(--wp-accent)] shrink-0">
             Wikipedia Most Viewed:
           </span>
           {wikiTrends.slice(0, 8).map((w) => (
@@ -235,11 +235,11 @@ export const MarketsTicker: React.FC<MarketsTickerProps> = ({
               href={w.url}
               target="_blank"
               rel="noopener noreferrer"
-              className={`hover:text-[#E05A2B] hover:underline inline-flex items-center gap-1 whitespace-nowrap shrink-0 ${
-                isDark ? 'text-[#F3F2EE]' : 'text-[#181615]'
+              className={`hover:text-[color:var(--wp-accent)] hover:underline inline-flex items-center gap-1 whitespace-nowrap shrink-0 ${
+                isDark ? 'text-[color:var(--wp-text-primary)]' : 'text-[color:var(--wp-text-primary)]'
               }`}
             >
-              <span className="font-mono-tabular text-[#E05A2B]">0{w.rank}</span>
+              <span className="font-mono-tabular text-[color:var(--wp-accent)]">0{w.rank}</span>
               <span className="font-medium">{w.displayTitle}</span>
               <span className="font-mono-tabular text-[11px] opacity-60">
                 ({Math.round(w.views / 1000)}k)

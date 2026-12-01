@@ -263,23 +263,23 @@ export const DomainTabsView: React.FC<DomainTabsViewProps> = ({
         aria-labelledby="all-countries-heading"
         className={`border border-t-2 p-4 sm:p-5 space-y-4 transition-colors duration-200 ${
           isDark
-            ? 'bg-[#101217] border-[#222631] border-t-[#E05A2B] text-[#F3F2EE]'
-            : 'bg-[#FCFAF5] border-[#DCD5C7] border-t-[#E05A2B] text-[#181615]'
+            ? 'bg-[color:var(--wp-bg-secondary)] border-[color:var(--wp-border)] border-t-[color:var(--wp-accent)] text-[color:var(--wp-text-primary)]'
+            : 'bg-[color:var(--wp-bg-primary)] border-[color:var(--wp-border)] border-t-[color:var(--wp-accent)] text-[color:var(--wp-text-primary)]'
         }`}
       >
         <div
           className={`pb-3.5 border-b flex flex-wrap items-center justify-between gap-3 ${
-            isDark ? 'border-[#222631]' : 'border-[#DCD5C7]'
+            isDark ? 'border-[color:var(--wp-border)]' : 'border-[color:var(--wp-border)]'
           }`}
         >
           <div>
-            <div className="flex items-center gap-2 text-[11px] font-mono-tabular uppercase tracking-wider text-[#E05A2B] font-semibold">
+            <div className="flex items-center gap-2 text-[11px] font-mono-tabular uppercase tracking-wider text-[color:var(--wp-accent)] font-semibold">
               <Globe className="w-3.5 h-3.5" />
               <span>Global Sovereign Country Monitoring System</span>
             </div>
             <h2
               id="all-countries-heading"
-              className="font-editorial text-xl font-semibold tracking-tight mt-0.5"
+              className="font-editorial text-xl sm:text-2xl font-black tracking-[-0.035em] mt-0.5"
             >
               All Countries Situation Matrix ({allCountriesDirectory.length} Nations · {activeCount} Active)
             </h2>
@@ -287,16 +287,16 @@ export const DomainTabsView: React.FC<DomainTabsViewProps> = ({
 
           <div className="flex flex-wrap items-center gap-2">
             <div className="relative">
-              <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-[#8C93A1]" />
+              <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-[color:var(--wp-text-muted)]" />
               <input
                 type="search"
                 value={countrySearch}
                 onChange={(e) => setCountrySearch(e.target.value)}
                 placeholder="Search country or ISO (e.g. India, IN, Japan)..."
-                className={`min-h-[38px] pl-8 pr-3 py-1.5 border text-xs font-mono-tabular focus:outline-none focus:border-[#E05A2B] ${
+                className={`min-h-[38px] pl-8 pr-3 py-1.5 border text-xs font-mono-tabular focus:outline-none focus:border-[color:var(--wp-accent)] ${
                   isDark
-                    ? 'bg-[#090A0D] border-[#222631] text-[#F3F2EE]'
-                    : 'bg-[#EFEAE0]/50 border-[#DCD5C7] text-[#181615]'
+                    ? 'bg-[color:var(--wp-bg-primary)] border-[color:var(--wp-border)] text-[color:var(--wp-text-primary)]'
+                    : 'bg-[color:var(--wp-bg-secondary)]/50 border-[color:var(--wp-border)] text-[color:var(--wp-text-primary)]'
                 }`}
               />
             </div>
@@ -307,8 +307,8 @@ export const DomainTabsView: React.FC<DomainTabsViewProps> = ({
               aria-label="Filter countries by region"
               className={`min-h-[38px] px-3 py-1.5 border text-xs font-mono-tabular cursor-pointer ${
                 isDark
-                  ? 'bg-[#090A0D] border-[#222631] text-[#F3F2EE]'
-                  : 'bg-[#EFEAE0]/50 border-[#DCD5C7] text-[#181615]'
+                  ? 'bg-[color:var(--wp-bg-primary)] border-[color:var(--wp-border)] text-[color:var(--wp-text-primary)]'
+                  : 'bg-[color:var(--wp-bg-secondary)]/50 border-[color:var(--wp-border)] text-[color:var(--wp-text-primary)]'
               }`}
             >
               <option value="All">All Regions</option>
@@ -323,10 +323,10 @@ export const DomainTabsView: React.FC<DomainTabsViewProps> = ({
               onClick={() => setShowActiveCountriesOnly((prev) => !prev)}
               className={`min-h-[38px] px-3 py-1.5 border text-xs font-mono-tabular cursor-pointer transition-colors ${
                 showActiveCountriesOnly
-                  ? 'bg-[#E05A2B] border-[#E05A2B] text-white font-semibold'
+                  ? 'bg-[color:var(--wp-accent)] border-[color:var(--wp-accent)] text-white font-semibold'
                   : isDark
-                  ? 'bg-[#090A0D] border-[#222631] text-[#8C93A1] hover:text-[#F3F2EE]'
-                  : 'bg-[#EFEAE0]/50 border-[#DCD5C7] text-[#666159] hover:text-[#181615]'
+                  ? 'bg-[color:var(--wp-bg-primary)] border-[color:var(--wp-border)] text-[color:var(--wp-text-muted)] hover:text-[color:var(--wp-text-primary)]'
+                  : 'bg-[color:var(--wp-bg-secondary)]/50 border-[color:var(--wp-border)] text-[color:var(--wp-text-muted)] hover:text-[color:var(--wp-text-primary)]'
               }`}
             >
               {showActiveCountriesOnly ? 'Showing Active Only' : 'Show Active Only'}
@@ -339,8 +339,8 @@ export const DomainTabsView: React.FC<DomainTabsViewProps> = ({
           {allCountriesDirectory.map((c) => {
             const isFollowed = settings.followedCountries.includes(c.code);
             const topicColor = c.dominantTopic
-              ? TOPIC_COLORS[c.dominantTopic]?.hex || '#E05A2B'
-              : '#8C93A1';
+              ? TOPIC_COLORS[c.dominantTopic]?.hex || '#FF4D1A'
+              : '#A3A3A3';
 
             return (
               <div
@@ -348,11 +348,11 @@ export const DomainTabsView: React.FC<DomainTabsViewProps> = ({
                 className={`p-3.5 border flex flex-col justify-between gap-2.5 transition-colors ${
                   c.storyCount > 0
                     ? isDark
-                      ? 'bg-[#090A0D] border-[#222631] hover:border-[#E05A2B]'
-                      : 'bg-[#FCFAF5] border-[#DCD5C7] hover:border-[#E05A2B]'
+                      ? 'bg-[color:var(--wp-bg-primary)] border-[color:var(--wp-border)] hover:border-[color:var(--wp-accent)]'
+                      : 'bg-[color:var(--wp-bg-primary)] border-[color:var(--wp-border)] hover:border-[color:var(--wp-accent)]'
                     : isDark
-                    ? 'bg-[#090A0D]/50 border-[#222631]/60 opacity-80 hover:opacity-100'
-                    : 'bg-[#EFEAE0]/30 border-[#DCD5C7]/60 opacity-80 hover:opacity-100'
+                    ? 'bg-[color:var(--wp-bg-primary)]/50 border-[color:var(--wp-border)]/60 opacity-80 hover:opacity-100'
+                    : 'bg-[color:var(--wp-bg-secondary)]/30 border-[color:var(--wp-border)]/60 opacity-80 hover:opacity-100'
                 }`}
               >
                 <div>
@@ -364,12 +364,12 @@ export const DomainTabsView: React.FC<DomainTabsViewProps> = ({
                     >
                       <span className="text-xl">{getCountryFlag(c.code)}</span>
                       <div>
-                        <h3 className="text-sm font-semibold group-hover:text-[#E05A2B] transition-colors">
+                        <h3 className="text-sm font-semibold group-hover:text-[color:var(--wp-accent)] transition-colors">
                           {c.name}
                         </h3>
                         <span
                           className={`text-[10px] font-mono-tabular ${
-                            isDark ? 'text-[#8C93A1]' : 'text-[#666159]'
+                            isDark ? 'text-[color:var(--wp-text-muted)]' : 'text-[color:var(--wp-text-muted)]'
                           }`}
                         >
                           ISO: {c.code} · {c.region}
@@ -380,10 +380,10 @@ export const DomainTabsView: React.FC<DomainTabsViewProps> = ({
                     <span
                       className={`px-2 py-0.5 text-[11px] font-mono-tabular font-semibold border ${
                         c.storyCount > 0
-                          ? 'border-[#E05A2B]/50 bg-[#E05A2B]/15 text-[#E05A2B]'
+                          ? 'border-[color:var(--wp-accent)]/50 bg-[color:var(--wp-accent)]/15 text-[color:var(--wp-accent)]'
                           : isDark
-                          ? 'border-[#222631] text-[#8C93A1]'
-                          : 'border-[#DCD5C7] text-[#666159]'
+                          ? 'border-[color:var(--wp-border)] text-[color:var(--wp-text-muted)]'
+                          : 'border-[color:var(--wp-border)] text-[color:var(--wp-text-muted)]'
                       }`}
                     >
                       {c.storyCount} {c.storyCount === 1 ? 'story' : 'stories'}
@@ -404,7 +404,7 @@ export const DomainTabsView: React.FC<DomainTabsViewProps> = ({
                       <button
                         type="button"
                         onClick={() => onSelectStory(c.latestStory!)}
-                        className="text-left text-xs line-clamp-2 hover:text-[#E05A2B] transition-colors cursor-pointer"
+                        className="text-left text-xs line-clamp-2 hover:text-[color:var(--wp-accent)] transition-colors cursor-pointer"
                       >
                         {c.latestStory.headline}
                       </button>
@@ -412,7 +412,7 @@ export const DomainTabsView: React.FC<DomainTabsViewProps> = ({
                   ) : (
                     <p
                       className={`mt-2.5 text-xs font-mono-tabular ${
-                        isDark ? 'text-[#8C93A1]/70' : 'text-[#666159]/70'
+                        isDark ? 'text-[color:var(--wp-text-muted)]/70' : 'text-[color:var(--wp-text-muted)]/70'
                       }`}
                     >
                       No active high-severity alerts in current cycle.
@@ -423,13 +423,13 @@ export const DomainTabsView: React.FC<DomainTabsViewProps> = ({
                 {/* Actions: Dossier, Follow Country, Compare */}
                 <div
                   className={`pt-2 border-t flex items-center justify-between gap-1.5 text-[11px] font-mono-tabular ${
-                    isDark ? 'border-[#222631]' : 'border-[#DCD5C7]'
+                    isDark ? 'border-[color:var(--wp-border)]' : 'border-[color:var(--wp-border)]'
                   }`}
                 >
                   <button
                     type="button"
                     onClick={() => onSelectCountry(c.code)}
-                    className="px-2 py-1 border border-transparent hover:border-[#E05A2B] text-[#E05A2B] font-semibold cursor-pointer"
+                    className="px-2 py-1 border border-transparent hover:border-[color:var(--wp-accent)] text-[color:var(--wp-accent)] font-semibold cursor-pointer"
                   >
                     Dossier →
                   </button>
@@ -440,8 +440,8 @@ export const DomainTabsView: React.FC<DomainTabsViewProps> = ({
                       onClick={() => onCompareCountry(c.code)}
                       className={`px-2 py-1 border transition-colors cursor-pointer inline-flex items-center gap-1 ${
                         isDark
-                          ? 'border-[#222631] text-[#8C93A1] hover:text-[#F3F2EE]'
-                          : 'border-[#DCD5C7] text-[#666159] hover:text-[#181615]'
+                          ? 'border-[color:var(--wp-border)] text-[color:var(--wp-text-muted)] hover:text-[color:var(--wp-text-primary)]'
+                          : 'border-[color:var(--wp-border)] text-[color:var(--wp-text-muted)] hover:text-[color:var(--wp-text-primary)]'
                       }`}
                       title={`Compare ${c.name} side-by-side`}
                     >
@@ -454,10 +454,10 @@ export const DomainTabsView: React.FC<DomainTabsViewProps> = ({
                       onClick={() => onToggleFollowCountry(c.code)}
                       className={`px-2 py-1 border transition-colors cursor-pointer inline-flex items-center gap-1 ${
                         isFollowed
-                          ? 'border-[#E05A2B] bg-[#E05A2B]/15 text-[#E05A2B] font-semibold'
+                          ? 'border-[color:var(--wp-accent)] bg-[color:var(--wp-accent)]/15 text-[color:var(--wp-accent)] font-semibold'
                           : isDark
-                          ? 'border-[#222631] text-[#8C93A1] hover:text-[#F3F2EE]'
-                          : 'border-[#DCD5C7] text-[#666159] hover:text-[#181615]'
+                          ? 'border-[color:var(--wp-border)] text-[color:var(--wp-text-muted)] hover:text-[color:var(--wp-text-primary)]'
+                          : 'border-[color:var(--wp-border)] text-[color:var(--wp-text-muted)] hover:text-[color:var(--wp-text-primary)]'
                       }`}
                     >
                       {isFollowed ? <Check className="w-3 h-3" /> : <Plus className="w-3 h-3" />}
@@ -482,7 +482,7 @@ export const DomainTabsView: React.FC<DomainTabsViewProps> = ({
           title: punjabOnly
             ? 'Punjab Focus Monitor (Chandigarh · Amritsar · Ludhiana · Jalandhar · Patiala)'
             : 'India National & State Situation Monitor (IN)',
-          icon: <Globe className="w-4 h-4 text-[#E05A2B]" />,
+          icon: <Globe className="w-4 h-4 text-[color:var(--wp-accent)]" />,
         };
       case 'cyber':
         return {
@@ -506,19 +506,19 @@ export const DomainTabsView: React.FC<DomainTabsViewProps> = ({
         return {
           kicker: 'PERSONALIZED INTELLIGENCE FEED',
           title: `My Followed Countries (${settings.followedCountries.length}) & Topics (${settings.followedTopics.length})`,
-          icon: <Activity className="w-4 h-4 text-[#E05A2B]" />,
+          icon: <Activity className="w-4 h-4 text-[color:var(--wp-accent)]" />,
         };
       case 'saved':
         return {
           kicker: 'ACCOUNT & LOCAL ARCHIVE',
           title: `Saved Bookmarks (${bookmarks.length})`,
-          icon: <Bookmark className="w-4 h-4 text-[#E05A2B]" />,
+          icon: <Bookmark className="w-4 h-4 text-[color:var(--wp-accent)]" />,
         };
       default:
         return {
           kicker: 'DISPATCHES',
           title: 'Filtered Dispatches',
-          icon: <Globe className="w-4 h-4 text-[#E05A2B]" />,
+          icon: <Globe className="w-4 h-4 text-[color:var(--wp-accent)]" />,
         };
     }
   };
@@ -530,22 +530,22 @@ export const DomainTabsView: React.FC<DomainTabsViewProps> = ({
       aria-label={meta.title}
       className={`border border-t-2 p-4 sm:p-5 space-y-4 transition-colors duration-200 ${
         isDark
-          ? 'bg-[#101217] border-[#222631] border-t-[#E05A2B] text-[#F3F2EE]'
-          : 'bg-[#FCFAF5] border-[#DCD5C7] border-t-[#E05A2B] text-[#181615]'
+          ? 'bg-[color:var(--wp-bg-secondary)] border-[color:var(--wp-border)] border-t-[color:var(--wp-accent)] text-[color:var(--wp-text-primary)]'
+          : 'bg-[color:var(--wp-bg-primary)] border-[color:var(--wp-border)] border-t-[color:var(--wp-accent)] text-[color:var(--wp-text-primary)]'
       }`}
     >
       {/* Header Bar */}
       <div
         className={`pb-3.5 border-b flex flex-wrap items-center justify-between gap-3 ${
-          isDark ? 'border-[#222631]' : 'border-[#DCD5C7]'
+          isDark ? 'border-[color:var(--wp-border)]' : 'border-[color:var(--wp-border)]'
         }`}
       >
         <div>
-          <div className="flex items-center gap-2 text-[11px] font-mono-tabular uppercase tracking-wider text-[#E05A2B] font-semibold">
+          <div className="flex items-center gap-2 text-[11px] font-mono-tabular uppercase tracking-wider text-[color:var(--wp-accent)] font-semibold">
             {meta.icon}
             <span>{meta.kicker}</span>
           </div>
-          <h2 className="font-editorial text-xl font-semibold tracking-tight mt-0.5">
+          <h2 className="font-editorial text-xl sm:text-2xl font-black tracking-[-0.035em] mt-0.5">
             {meta.title}
           </h2>
         </div>
@@ -553,16 +553,16 @@ export const DomainTabsView: React.FC<DomainTabsViewProps> = ({
         {/* Tab-Specific Quick Controls */}
         <div className="flex flex-wrap items-center gap-2">
           {activeTab === 'india' && (
-            <div className="flex items-center border border-[#E05A2B]/50">
+            <div className="flex items-center border border-[color:var(--wp-accent)]/50">
               <button
                 type="button"
                 onClick={() => onTogglePunjabOnly(false)}
                 className={`min-h-[38px] px-3 py-1.5 text-xs font-mono-tabular cursor-pointer transition-colors ${
                   !punjabOnly
-                    ? 'bg-[#E05A2B] text-white font-semibold'
+                    ? 'bg-[color:var(--wp-accent)] text-white font-semibold'
                     : isDark
-                    ? 'bg-[#090A0D] text-[#8C93A1] hover:text-[#F3F2EE]'
-                    : 'bg-[#FCFAF5] text-[#666159] hover:text-[#181615]'
+                    ? 'bg-[color:var(--wp-bg-primary)] text-[color:var(--wp-text-muted)] hover:text-[color:var(--wp-text-primary)]'
+                    : 'bg-[color:var(--wp-bg-primary)] text-[color:var(--wp-text-muted)] hover:text-[color:var(--wp-text-primary)]'
                 }`}
               >
                 🇮🇳 All India ({stories.filter((s) => s.country === 'IN').length})
@@ -572,10 +572,10 @@ export const DomainTabsView: React.FC<DomainTabsViewProps> = ({
                 onClick={() => onTogglePunjabOnly(true)}
                 className={`min-h-[38px] px-3 py-1.5 text-xs font-mono-tabular cursor-pointer transition-colors ${
                   punjabOnly
-                    ? 'bg-[#E05A2B] text-white font-semibold'
+                    ? 'bg-[color:var(--wp-accent)] text-white font-semibold'
                     : isDark
-                    ? 'bg-[#090A0D] text-[#8C93A1] hover:text-[#F3F2EE]'
-                    : 'bg-[#FCFAF5] text-[#666159] hover:text-[#181615]'
+                    ? 'bg-[color:var(--wp-bg-primary)] text-[color:var(--wp-text-muted)] hover:text-[color:var(--wp-text-primary)]'
+                    : 'bg-[color:var(--wp-bg-primary)] text-[color:var(--wp-text-muted)] hover:text-[color:var(--wp-text-primary)]'
                 }`}
               >
                 🌾 {labels.punjabFilter} (ਪੰਜਾਬ)
@@ -583,7 +583,7 @@ export const DomainTabsView: React.FC<DomainTabsViewProps> = ({
             </div>
           )}
 
-          <span className="text-xs font-mono-tabular text-[#E05A2B] font-semibold">
+          <span className="text-xs font-mono-tabular text-[color:var(--wp-accent)] font-semibold">
             {tabStories.length} {tabStories.length === 1 ? 'dispatch' : 'dispatches'}
           </span>
         </div>
@@ -594,8 +594,8 @@ export const DomainTabsView: React.FC<DomainTabsViewProps> = ({
         <div
           className={`p-3 border text-xs font-mono-tabular flex items-center justify-between gap-3 ${
             isDark
-              ? 'bg-[#090A0D] border-[#222631] text-[#8C93A1]'
-              : 'bg-[#EFEAE0]/60 border-[#DCD5C7] text-[#666159]'
+              ? 'bg-[color:var(--wp-bg-primary)] border-[color:var(--wp-border)] text-[color:var(--wp-text-muted)]'
+              : 'bg-[color:var(--wp-bg-secondary)]/60 border-[color:var(--wp-border)] text-[color:var(--wp-text-muted)]'
           }`}
         >
           <span>{acledInfo.message}</span>
@@ -609,11 +609,11 @@ export const DomainTabsView: React.FC<DomainTabsViewProps> = ({
       {activeTab === 'myfeed' && (
         <div
           className={`p-3.5 border space-y-3 ${
-            isDark ? 'bg-[#090A0D] border-[#222631]' : 'bg-[#EFEAE0]/50 border-[#DCD5C7]'
+            isDark ? 'bg-[color:var(--wp-bg-primary)] border-[color:var(--wp-border)]' : 'bg-[color:var(--wp-bg-secondary)]/50 border-[color:var(--wp-border)]'
           }`}
         >
           <div className="flex flex-wrap items-center gap-1.5">
-            <span className="text-[11px] font-mono-tabular uppercase tracking-wider text-[#E05A2B] font-semibold mr-1">
+            <span className="text-[11px] font-mono-tabular uppercase tracking-wider text-[color:var(--wp-accent)] font-semibold mr-1">
               Followed Countries:
             </span>
             {['IN', 'US', 'UA', 'GB', 'JP', 'CN', 'IL', 'DE', 'FR', 'CA', 'AU', 'BR', 'RU', 'SG'].map(
@@ -626,10 +626,10 @@ export const DomainTabsView: React.FC<DomainTabsViewProps> = ({
                     onClick={() => onToggleFollowCountry(code)}
                     className={`px-2 py-1 border text-xs font-mono-tabular inline-flex items-center gap-1 cursor-pointer transition-colors ${
                       active
-                        ? 'border-[#E05A2B] bg-[#E05A2B]/15 text-[#E05A2B] font-semibold'
+                        ? 'border-[color:var(--wp-accent)] bg-[color:var(--wp-accent)]/15 text-[color:var(--wp-accent)] font-semibold'
                         : isDark
-                        ? 'border-[#222631] text-[#8C93A1] hover:text-[#F3F2EE]'
-                        : 'border-[#DCD5C7] text-[#666159] hover:text-[#181615]'
+                        ? 'border-[color:var(--wp-border)] text-[color:var(--wp-text-muted)] hover:text-[color:var(--wp-text-primary)]'
+                        : 'border-[color:var(--wp-border)] text-[color:var(--wp-text-muted)] hover:text-[color:var(--wp-text-primary)]'
                     }`}
                   >
                     <span>{getCountryFlag(code)}</span>
@@ -641,7 +641,7 @@ export const DomainTabsView: React.FC<DomainTabsViewProps> = ({
           </div>
 
           <div className="flex flex-wrap items-center gap-1.5">
-            <span className="text-[11px] font-mono-tabular uppercase tracking-wider text-[#E05A2B] font-semibold mr-1">
+            <span className="text-[11px] font-mono-tabular uppercase tracking-wider text-[color:var(--wp-accent)] font-semibold mr-1">
               Followed Topics:
             </span>
             {ALL_TOPICS.map((topic) => {
@@ -653,10 +653,10 @@ export const DomainTabsView: React.FC<DomainTabsViewProps> = ({
                   onClick={() => onToggleFollowTopic(topic)}
                   className={`px-2 py-1 border text-xs font-mono-tabular cursor-pointer transition-colors ${
                     active
-                      ? 'border-[#E05A2B] bg-[#E05A2B]/15 text-[#E05A2B] font-semibold'
+                      ? 'border-[color:var(--wp-accent)] bg-[color:var(--wp-accent)]/15 text-[color:var(--wp-accent)] font-semibold'
                       : isDark
-                      ? 'border-[#222631] text-[#8C93A1] hover:text-[#F3F2EE]'
-                      : 'border-[#DCD5C7] text-[#666159] hover:text-[#181615]'
+                      ? 'border-[color:var(--wp-border)] text-[color:var(--wp-text-muted)] hover:text-[color:var(--wp-text-primary)]'
+                      : 'border-[color:var(--wp-border)] text-[color:var(--wp-text-muted)] hover:text-[color:var(--wp-text-primary)]'
                   }`}
                 >
                   {topic}
@@ -670,7 +670,7 @@ export const DomainTabsView: React.FC<DomainTabsViewProps> = ({
       {/* Stories List */}
       {tabStories.length === 0 ? (
         <div className="p-8 text-center space-y-2">
-          <p className="text-sm font-mono-tabular text-[#E05A2B] font-semibold">
+          <p className="text-sm font-mono-tabular text-[color:var(--wp-accent)] font-semibold">
             {activeTab === 'saved'
               ? 'No bookmarked stories yet. Tap the Bookmark icon on any dispatch to save it here.'
               : activeTab === 'india' && punjabOnly
@@ -681,7 +681,7 @@ export const DomainTabsView: React.FC<DomainTabsViewProps> = ({
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
           {tabStories.map((story) => {
-            const topicColor = TOPIC_COLORS[story.topic]?.hex || '#E05A2B';
+            const topicColor = TOPIC_COLORS[story.topic]?.hex || '#FF4D1A';
             const isBookmarked = bookmarkedIds.has(story.id);
             const activeTransLang: AppLanguage =
               settings.language !== 'en'
@@ -702,8 +702,8 @@ export const DomainTabsView: React.FC<DomainTabsViewProps> = ({
                 key={story.id}
                 className={`p-4 border flex flex-col justify-between gap-3 transition-colors ${
                   isDark
-                    ? 'bg-[#090A0D] border-[#222631] hover:border-[#E05A2B]/60'
-                    : 'bg-[#FCFAF5] border-[#DCD5C7] hover:border-[#E05A2B]/60'
+                    ? 'bg-[color:var(--wp-bg-primary)] border-[color:var(--wp-border)] hover:border-[color:var(--wp-accent)]/60'
+                    : 'bg-[color:var(--wp-bg-primary)] border-[color:var(--wp-border)] hover:border-[color:var(--wp-accent)]/60'
                 }`}
               >
                 <div className="space-y-2">
@@ -713,7 +713,7 @@ export const DomainTabsView: React.FC<DomainTabsViewProps> = ({
                       <button
                         type="button"
                         onClick={() => onSelectCountry(story.country)}
-                        className="font-semibold hover:text-[#E05A2B] hover:underline inline-flex items-center gap-1 cursor-pointer"
+                        className="font-semibold hover:text-[color:var(--wp-accent)] hover:underline inline-flex items-center gap-1 cursor-pointer"
                       >
                         <span>{getCountryFlag(story.country)}</span>
                         <span>{story.countryName} ({story.country})</span>
@@ -729,7 +729,7 @@ export const DomainTabsView: React.FC<DomainTabsViewProps> = ({
                         {Math.round(story.confidence * 100)}% conf
                       </span>
                       {translated && (
-                        <span className="px-1.5 py-0.5 bg-[#E05A2B]/15 text-[#E05A2B] border border-[#E05A2B]/40 text-[10px]">
+                        <span className="px-1.5 py-0.5 bg-[color:var(--wp-accent)]/15 text-[color:var(--wp-accent)] border border-[color:var(--wp-accent)]/40 text-[10px]">
                           {labels.aiTranslated} ({translated.lang === 'pa' ? 'ਪੰਜਾਬੀ' : 'हिन्दी'})
                         </span>
                       )}
@@ -742,7 +742,7 @@ export const DomainTabsView: React.FC<DomainTabsViewProps> = ({
                         onClick={() => onToggleBookmark(story)}
                         title={isBookmarked ? 'Remove bookmark' : 'Bookmark story'}
                         className={`p-1 cursor-pointer ${
-                          isBookmarked ? 'text-[#E05A2B]' : 'text-[#8C93A1] hover:text-[#E05A2B]'
+                          isBookmarked ? 'text-[color:var(--wp-accent)]' : 'text-[color:var(--wp-text-muted)] hover:text-[color:var(--wp-accent)]'
                         }`}
                       >
                         <Bookmark className="w-3.5 h-3.5" fill={isBookmarked ? 'currentColor' : 'none'} />
@@ -751,7 +751,7 @@ export const DomainTabsView: React.FC<DomainTabsViewProps> = ({
                         type="button"
                         onClick={() => onOpenTimeline(story)}
                         title="Track story timeline across days"
-                        className="p-1 text-[#8C93A1] hover:text-[#E05A2B] cursor-pointer"
+                        className="p-1 text-[color:var(--wp-text-muted)] hover:text-[color:var(--wp-accent)] cursor-pointer"
                       >
                         <Clock className="w-3.5 h-3.5" />
                       </button>
@@ -759,7 +759,7 @@ export const DomainTabsView: React.FC<DomainTabsViewProps> = ({
                         type="button"
                         onClick={() => onShareStoryCard(story)}
                         title="Share as image card with source link"
-                        className="p-1 text-[#8C93A1] hover:text-[#E05A2B] cursor-pointer"
+                        className="p-1 text-[color:var(--wp-text-muted)] hover:text-[color:var(--wp-accent)] cursor-pointer"
                       >
                         <Share2 className="w-3.5 h-3.5" />
                       </button>
@@ -772,7 +772,7 @@ export const DomainTabsView: React.FC<DomainTabsViewProps> = ({
                     onClick={() => onSelectStory(story)}
                     className="text-left w-full group cursor-pointer"
                   >
-                    <h3 className="font-editorial text-base font-semibold leading-snug group-hover:text-[#E05A2B] transition-colors">
+                    <h3 className="font-editorial text-base font-semibold leading-snug group-hover:text-[color:var(--wp-accent)] transition-colors">
                       {translated ? translated.headline : story.headline}
                     </h3>
                   </button>
@@ -780,7 +780,7 @@ export const DomainTabsView: React.FC<DomainTabsViewProps> = ({
                   {/* Summary */}
                   <p
                     className={`text-xs sm:text-[13px] leading-relaxed ${
-                      isDark ? 'text-[#F3F2EE]/80' : 'text-[#181615]/80'
+                      isDark ? 'text-[color:var(--wp-text-primary)]/80' : 'text-[color:var(--wp-text-primary)]/80'
                     }`}
                   >
                     {translated ? translated.summary : story.summary}
@@ -790,23 +790,23 @@ export const DomainTabsView: React.FC<DomainTabsViewProps> = ({
                 {/* Footer: Severity + Translate + Source Links */}
                 <div
                   className={`pt-2.5 border-t flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono-tabular ${
-                    isDark ? 'border-[#222631]' : 'border-[#DCD5C7]'
+                    isDark ? 'border-[color:var(--wp-border)]' : 'border-[color:var(--wp-border)]'
                   }`}
                 >
                   <div className="flex items-center gap-2">
-                    <span className="font-semibold text-[#E05A2B]">
+                    <span className="font-semibold text-[color:var(--wp-accent)]">
                       Sev {story.importance.toFixed(1)}/10
                     </span>
                     <button
                       type="button"
                       onClick={() => handleTranslate(story, 'hi')}
                       disabled={translatingKey === `${story.id}_hi`}
-                      className="px-1.5 py-0.5 border border-[#222631] hover:border-[#E05A2B] inline-flex items-center gap-1 cursor-pointer"
+                      className="px-1.5 py-0.5 border border-[color:var(--wp-border)] hover:border-[color:var(--wp-accent)] inline-flex items-center gap-1 cursor-pointer"
                     >
                       {translatingKey === `${story.id}_hi` ? (
                         <Loader2 className="w-2.5 h-2.5 animate-spin" />
                       ) : (
-                        <Languages className="w-2.5 h-2.5 text-[#E05A2B]" />
+                        <Languages className="w-2.5 h-2.5 text-[color:var(--wp-accent)]" />
                       )}
                       <span>हिन्दी</span>
                     </button>
@@ -814,12 +814,12 @@ export const DomainTabsView: React.FC<DomainTabsViewProps> = ({
                       type="button"
                       onClick={() => handleTranslate(story, 'pa')}
                       disabled={translatingKey === `${story.id}_pa`}
-                      className="px-1.5 py-0.5 border border-[#222631] hover:border-[#E05A2B] inline-flex items-center gap-1 cursor-pointer"
+                      className="px-1.5 py-0.5 border border-[color:var(--wp-border)] hover:border-[color:var(--wp-accent)] inline-flex items-center gap-1 cursor-pointer"
                     >
                       {translatingKey === `${story.id}_pa` ? (
                         <Loader2 className="w-2.5 h-2.5 animate-spin" />
                       ) : (
-                        <Languages className="w-2.5 h-2.5 text-[#E05A2B]" />
+                        <Languages className="w-2.5 h-2.5 text-[color:var(--wp-accent)]" />
                       )}
                       <span>ਪੰਜਾਬੀ</span>
                     </button>
@@ -829,7 +829,7 @@ export const DomainTabsView: React.FC<DomainTabsViewProps> = ({
                     <button
                       type="button"
                       onClick={() => onSelectStory(story)}
-                      className="min-h-[44px] px-2.5 inline-flex items-center gap-1 text-[#8C93A1] hover:text-[#E05A2B] cursor-pointer"
+                      className="min-h-[44px] px-2.5 inline-flex items-center gap-1 text-[color:var(--wp-text-muted)] hover:text-[color:var(--wp-accent)] cursor-pointer"
                     >
                       <MapPin className="w-3 h-3" />
                       <span>Map</span>

@@ -53,21 +53,21 @@ export class GlobalErrorBoundary extends Component<
       return (
         <div
           role="alert"
-          className="min-h-screen w-full bg-[#050B16] text-[#E6F1FF] flex items-center justify-center p-4 sm:p-6 font-sans select-none"
+          className="min-h-screen w-full bg-[color:var(--wp-bg-primary)] text-[color:var(--wp-text-primary)] flex items-center justify-center p-4 sm:p-6 font-sans select-none"
         >
-          <div className="max-w-md w-full bg-[#0A1830] border border-cyan-500/30 rounded-2xl p-6 sm:p-8 text-center shadow-2xl space-y-5">
-            <div className="w-14 h-14 mx-auto rounded-full bg-cyan-500/15 border border-cyan-500/35 flex items-center justify-center text-cyan-400">
+          <div className="max-w-md w-full bg-[color:var(--wp-bg-secondary)] border border-[color:var(--wp-border)] rounded-2xl p-6 sm:p-8 text-center shadow-2xl space-y-5">
+            <div className="w-14 h-14 mx-auto rounded-full bg-cyan-500/15 border border-[color:var(--wp-border)] flex items-center justify-center text-cyan-400">
               <AlertTriangle className="w-7 h-7" />
             </div>
 
             <div className="space-y-2">
-              <div className="text-[11px] font-mono-tabular uppercase tracking-widest text-[#22D3EE] font-semibold">
+              <div className="text-[11px] font-mono-tabular uppercase tracking-widest text-[color:var(--wp-accent)] font-semibold">
                 WorldPulse Telemetry Guard
               </div>
               <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-white">
                 Something broke. Tap to reload.
               </h1>
-              <p className="text-xs sm:text-sm text-[#8FA5C2] leading-relaxed">
+              <p className="text-xs sm:text-sm text-[color:var(--wp-text-secondary)] leading-relaxed">
                 An unexpected view error interrupted telemetry rendering. Your saved bookmarks and local data are safe.
               </p>
             </div>
@@ -76,7 +76,7 @@ export class GlobalErrorBoundary extends Component<
               <button
                 type="button"
                 onClick={this.handleReload}
-                className="w-full sm:w-auto min-h-[44px] px-6 py-2.5 rounded-full bg-gradient-to-r from-cyan-400 to-cyan-600 text-[#050B16] font-bold text-xs sm:text-sm font-mono-tabular hover:brightness-110 shadow-lg shadow-cyan-500/25 transition-all cursor-pointer inline-flex items-center justify-center gap-2"
+                className="w-full sm:w-auto min-h-[44px] px-6 py-2.5 rounded-full bg-gradient-to-r from-cyan-400 to-cyan-600 text-[color:var(--wp-on-accent)] font-bold text-xs sm:text-sm font-mono-tabular hover:brightness-110 shadow-lg shadow-cyan-500/25 transition-all cursor-pointer inline-flex items-center justify-center gap-2"
               >
                 <RefreshCw className="w-4 h-4" />
                 <span>Tap to reload</span>
@@ -85,7 +85,7 @@ export class GlobalErrorBoundary extends Component<
               <button
                 type="button"
                 onClick={this.handleResetCacheAndReload}
-                className="w-full sm:w-auto min-h-[44px] px-4 py-2.5 rounded-full border border-cyan-500/30 text-[#8FA5C2] hover:text-white hover:border-cyan-400 font-mono-tabular text-xs transition-colors cursor-pointer inline-flex items-center justify-center gap-1.5"
+                className="w-full sm:w-auto min-h-[44px] px-4 py-2.5 rounded-full border border-[color:var(--wp-border)] text-[color:var(--wp-text-secondary)] hover:text-white hover:border-[color:var(--wp-border-strong)] font-mono-tabular text-xs transition-colors cursor-pointer inline-flex items-center justify-center gap-1.5"
                 title="Clears local cache and reloads fresh data"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
@@ -150,7 +150,7 @@ export class PanelErrorBoundary extends Component<
         <section
           role="alert"
           aria-label={`${this.props.name} error panel`}
-          className={`wp-glass-card p-5 sm:p-6 border border-rose-500/30 bg-[#0A1830]/80 rounded-2xl flex flex-col items-center justify-center text-center space-y-3 ${
+          className={`wp-glass-card p-5 sm:p-6 border border-rose-500/30 bg-[color:var(--wp-bg-secondary)]/80 rounded-2xl flex flex-col items-center justify-center text-center space-y-3 ${
             this.props.fallbackHeight || 'min-h-[160px]'
           }`}
         >
@@ -162,7 +162,7 @@ export class PanelErrorBoundary extends Component<
             <h3 className="text-sm font-bold text-white font-mono-tabular">
               Something broke in {this.props.name}. Tap to reload.
             </h3>
-            <p className="text-xs text-[#8FA5C2] max-w-sm">
+            <p className="text-xs text-[color:var(--wp-text-secondary)] max-w-sm">
               The rest of WorldPulse remains operational. Tap below to retry this panel or reload.
             </p>
           </div>
@@ -171,7 +171,7 @@ export class PanelErrorBoundary extends Component<
             <button
               type="button"
               onClick={this.handleRetry}
-              className="min-h-[44px] px-4 py-2 rounded-full bg-cyan-500/20 border border-cyan-400/50 text-cyan-300 hover:bg-cyan-500/30 text-xs font-mono-tabular font-bold transition-colors cursor-pointer inline-flex items-center gap-1.5"
+              className="min-h-[44px] px-4 py-2 rounded-full bg-cyan-500/20 border border-[color:var(--wp-border-strong)] text-cyan-300 hover:bg-cyan-500/30 text-xs font-mono-tabular font-bold transition-colors cursor-pointer inline-flex items-center gap-1.5"
             >
               <RefreshCw className="w-3.5 h-3.5" />
               <span>Retry {this.props.name}</span>
@@ -179,7 +179,7 @@ export class PanelErrorBoundary extends Component<
             <button
               type="button"
               onClick={this.handleReload}
-              className="min-h-[44px] px-4 py-2 rounded-full border border-cyan-500/30 text-[#8FA5C2] hover:text-white hover:border-cyan-400 text-xs font-mono-tabular transition-colors cursor-pointer"
+              className="min-h-[44px] px-4 py-2 rounded-full border border-[color:var(--wp-border)] text-[color:var(--wp-text-secondary)] hover:text-white hover:border-[color:var(--wp-border-strong)] text-xs font-mono-tabular transition-colors cursor-pointer"
             >
               Reload Page
             </button>
